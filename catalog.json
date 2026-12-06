@@ -1,5 +1,14 @@
 [
   {
+    "slug": "runway-fuse-score",
+    "title": "RunwayFuse",
+    "tagline": "Score your AI agent stack A–F before an overnight loop burns a week of runway.",
+    "product_type": "self-audit lead-gen diagnostic + scoped remediation brief",
+    "price_usd": 9.0,
+    "tool_url": "https://venture-station.pages.dev/projects/runway-fuse-score/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=runway-fuse-score"
+  },
+  {
     "slug": "idlegrant-attic-brief",
     "title": "IdleGrant",
     "tagline": "Grade the OAuth attic on your GitHub, Google, Slack, and Stripe, then hand someone a revoke-and-re-scope brief.",

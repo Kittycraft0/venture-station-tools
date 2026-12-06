@@ -1,0 +1,193 @@
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RunwayFuse — Score your AI agent stack A–F</title>
+<style>
+:root{--bg:#0b0f14;--panel:#131920;--ink:#e8eef4;--muted:#8aa0b5;--line:#243040;--good:#3ddc97;--warn:#f5c542;--bad:#ff6b6b;--acc:#6ea8ff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Inter,Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header,main,footer{max-width:980px;margin:0 auto;padding:20px}header{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+h1{margin:0;font-size:28px} .tag{color:var(--muted);margin:.4rem 0 0}
+.nav a{color:var(--acc);margin-right:12px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}@media(max-width:840px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #1c2733}
+input[type=number],select{width:110px;background:#0e141b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+button,.btn{background:#1c2c44;color:var(--ink);border:1px solid #33507a;border-radius:10px;padding:9px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button.primary,.btn.primary{background:#2a4d8a}
+.grade{font-size:72px;line-height:1;font-weight:800}.meter{height:10px;background:#1a2430;border-radius:99px;overflow:hidden;margin:8px 0}
+.meter>i{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--warn),var(--bad))}
+pre,textarea,#brief{width:100%;min-height:180px;background:#0c1218;color:#d7e3ef;border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;font:12px/1.4 ui-monospace,Consolas,monospace}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.share{background:#101820} .freepro{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.freepro{grid-template-columns:1fr}}
+.chip{background:#2a1c12;border:1px solid #6a3b22;color:#ffd0b8;padding:8px 10px;border-radius:10px}
+svg.cardart{width:100%;height:auto;background:#0a1016;border-radius:10px}
+.ok{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+</style>
+
+<meta name="description" content="Score your AI agent stack A–F before an overnight loop burns a week of runway." />
+<meta property="og:title" content="RunwayFuse" />
+<meta property="og:description" content="Score your AI agent stack A–F before an overnight loop burns a week of runway." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/runway-fuse-score/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RunwayFuse", "description": "Score your AI agent stack A–F before an overnight loop burns a week of runway.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/runway-fuse-score/index.html", "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+<div>
+<h1>RunwayFuse</h1>
+<p class="tag">Score your AI agent stack A–F before an overnight loop burns a week of runway.</p>
+</div>
+<nav class="nav"><a href="../../index.html">← Catalog</a><a class="btn primary" href="../../checkout.html?slug=runway-fuse-score">Get Full Kit / Access ($9.00)</a></nav>
+</header>
+<main>
+<div class="grid">
+<section class="card">
+<div class="row">
+<button type="button" id="pSafe">Preset: Hardened</button>
+<button type="button" id="pRisk">Preset: Overnight burn</button>
+<button type="button" id="pReset">Reset</button>
+</div>
+<label>Max tool-call depth <input id="depth" type="number" min="1" max="64" value="12"></label>
+<label>Daily token budget (USD) <input id="budget" type="number" min="0" step="1" value="40"></label>
+<label>Hard kill on HTTP 429 <select id="kill429"><option value="0">No</option><option value="1">Yes</option></select></label>
+<label>Overnight window gated (00:00–07:00) <select id="overnight"><option value="0">No</option><option value="1">Yes</option></select></label>
+<label>Human approval on write tools <select id="hitl"><option value="0">No</option><option value="1">Yes</option></select></label>
+<label>Per-agent spend cap (USD) <input id="cap" type="number" min="0" step="1" value="0"></label>
+<label>MCP write-tool allowlist <select id="allow"><option value="0">No</option><option value="1">Yes</option></select></label>
+<label>Alerting webhook on spend spike <select id="hook"><option value="0">No</option><option value="1">Yes</option></select></label>
+<label>Est. overnight token $/hr <input id="rate" type="number" min="1" step="1" value="180"></label>
+<label>Monthly runway (USD) <input id="runway" type="number" min="1000" step="100" value="28000"></label>
+</section>
+<section class="card">
+<div class="grade" id="grade">C</div>
+<p id="summary">Live grade updates as you toggle controls.</p>
+<div class="meter"><i id="bar" style="width:40%"></i></div>
+<p><strong id="hours">—</strong> hours to a $4,700 named overnight burn · <strong id="days">—</strong> runway days lost at that event.</p>
+<p class="muted">Distinct from Overnight Oath (pledge) and Observability Bill Shock (Datadog/Grafana). This is a client-side circuit-breaker scorecard.</p>
+<div class="row">
+<button class="primary" id="copyBrief">Copy Brief</button>
+<button id="mail">Mail-to-contractor</button>
+<button id="dlMd">Download .md</button>
+<button id="dlJson">Download JSON</button>
+</div>
+<pre id="brief"></pre>
+</section>
+</div>
+<section class="card share" style="margin-top:16px">
+<h2>Share Bar</h2>
+<div class="row">
+<button id="copyLink">Copy Share Link</button>
+<button id="copyBlurb">Copy social blurb</button>
+<button id="copyBadge">Copy budget badge snippet</button>
+<button id="copyPng">Copy grade card SVG</button>
+</div>
+<textarea id="blurb" readonly></textarea>
+<svg class="cardart" id="svg" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+<rect width="640" height="240" fill="#0a1016"/>
+<text x="24" y="48" fill="#8aa0b5" font-size="16" font-family="Segoe UI">RunwayFuse agent safety</text>
+<text id="svgG" x="24" y="140" fill="#6ea8ff" font-size="88" font-weight="800" font-family="Segoe UI">C</text>
+<text id="svgT" x="160" y="120" fill="#e8eef4" font-size="18" font-family="Segoe UI">Hours to $4,700 burn: —</text>
+<text id="svgD" x="160" y="152" fill="#8aa0b5" font-size="16" font-family="Segoe UI">Runway days lost: —</text>
+<text x="24" y="214" fill="#3ddc97" font-size="14" font-family="Segoe UI">Score the stack before the overnight loop.</text>
+</svg>
+<pre id="badge">&lt;a href="#" title="RunwayFuse"&gt;Agent budget: ungated · grade C&lt;/a&gt;</pre>
+<div id="afterShare" class="chip" hidden>Horror-story share logged. Optional $3 Ko-fi micro-ask: <a href="../../checkout.html?slug=runway-fuse-score">support the kit</a>. $9 unlocks the printable scoped brief.</div>
+</section>
+<section class="card" style="margin-top:16px">
+<h2>Free vs. Pro Kit</h2>
+<div class="freepro">
+<div>
+<strong>Free in this browser</strong>
+<p>8–10 diagnostic controls, live A–F grade, hours-to-$4,700 meter, URL-state share, markdown brief preview, SVG badge, copy/mail/JSON export. No account. No tokens leave the page.</p>
+</div>
+<div>
+<strong>Pro Kit ($9.00)</strong>
+<p>Unlocks the full scoped freelance remediation brief (loop kill-switch, spend cap, 429 backoff, human-in-loop) with print CSS, calibrated JSON presets, operator Markdown playbook, standalone offline source, and supporter wall credit. Optional $3 after a share.</p>
+<a class="btn primary" href="../../checkout.html?slug=runway-fuse-score">Get Full Kit / Access ($9.00)</a>
+</div>
+</div>
+</section>
+</main>
+<footer><a href="../../index.html">← Back to catalog</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const keys=['depth','budget','kill429','overnight','hitl','cap','allow','hook','rate','runway'];
+function state(){const s={};keys.forEach(k=>s[k]=$(k).value);return s}
+function score(s){
+  let pts=0;
+  if(+s.depth<=4)pts+=18;else if(+s.depth<=8)pts+=8;
+  if(+s.budget>0)pts+=12;
+  if(s.kill429==='1')pts+=16;
+  if(s.overnight==='1')pts+=12;
+  if(s.hitl==='1')pts+=14;
+  if(+s.cap>0)pts+=12;
+  if(s.allow==='1')pts+=10;
+  if(s.hook==='1')pts+=6;
+  const letters=[['A',86],['B',72],['C',56],['D',40],['F',0]];
+  const letter=letters.find(x=>pts>=x[1])[0];
+  const hours=Math.max(0.4,4700/Math.max(1,+s.rate));
+  const days=+(4700/(+s.runway/30)).toFixed(1);
+  return {pts,letter,hours:+hours.toFixed(1),days}
+}
+function gaps(s){
+  const g=[];
+  if(+s.depth>8)g.push('Cap tool-call depth (current '+s.depth+') with a hard recursion kill.');
+  if(s.kill429!=='1')g.push('Install a hard kill on HTTP 429 / retry storms.');
+  if(s.overnight!=='1')g.push('Gate the overnight window so loops cannot run 00:00–07:00 unattended.');
+  if(s.hitl!=='1')g.push('Require human approval on MCP write tools.');
+  if(+s.cap<=0)g.push('Set a per-agent spend cap before the next overnight batch.');
+  if(s.allow!=='1')g.push('Ship an MCP write-tool allowlist; deny unknown tools.');
+  if(s.hook!=='1')g.push('Wire an alerting webhook on spend spike.');
+  if(+s.budget<=0)g.push('Declare a daily token budget in USD.');
+  return g
+}
+function brief(s,sc){
+  const g=gaps(s);
+  const tasks=[
+    'Owner: ops lead. Task 1 — Loop kill-switch: abort when depth>'+Math.min(8,+s.depth)+' or spend cap hit (3h).',
+    'Task 2 — Spend cap + daily budget: enforce $'+Math.max(25,+s.cap||25)+' per agent and $'+(+s.budget||40)+'/day (2h).',
+    'Task 3 — 429 backoff: exponential retry then hard kill; no silent replay (2h).',
+    'Task 4 — Human-in-loop gate on MCP writes + overnight window lock (3h).',
+    'Task 5 — Webhook + share-card telemetry for the next burn drill (1h).'
+  ].slice(0,g.length?Math.min(5,Math.max(3,g.length)):3);
+  return ['# RunwayFuse remediation brief','','Grade: **'+sc.letter+'** ('+sc.pts+' / 100)','Hours to $4,700 burn: **'+sc.hours+'**','Runway days lost at that event: **'+sc.days+'**','','## Gaps',...(g.length?g.map(x=>'- '+x):['- Controls look tight; still print the playbook.']),'','## Scoped tasks (est. 8–11 contractor hours)',...tasks.map(t=>'- '+t),'','Forward this markdown. Print CSS and calibrated presets ship in the $9 Pro Kit.'].join('\n')
+}
+function apply(){
+  const s=state(),sc=score(s);
+  $('grade').textContent=sc.letter;
+  $('grade').className='grade '+(sc.letter==='A'||sc.letter==='B'?'ok':sc.letter==='C'?'warn':'bad');
+  $('hours').textContent=sc.hours;
+  $('days').textContent=sc.days;
+  $('bar').style.width=sc.pts+'%';
+  $('summary').textContent='Score '+sc.pts+'/100. Missing circuit-breakers convert into '+sc.hours+'h to a $4,700 overnight event.';
+  $('brief').textContent=brief(s,sc);
+  const url=location.pathname+'#'+btoa(unescape(encodeURIComponent(JSON.stringify(s))));
+  $('blurb').value='Our agent stack graded '+sc.letter+' on RunwayFuse. '+sc.hours+' hours to a $4,700 overnight burn ('+sc.days+' runway days). Score yours before the loop.';
+  $('svgG').textContent=sc.letter;$('svgT').textContent='Hours to $4,700 burn: '+sc.hours;$('svgD').textContent='Runway days lost: '+sc.days;
+  $('badge').textContent='<a href="'+url+'" title="RunwayFuse">Agent budget grade '+sc.letter+' · '+sc.hours+'h to $4.7k burn</a>';
+  history.replaceState(null,'','#'+btoa(unescape(encodeURIComponent(JSON.stringify(s)))));
+}
+function load(){try{const s=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));keys.forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}catch(e){}}
+function setP(p){Object.entries(p).forEach(([k,v])=>$(k).value=v);apply()}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function copied(){$('afterShare').hidden=false}
+keys.forEach(k=>$(k).addEventListener('input',apply));
+$('pSafe').onclick=()=>setP({depth:3,budget:25,kill429:1,overnight:1,hitl:1,cap:15,allow:1,hook:1,rate:40,runway:28000});
+$('pRisk').onclick=()=>setP({depth:24,budget:0,kill429:0,overnight:0,hitl:0,cap:0,allow:0,hook:0,rate:220,runway:28000});
+$('pReset').onclick=()=>setP({depth:12,budget:40,kill429:0,overnight:0,hitl:0,cap:0,allow:0,hook:0,rate:180,runway:28000});
+$('copyBrief').onclick=()=>navigator.clipboard.writeText($('brief').textContent).then(copied);
+$('mail').onclick=()=>{location.href='mailto:?subject='+encodeURIComponent('RunwayFuse agent remediation brief')+'&body='+encodeURIComponent($('brief').textContent)};
+$('dlMd').onclick=()=>dl('runwayfuse-brief.md',$('brief').textContent,'text/markdown');
+$('dlJson').onclick=()=>dl('runwayfuse-audit.json',JSON.stringify({answers:state(),score:score(state())},null,2),'application/json');
+$('copyLink').onclick=()=>navigator.clipboard.writeText(location.href).then(copied);
+$('copyBlurb').onclick=()=>navigator.clipboard.writeText($('blurb').value).then(copied);
+$('copyBadge').onclick=()=>navigator.clipboard.writeText($('badge').textContent).then(copied);
+$('copyPng').onclick=()=>navigator.clipboard.writeText($('svg').outerHTML).then(copied);
+load();apply();
+</script>
+
+</body>
+</html>
