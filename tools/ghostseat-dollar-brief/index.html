@@ -1,0 +1,134 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GhostSeat Dollar Brief</title>
+<style>
+:root{--bg:#0b1020;--card:#141b2e;--line:#2a3554;--txt:#e8eefc;--muted:#8b97b8;--acc:#6ee7c5;--warn:#f5c26b;--bad:#f07178;--ok:#7dd3fc}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1a2748,var(--bg));color:var(--txt)}
+a{color:var(--acc)}header,main,footer{max-width:980px;margin:0 auto;padding:20px}
+h1{margin:0 0 4px;font-size:1.7rem} .tag{color:var(--muted);margin:0 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+button,a.btn{background:#1e2a48;border:1px solid var(--line);color:var(--txt);padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+button.primary,a.primary{background:#0f766e;border-color:#14b8a6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;background:#0d1426;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tools{width:100%;border-collapse:collapse;font-size:13px}
+.tools th,.tools td{border-bottom:1px solid var(--line);padding:6px} .tools input{width:100%;min-width:64px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi div{background:#0d1426;border-radius:10px;padding:10px} .kpi b{display:block;font-size:1.2rem}
+.grade{font-weight:700;padding:2px 8px;border-radius:999px}
+.A{background:#14532d}.B{background:#166534}.C{background:#854d0e}.D{background:#9a3412}.F{background:#7f1d1d}
+#brief{background:#f7f4ea;color:#1a1a1a;padding:22px;border-radius:8px}
+#brief h2{margin:0 0 8px} #brief table{width:100%;font-size:12px;border-collapse:collapse}
+#brief td,#brief th{border:1px solid #d8d0ba;padding:5px;text-align:left}
+.freepro{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:760px){.grid,.kpi,.freepro{grid-template-columns:1fr} .tools{display:block;overflow:auto}}
+</style>
+
+<meta name="description" content="Turn unused SaaS seats into a one-page CFO leak number before the renewal hits." />
+<meta property="og:title" content="GhostSeat Dollar Brief" />
+<meta property="og:description" content="Turn unused SaaS seats into a one-page CFO leak number before the renewal hits." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/ghostseat-dollar-brief/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GhostSeat Dollar Brief", "description": "Turn unused SaaS seats into a one-page CFO leak number before the renewal hits.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/ghostseat-dollar-brief/index.html", "offers": {"@type": "Offer", "price": "12.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html">← Back to catalog</a>
+  <h1>GhostSeat Dollar Brief</h1>
+  <p class="tag">Turn unused SaaS seats into a one-page CFO leak number before the renewal hits.</p>
+  <div class="bar">
+    <a class="btn primary" href="../../checkout.html?slug=ghostseat-dollar-brief">Get Full Kit / Access ($12.00)</a>
+    <button type="button" onclick="loadPreset()">Sample agency preset</button>
+    <button type="button" onclick="addRow()">Add tool</button>
+    <button type="button" onclick="saveDraft()">Save draft</button>
+    <button type="button" onclick="loadDraft()">Load draft</button>
+    <button type="button" onclick="window.print()">Print / PDF brief</button>
+  </div>
+</header>
+<main>
+<section class="card grid">
+  <div><label>Buyer / company</label><input id="buyer" value="Northline Agency"></div>
+  <div><label>Prepared by</label><input id="prep" value="Ops lead"></div>
+  <div><label>Renewal date</label><input id="renew" type="date"></div>
+  <div><label>Audit minutes spent</label><input id="mins" type="number" value="15" min="5"></div>
+</section>
+<section class="card">
+  <label>Stack rows (name · billed seats · last-30-day actives · $ / seat / month · term · notice days)</label>
+  <div style="overflow:auto">
+  <table class="tools" id="tbl">
+    <thead><tr><th>Tool</th><th>Billed</th><th>Active 30d</th><th>$/seat/mo</th><th>Term</th><th>Notice</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</section>
+<section class="card kpi" id="kpis"></section>
+<section class="card">
+  <h3>Share Bar</h3>
+  <div class="bar">
+    <button class="primary" type="button" onclick="copyLink()">Copy Share Link</button>
+    <button type="button" onclick="copyBlurb()">Copy Slack / email blurb</button>
+    <button type="button" onclick="copyBadge()">Copy wiki/Notion badge</button>
+    <button type="button" onclick="dl('csv')">Download CSV</button>
+    <button type="button" onclick="dl('md')">Download Markdown</button>
+    <button type="button" onclick="dl('json')">Download JSON</button>
+  </div>
+  <p id="social"></p>
+  <svg id="card" viewBox="0 0 640 220" width="100%" height="160" role="img">
+    <rect width="640" height="220" rx="16" fill="#101828"/>
+    <text x="28" y="48" fill="#6ee7c5" font-size="18" font-family="system-ui">GhostSeat Dollar Brief</text>
+    <text id="c1" x="28" y="100" fill="#e8eefc" font-size="26" font-family="system-ui"></text>
+    <text id="c2" x="28" y="148" fill="#8b97b8" font-size="16" font-family="system-ui"></text>
+    <text id="c3" x="28" y="188" fill="#f5c26b" font-size="16" font-family="system-ui"></text>
+  </svg>
+</section>
+<section class="card freepro">
+  <div>
+    <h3>Free in the browser</h3>
+    <p>Seat math, idle ratio grades, 12-month lock-in, printable brief, share link hash, SVG leak card, CSV/MD/JSON copy, localStorage drafts, sample preset.</p>
+  </div>
+  <div>
+    <h3>Pro Kit ($12 one-time)</h3>
+    <p>Downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source, and supporter wall credit. <a href="../../checkout.html?slug=ghostseat-dollar-brief">Get Full Kit / Access ($12.00)</a></p>
+  </div>
+</section>
+<section class="card" id="briefWrap">
+  <div id="brief"></div>
+</section>
+</main>
+<footer><small>Client-side audit kit. Numbers stay in this browser unless you copy a share link.</small></footer>
+<script>
+const PRESET=[["Slack",42,28,8.75,"annual",30],["Notion",40,22,10,"annual",30],["Figma",18,11,15,"annual",45],["HubSpot",12,7,45,"annual",60],["Adobe",9,4,22.99,"monthly",14],["Zoom",35,19,13.33,"annual",30]];
+function row(d){const t=document.createElement("tr");t.innerHTML=`<td><input value="${d[0]}"></td><td><input type="number" min="0" value="${d[1]}"></td><td><input type="number" min="0" value="${d[2]}"></td><td><input type="number" min="0" step="0.01" value="${d[3]}"></td><td><select><option value="annual"${d[4]==="annual"?" selected":""}>annual</option><option value="monthly"${d[4]==="monthly"?" selected":""}>monthly</option></select></td><td><input type="number" min="0" value="${d[5]}"></td><td><button type="button">×</button></td>`;t.querySelector("button").onclick=()=>{t.remove();calc();};t.querySelectorAll("input,select").forEach(el=>el.oninput=calc);document.querySelector("#tbl tbody").appendChild(t);}
+function rows(){return [...document.querySelectorAll("#tbl tbody tr")].map(tr=>{const i=tr.querySelectorAll("input,select");return {name:i[0].value,billed:+i[1].value||0,act:+i[2].value||0,price:+i[3].value||0,term:i[4].value,notice:+i[5].value||0};});}
+function grade(r){return r<=.08?"A":r<=.15?"B":r<=.25?"C":r<=.4?"D":"F";}
+function daysTo(d){if(!d)return 90;return Math.ceil((new Date(d)-new Date())/864e5);}
+function calc(){const tools=rows();const idle=tools.map(t=>({...t,idle:Math.max(0,t.billed-t.act),mo:Math.max(0,t.billed-t.act)*t.price,yr:Math.max(0,t.billed-t.act)*t.price*(t.term==="annual"?12:12)}));const leak=idle.reduce((s,t)=>s+t.mo,0);const lock=idle.reduce((s,t)=>s+t.yr,0);const billed=tools.reduce((s,t)=>s+t.billed,0)||1;const ratio=idle.reduce((s,t)=>s+t.idle,0)/billed;const g=grade(ratio);const near=daysTo(document.getElementById("renew").value);const pg=near<=14?"F":near<=30?"D":near<=45?"C":near<=90?"B":"A";const mins=+document.getElementById("mins").value||15;const hour=leak*12/(mins/60||.25);document.getElementById("kpis").innerHTML=`<div><b>$${leak.toFixed(0)}</b>monthly leakage</div><div><b>$${lock.toFixed(0)}</b>12-mo exposure</div><div><b class="grade ${g}">${g}</b>idle ratio ${(ratio*100).toFixed(0)}%</div><div><b class="grade ${pg}">${pg}</b>renewal in ${near}d</div>`;
+const buyer=document.getElementById("buyer").value;const prep=document.getElementById("prep").value;
+document.getElementById("c1").textContent=`Ghost seats: $${leak.toFixed(0)}/mo`;
+document.getElementById("c2").textContent=`$${lock.toFixed(0)} locked in 12 months · ${buyer}`;
+document.getElementById("c3").textContent=`Idle grade ${g} · auto-renew proximity ${pg}`;
+document.getElementById("social").textContent=`Ghost seats at ${buyer}: $${leak.toFixed(0)}/mo leaking, $${lock.toFixed(0)} locked if we miss reclaim. 15-min audit vs another year of idle seats.`;
+const plan=idle.filter(t=>t.idle).sort((a,b)=>b.mo-a.mo).slice(0,6).map((t,i)=>`${i+1}. Reclaim ${t.idle} ${t.name} seats (notice ${t.notice}d) — $${t.mo.toFixed(0)}/mo.`).join("<br>");
+document.getElementById("brief").innerHTML=`<h2>GhostSeat Dollar Brief — ${buyer}</h2><p>Prepared by ${prep}. Missed reclaim vs ${mins}-min audit: ~$${hour.toFixed(0)} recovered per audit hour if idle seats stay billed 12 months.</p><table><tr><th>Tool</th><th>Billed</th><th>Active</th><th>Idle</th><th>$/mo leak</th><th>Term</th></tr>${idle.map(t=>`<tr><td>${t.name}</td><td>${t.billed}</td><td>${t.act}</td><td>${t.idle}</td><td>$${t.mo.toFixed(0)}</td><td>${t.term}</td></tr>`).join("")}</table><p><b>90-day reclaim plan</b><br>${plan||"No idle seats flagged."}</p><p>Signature: ______________________ Date: ________ Finance / Ops</p>`;
+history.replaceState(null,"","#"+btoa(unescape(encodeURIComponent(JSON.stringify({buyer,prep,renew:document.getElementById("renew").value,mins,tools})))));}
+function addRow(){row(["Tool",10,7,12,"monthly",30]);calc();}
+function loadPreset(){document.querySelector("#tbl tbody").innerHTML="";PRESET.forEach(row);const d=new Date();d.setDate(d.getDate()+38);document.getElementById("renew").value=d.toISOString().slice(0,10);calc();}
+function payload(){return {buyer:buyer.value,prep:prep.value,renew:renew.value,mins:+mins.value,tools:rows(),leak:+document.querySelector("#kpis b").textContent.replace("$","")};}
+function copyLink(){navigator.clipboard.writeText(location.href);alert("Share link copied.");}
+function copyBlurb(){navigator.clipboard.writeText(document.getElementById("social").textContent+" "+location.href);}
+function copyBadge(){navigator.clipboard.writeText(`<a href="${location.href}">Ghost seats leak card — open live audit</a>`);}
+function dl(kind){const t=rows();let body,name,mime;if(kind==="csv"){body="tool,billed,active,price,term,notice\n"+t.map(x=>[x.name,x.billed,x.act,x.price,x.term,x.notice].join(",")).join("\n");name="ghostseat.csv";mime="text/csv";}else if(kind==="md"){body="# GhostSeat Brief\\n\\n"+document.getElementById("social").textContent+"\\n\\n"+t.map(x=>`- ${x.name}: ${x.billed} billed / ${x.act} active`).join("\\n");name="ghostseat.md";mime="text/markdown";}else{body=JSON.stringify({buyer:buyer.value,tools:t},null,2);name="ghostseat.json";mime="application/json";}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:mime}));a.download=name;a.click();}
+function saveDraft(){localStorage.setItem("ghostseat",JSON.stringify({buyer:buyer.value,prep:prep.value,renew:renew.value,mins:mins.value,tools:rows()}));}
+function loadDraft(){const d=JSON.parse(localStorage.getItem("ghostseat")||"null");if(!d)return;buyer.value=d.buyer;prep.value=d.prep;renew.value=d.renew;mins.value=d.mins;document.querySelector("#tbl tbody").innerHTML="";d.tools.forEach(x=>row([x.name,x.billed,x.act,x.price,x.term,x.notice]));calc();}
+["buyer","prep","renew","mins"].forEach(id=>document.getElementById(id).oninput=calc);
+try{if(location.hash.length>2){const d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));buyer.value=d.buyer;prep.value=d.prep;renew.value=d.renew;mins.value=d.mins;document.querySelector("#tbl tbody").innerHTML="";(d.tools||[]).forEach(x=>row([x.name,x.billed,x.act,x.price,x.term,x.notice]));calc();}else loadPreset();}catch(e){loadPreset();}
+</script>
+
+</body>
+</html>

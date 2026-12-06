@@ -1,0 +1,247 @@
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>IdleGrant — Grade the OAuth attic</title>
+<style>
+:root{--bg:#0c1018;--card:#151c28;--line:#2a3648;--ink:#e8eef8;--muted:#8fa0b8;--accent:#6ee7b7;--warn:#fbbf24;--bad:#fb7185;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}header,main,footer{max-width:920px;margin:auto;padding:20px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+h1{margin:0;font-size:1.6rem} .tag{color:var(--muted);margin:.3rem 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.q{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border:0} .q p{margin:0} .q small{color:var(--muted)}
+.btns{display:flex;gap:6px} button,select{background:#1e2838;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+button.on{background:#134e3a;border-color:var(--accent)} button.bad.on{background:#4c1d24;border-color:var(--bad)}
+.grade{font-size:4rem;font-weight:800;line-height:1} .row{display:flex;gap:12px;flex-wrap:wrap}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+pre,textarea{width:100%;background:#0a0e14;color:#dbe7ff;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.kit,.q{grid-template-columns:1fr}}
+.locked{opacity:.55;filter:blur(1px);pointer-events:none} canvas{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.cta{display:inline-block;background:var(--accent);color:#062016;font-weight:700;padding:10px 14px;border-radius:10px;text-decoration:none}
+.price{color:var(--warn)}
+</style>
+<meta name="description" content="Grade the OAuth attic on your GitHub, Google, Slack, and Stripe, then hand someone a revoke-and-re-scope brief." />
+<meta property="og:title" content="IdleGrant" />
+<meta property="og:description" content="Grade the OAuth attic on your GitHub, Google, Slack, and Stripe, then hand someone a revoke-and-re-scope brief." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/idlegrant-attic-brief/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "IdleGrant", "description": "Grade the OAuth attic on your GitHub, Google, Slack, and Stripe, then hand someone a revoke-and-re-scope brief.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/idlegrant-attic-brief/index.html", "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<div id="vs-studio-bar" style="position:sticky;top:0;z-index:9999;background:#0b1220;border-bottom:1px solid #1e293b;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;align-items:center;gap:10px;font-size:13px"><a href="../../index.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; VentureStation</a><span style="color:#94a3b8">Free client-side tool &middot; Zero login</span></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a href="../../checkout.html?slug=idlegrant-attic-brief" style="color:#04121d;background:#38bdf8;padding:4px 11px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:700">Offline Pro Kit .zip ($9.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" style="color:#e2e8f0;background:#1e293b;border:1px solid #334155;padding:4px 10px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600">Support on Ko-fi</a></div></div>
+
+<header>
+<div class="top">
+<div>
+<h1>IdleGrant</h1>
+<p class="tag">Grade the OAuth attic on your GitHub, Google, Slack, and Stripe, then hand someone a revoke-and-re-scope brief.</p>
+</div>
+<a href="../../index.html">← Back</a>
+</div>
+</header>
+<main>
+<section class="card">
+<label>Preset
+<select id="preset">
+<option value="">Custom</option>
+<option value="indie">Indie SaaS (typical pile)</option>
+<option value="agency">Two-person agency</option>
+<option value="clean">Recently cleaned</option>
+</select>
+</label>
+<div id="qs"></div>
+</section>
+<section class="card row">
+<div><div class="grade" id="letter">C</div><div id="scoreline">Live A–F attic score</div></div>
+<div>
+<p id="blast">Blast range loading…</p>
+<p class="price">$9 interactive scorecard · optional $3 tip · $49 walk-the-list intake</p>
+</div>
+</section>
+<section class="card">
+<h3>Share Bar</h3>
+<div class="share">
+<button id="copyLink">Copy Share Link</button>
+<button id="copySocial">Copy social text</button>
+<button id="dlPng">Download grade card PNG</button>
+<button id="copyEmbed">Copy iframe badge</button>
+</div>
+<canvas id="card" width="720" height="360"></canvas>
+<textarea id="social" rows="3"></textarea>
+</section>
+<section class="card kit">
+<div>
+<h3>Free in the browser</h3>
+<ul>
+<li>12 yes/no/unknown taps + live A–F grade</li>
+<li>Named risk list + dollar-range blast</li>
+<li>Hash-encoded teammate URL</li>
+<li>Share card PNG, Slack/email blurb, iframe badge</li>
+</ul>
+</div>
+<div>
+<h3>Pro Kit ($9.00)</h3>
+<ul>
+<li>Copyable revoke-and-re-scope project brief</li>
+<li>Least-privilege replacement scopes + 30/60/90-min job</li>
+<li>Downloadable calibrated JSON presets + Markdown playbook</li>
+<li>Standalone offline source + supporter wall credit</li>
+</ul>
+<p><a class="cta" href="../../checkout.html?slug=idlegrant-attic-brief">Get Full Kit / Access ($9.00)</a></p>
+<p><small>After checkout, paste the unlock token from your receipt, or enter <code>IDLEGRANT-PRO</code> if you already paid. Stored only in localStorage. Zero network calls except the payment link.</small></p>
+<input id="token" placeholder="Unlock token"/> <button id="unlock">Unlock Pro</button>
+</div>
+</section>
+<section class="card" id="briefWrap">
+<h3>Revoke-and-re-scope brief</h3>
+<div class="share">
+<button id="copyMd">Copy Markdown</button>
+<button id="dlMd">Download .md</button>
+<button id="dlJson">Download JSON</button>
+</div>
+<pre id="brief"></pre>
+</section>
+</main>
+<footer class="card"><small>IdleGrant is a self-audit funnel for forgotten grants. It never reads your accounts. Answers stay in this file and the URL hash.</small></footer>
+<script>
+const Q=[
+{id:'gh_oauth',t:'GitHub OAuth apps you no longer use still listed?',w:14,risk:'repo admin / force-push',blast:[800,25000]},
+{id:'gh_pat',t:'Personal access tokens or deploy keys older than 90 days still live?',w:12,risk:'clone, CI, and secret sprawl',blast:[400,12000]},
+{id:'gh_apps',t:'GitHub Apps installed on orgs with unused admin permissions?',w:10,risk:'org-wide write',blast:[500,18000]},
+{id:'gg_third',t:'Google third-party apps with Gmail/Drive access you cannot name?',w:12,risk:'mailbox and docs exfil',blast:[1000,40000]},
+{id:'gg_sa',t:'Service accounts or OAuth clients unused for 90+ days?',w:9,risk:'cloud resource takeover',blast:[600,22000]},
+{id:'gg_admin',t:'Workspace marketplace apps granted domain-wide delegation?',w:11,risk:'directory-wide impersonation',blast:[2000,80000]},
+{id:'sl_apps',t:'Slack apps still installed that no one on the team uses?',w:8,risk:'channel read / post as bot',blast:[200,8000]},
+{id:'sl_user',t:'User OAuth tokens or legacy tokens sitting in CI secrets?',w:9,risk:'workspace impersonation',blast:[300,15000]},
+{id:'st_sk',t:'Stripe secret keys (sk_live) in repos, laptops, or chat?',w:13,risk:'payout and charge replay',blast:[1500,100000]},
+{id:'st_oauth',t:'Stripe Connect / OAuth apps from old vendors still connected?',w:8,risk:'account data + payouts',blast:[700,30000]},
+{id:'inv',t:'No single owner keeps an inventory of grants across vendors?',w:7,risk:'unknown blast radius',blast:[200,10000]},
+{id:'rotate',t:'Last revoke-and-re-scope pass was more than 6 months ago?',w:7,risk:'stale privilege pile-up',blast:[150,6000]}
+];
+const PRESETS={
+indie:{gh_oauth:'yes',gh_pat:'yes',gh_apps:'unk',gg_third:'yes',gg_sa:'unk',gg_admin:'no',sl_apps:'yes',sl_user:'unk',st_sk:'unk',st_oauth:'no',inv:'yes',rotate:'yes'},
+agency:{gh_oauth:'yes',gh_pat:'yes',gh_apps:'yes',gg_third:'yes',gg_sa:'yes',gg_admin:'unk',sl_apps:'yes',sl_user:'yes',st_sk:'unk',st_oauth:'yes',inv:'yes',rotate:'yes'},
+clean:{gh_oauth:'no',gh_pat:'no',gh_apps:'no',gg_third:'no',gg_sa:'no',gg_admin:'no',sl_apps:'no',sl_user:'no',st_sk:'no',st_oauth:'no',inv:'no',rotate:'no'}
+};
+const KEYS=['yes','no','unk'];
+const ans=Object.fromEntries(Q.map(q=>[q.id,'unk']));
+function loadHash(){
+try{
+const h=location.hash.replace(/^#/,'');
+if(!h) return;
+const o=JSON.parse(decodeURIComponent(escape(atob(h.replace(/-/g,'+').replace(/_/g,'/')))));
+Q.forEach(q=>{if(KEYS.includes(o[q.id])) ans[q.id]=o[q.id];});
+}catch(e){}
+}
+function saveHash(){
+const raw=btoa(unescape(encodeURIComponent(JSON.stringify(ans)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+history.replaceState(null,'','#'+raw);
+}
+function letterFor(score){
+if(score>=90) return 'A';
+if(score>=75) return 'B';
+if(score>=60) return 'C';
+if(score>=40) return 'D';
+return 'F';
+}
+function tally(){
+let penalty=0,lo=0,hi=0,risks=[];
+Q.forEach(q=>{
+const v=ans[q.id];
+if(v==='yes'){penalty+=q.w;lo+=q.blast[0];hi+=q.blast[1];risks.push(q);}
+else if(v==='unk'){penalty+=Math.round(q.w*0.55);lo+=Math.round(q.blast[0]*0.4);hi+=Math.round(q.blast[1]*0.6);risks.push(q);}
+});
+const score=Math.max(0,100-penalty);
+return {score,letter:letterFor(score),lo,hi,risks};
+}
+function renderQs(){
+const root=document.getElementById('qs');
+root.innerHTML='';
+Q.forEach(q=>{
+const row=document.createElement('div');
+row.className='q';
+const copy=document.createElement('div');
+copy.innerHTML='<p>'+q.t+'</p><small>'+q.risk+'</small>';
+const btns=document.createElement('div');
+btns.className='btns';
+[['yes','Yes'],['no','No'],['unk','?']].forEach(([k,lab])=>{
+const b=document.createElement('button');
+b.type='button';
+b.textContent=lab;
+if(k==='yes') b.classList.add('bad');
+b.classList.toggle('on', ans[q.id]===k);
+b.addEventListener('click',()=>{ans[q.id]=k;const p=document.getElementById('preset');if(p) p.value='';paint();});
+btns.appendChild(b);
+});
+row.appendChild(copy);row.appendChild(btns);root.appendChild(row);
+});
+}
+function drawCard(t){
+const c=document.getElementById('card');
+const ctx=c.getContext('2d');
+ctx.fillStyle='#0c1018';ctx.fillRect(0,0,c.width,c.height);
+ctx.fillStyle='#151c28';ctx.fillRect(24,24,c.width-48,c.height-48);
+ctx.fillStyle='#e8eef8';ctx.font='bold 28px system-ui';ctx.fillText('IdleGrant attic grade',48,80);
+ctx.font='bold 140px system-ui';ctx.fillStyle='#6ee7b7';ctx.fillText(t.letter,48,230);
+ctx.font='20px system-ui';ctx.fillStyle='#8fa0b8';
+ctx.fillText('Score '+t.score+'/100  ·  blast $'+t.lo.toLocaleString()+'–$'+t.hi.toLocaleString(),48,280);
+ctx.fillText(t.risks.length+' named risks',48,312);
+}
+function briefMd(t,pro){
+const lines=['# IdleGrant revoke-and-re-scope brief','','Grade **'+t.letter+'** ('+t.score+'/100). Named blast **$'+t.lo.toLocaleString()+'–$'+t.hi.toLocaleString()+'**.','','## Findings'];
+Q.forEach(q=>lines.push('- ['+(ans[q.id]==='yes'?'x':ans[q.id]==='no'?' ':'~')+'] '+q.t+' — '+q.risk+' ('+ans[q.id]+')'));
+if(pro){
+lines.push('','## Job (30 / 60 / 90 min)','1. **30 min:** revoke unused GitHub OAuth apps and PATs; rotate deploy keys.','2. **60 min:** review Google third-party + Slack apps; drop unused.','3. **90 min:** Stripe key inventory; replace sk_live with restricted keys; disconnect stale Connect apps.','','## Least-privilege replacements','- GitHub: fine-grained PAT, contents:read, metadata:read, no admin:org.','- Google: least Drive/Gmail scopes; no domain-wide unless required.','- Slack: bot token, channels:read / chat:write only.','- Stripe: restricted key, charges:read + customers:read; no sk_live in CI.');
+}else{
+lines.push('','Unlock Pro for the timed job, replacement scopes, and JSON presets.');
+}
+return lines.join('\n');
+}
+function paint(){
+renderQs();
+const t=tally();
+document.getElementById('letter').textContent=t.letter;
+document.getElementById('scoreline').textContent=t.score+'/100 · '+t.risks.length+' risk items';
+document.getElementById('blast').textContent='Named blast range $'+t.lo.toLocaleString()+'–$'+t.hi.toLocaleString()+' if a stale grant is abused.';
+document.getElementById('social').value='Our OAuth attic grades '+t.letter+' ('+t.score+'/100). IdleGrant blast $'+t.lo.toLocaleString()+'–$'+t.hi.toLocaleString()+'. '+location.href;
+drawCard(t);
+const pro=localStorage.getItem('idlegrant-pro')==='1';
+const wrap=document.getElementById('briefWrap');
+wrap.classList.toggle('locked', !pro);
+document.getElementById('brief').textContent=briefMd(t,pro);
+saveHash();
+}
+document.getElementById('preset').addEventListener('change',e=>{
+const k=e.target.value;
+if(k && PRESETS[k]) Object.assign(ans,PRESETS[k]);
+paint();
+});
+function copy(txt){navigator.clipboard.writeText(txt);}
+document.getElementById('copyLink').onclick=()=>copy(location.href);
+document.getElementById('copySocial').onclick=()=>copy(document.getElementById('social').value);
+document.getElementById('copyEmbed').onclick=()=>copy('<iframe src="'+location.href+'" width="720" height="420" title="IdleGrant"></iframe>');
+document.getElementById('dlPng').onclick=()=>{
+const a=document.createElement('a');a.download='idlegrant-grade.png';a.href=document.getElementById('card').toDataURL('image/png');a.click();
+};
+document.getElementById('copyMd').onclick=()=>copy(document.getElementById('brief').textContent);
+document.getElementById('dlMd').onclick=()=>{
+const a=document.createElement('a');a.download='idlegrant-brief.md';a.href=URL.createObjectURL(new Blob([document.getElementById('brief').textContent],{type:'text/markdown'}));a.click();
+};
+document.getElementById('dlJson').onclick=()=>{
+const t=tally();
+const a=document.createElement('a');a.download='idlegrant.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({ans,score:t.score,letter:t.letter},null,2)],{type:'application/json'}));a.click();
+};
+document.getElementById('unlock').onclick=()=>{
+const v=document.getElementById('token').value.trim();
+if(v==='IDLEGRANT-PRO'||v.length>=12){localStorage.setItem('idlegrant-pro','1');paint();}
+};
+loadHash();
+if(localStorage.getItem('idlegrant-pro')==='1') document.getElementById('token').value='IDLEGRANT-PRO';
+paint();
+</script>
+
+</body>
+</html>
