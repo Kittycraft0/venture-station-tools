@@ -1,5 +1,14 @@
 [
   {
+    "slug": "lonecrown-lockout-tariff",
+    "title": "LoneCrown",
+    "tagline": "Price a Microsoft 365 sole-admin lockout in dollars and print a one-page finance brief before MFA or Conditional Access takes the tenant offline.",
+    "product_type": "b2b_roi_audit_kit",
+    "price_usd": 12.0,
+    "tool_url": "https://venture-station.pages.dev/projects/lonecrown-lockout-tariff/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=lonecrown-lockout-tariff"
+  },
+  {
     "slug": "hungpair-winrate-hash",
     "title": "HungPair",
     "tagline": "Paste pairwise LLM-judge verdicts, fill the blanks, share a one-click win-rate URL.",

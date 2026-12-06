@@ -1,0 +1,195 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoneCrown — Price a Microsoft 365 sole-admin lockout</title>
+<style>
+:root{--bg:#0b1018;--card:#141c28;--ink:#e8eef8;--muted:#8ea0b8;--line:#243044;--gold:#e8c547;--ok:#4fd1a5;--bad:#ff7a7a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--gold)}header,main,footer{max-width:980px;margin:auto;padding:20px}
+.hero{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+h1{margin:0;font-size:1.8rem} .tag{color:var(--muted);max-width:52ch}
+.nav{display:flex;gap:10px;flex-wrap:wrap}.nav a,.btn{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#1a2434;color:var(--ink);text-decoration:none;cursor:pointer;font:inherit}
+.cta{background:var(--gold);color:#1a1400;border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;margin:10px 0 4px;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0f1622;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.kpi{font-size:1.6rem;color:var(--gold);margin:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.grade{font-size:2.4rem;margin:0}
+.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:88px;background:#0f1622;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.freepro{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.freepro{grid-template-columns:1fr}}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.phone{font-family:ui-monospace,Consolas,monospace;font-size:12px;border:1px dashed var(--gold);padding:10px;border-radius:8px}
+@media print{
+body{background:#fff;color:#111} header .nav,footer,.noprint,.share{display:none!important}
+main{max-width:100%} .card{break-inside:avoid;border-color:#ccc;background:#fff}
+@page{size:letter;margin:.6in}
+}
+</style>
+
+<meta name="description" content="Price a Microsoft 365 sole-admin lockout in dollars and print a one-page finance brief before MFA or Conditional Access takes the tenant offline." />
+<meta property="og:title" content="LoneCrown" />
+<meta property="og:description" content="Price a Microsoft 365 sole-admin lockout in dollars and print a one-page finance brief before MFA or Conditional Access takes the tenant offline." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/lonecrown-lockout-tariff/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LoneCrown", "description": "Price a Microsoft 365 sole-admin lockout in dollars and print a one-page finance brief before MFA or Conditional Access takes the tenant offline.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/lonecrown-lockout-tariff/index.html", "offers": {"@type": "Offer", "price": "12.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <div>
+      <h1>LoneCrown</h1>
+      <p class="tag">Price a Microsoft 365 sole-admin lockout in dollars and print a one-page finance brief before MFA or Conditional Access takes the tenant offline.</p>
+    </div>
+    <nav class="nav">
+      <a href="../../index.html">Back</a>
+      <a class="cta" href="../../checkout.html?slug=lonecrown-lockout-tariff">Get Full Kit / Access ($12.00)</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="grid">
+  <div class="card noprint">
+    <strong>Tenant inputs</strong>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" type="button" onclick="preset('law')">Preset: 8-seat firm</button>
+      <button class="btn" type="button" onclick="preset('msp')">Preset: 1-person MSP</button>
+      <button class="btn" type="button" onclick="preset('shop')">Preset: e-comm shop</button>
+    </div>
+    <label>Tenant display name</label>
+    <input id="name" value="Northwind Books LLC" oninput="calc()">
+    <label>Daily invoicing + mail value ($)</label>
+    <input id="daily" type="number" min="0" value="2400" oninput="calc()">
+    <label>Users blocked from Outlook/Teams</label>
+    <input id="users" type="number" min="1" value="12" oninput="calc()">
+    <label>Estimated lockout hours (default 72)</label>
+    <input id="hours" type="number" min="1" value="72" oninput="calc()">
+    <label>Emergency MSP hourly rate ($)</label>
+    <input id="msp" type="number" min="0" value="225" oninput="calc()">
+    <label>Second admin-capable license cost ($ / yr)</label>
+    <input id="lic" type="number" min="0" value="264" oninput="calc()">
+    <label>Annual lockout probability (slider)</label>
+    <input id="prob" type="range" min="1" max="80" value="18" oninput="calc()">
+    <div class="row">
+      <label><input id="eaa" type="checkbox" onchange="calc()"> Emergency-access (break-glass) account exists</label>
+      <label><input id="dual" type="checkbox" onchange="calc()"> Dual Global Admin already exists</label>
+    </div>
+  </div>
+  <div class="card" id="brief">
+    <p class="kpi" id="headline">$0 lockout exposure</p>
+    <p id="sub"></p>
+    <p class="grade" id="grade"></p>
+    <table width="100%" id="tbl"></table>
+    <p><strong>Dual-admin policy checklist</strong></p>
+    <ul id="chk"></ul>
+    <p><strong>MFA / Conditional Access rollback notes</strong></p>
+    <p>Keep a second cloud-only Global Admin outside CA policies; store break-glass credentials in a sealed envelope and a hardware key; never enroll the emergency account in the same MFA app as the founder. After any CA change, test sign-in from a second device before closing the session. Document the 72-hour phone/IVR path below.</p>
+    <div class="phone" id="card72"></div>
+  </div>
+</section>
+<section class="card noprint" style="margin-top:16px">
+  <strong>Share Bar</strong>
+  <div class="share">
+    <button class="btn" type="button" onclick="copyLink()">Copy Share Link</button>
+    <button class="btn" type="button" onclick="copyBlurb()">Copy Slack/email blurb</button>
+    <button class="btn" type="button" onclick="dl('json')">Download JSON</button>
+    <button class="btn" type="button" onclick="dl('csv')">Download CSV</button>
+    <button class="btn" type="button" onclick="dl('md')">Download Markdown brief</button>
+    <button class="btn" type="button" onclick="print()">Print one-page brief</button>
+    <label><input id="pledge" type="checkbox" onchange="calc()"> $1 pledge chip: I will not be the only Global Admin</label>
+  </div>
+  <p id="social"></p>
+  <canvas id="cv" width="720" height="380" style="width:100%;max-width:720px;border-radius:10px;border:1px solid var(--line)"></canvas>
+  <label>Embeddable Admin twin badge</label>
+  <textarea id="embed" readonly></textarea>
+</section>
+<section class="card noprint" style="margin-top:16px">
+  <strong>Free vs. Pro Kit</strong>
+  <div class="freepro">
+    <div>
+      <p class="ok"><strong>Free in this browser</strong></p>
+      <p>Live dollar-leakage estimator, A–F grade, hash-encoded URL state, copy blurb, canvas share card, iframe badge snippet, print CSS brief, JSON/CSV/Markdown export of your numbers.</p>
+    </div>
+    <div>
+      <p class="bad"><strong>Pro Kit ($12.00 one-time)</strong></p>
+      <p>Downloadable calibrated JSON presets by vertical, operator Markdown playbook (MFA rollback + 72-hour IVR), standalone offline source, and supporter wall credit. Optional $1 public pledge chip as a shareable growth surface.</p>
+      <p><a class="cta btn" href="../../checkout.html?slug=lonecrown-lockout-tariff">Get Full Kit / Access ($12.00)</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="noprint"><a href="../../index.html">← Back to catalog</a> · LoneCrown b2b_roi_audit_kit · $12 one-time client-side kit</footer>
+<script>
+const $=id=>document.getElementById(id);
+function money(n){return '$'+Math.round(n).toLocaleString()}
+function state(){return{
+  name:$('name').value,daily:+$('daily').value||0,users:+$('users').value||1,
+  hours:+$('hours').value||72,msp:+$('msp').value||0,lic:+$('lic').value||0,
+  prob:+$('prob').value,eaa:$('eaa').checked,dual:$('dual').checked,pledge:$('pledge').checked
+}}
+function compute(s){
+  const days=s.hours/24, lost=s.daily*days, mspHrs=Math.max(8,s.hours*0.15), mspCost=mspHrs*s.msp;
+  const exposure=lost+mspCost, monthly=exposure*(s.prob/100)/12, pay=s.lic<=0?0:(s.lic/Math.max(monthly,0.01))*30;
+  let score=40; if(s.dual)score+=30; if(s.eaa)score+=20; if(s.users<=2)score+=5; if(s.hours<=24)score+=5; if(s.prob<10)score+=10;
+  if(!s.dual)score-=15; const g=score>=90?'A':score>=80?'B':score>=70?'C':score>=55?'D':'F';
+  return {days,lost,mspHrs,mspCost,exposure,monthly,pay,g,score};
+}
+function preset(k){
+  const p={law:{name:'Harbor & Pike LLP',daily:3800,users:8,hours:72,msp:250,lic:264,prob:22},
+    msp:{name:'SoloStack MSP',daily:1600,users:4,hours:48,msp:175,lic:264,prob:15},
+    shop:{name:'BrightCart Retail',daily:5200,users:18,hours:72,msp:225,lic:300,prob:25}};
+  const x=p[k]; Object.keys(x).forEach(k2=>{if($(k2).type==='range'||$(k2).type==='number')$(k2).value=x[k2]; else $(k2).value=x[k2]});
+  calc();
+}
+function calc(){
+  const s=state(), r=compute(s);
+  $('headline').textContent=money(r.exposure)+' lockout exposure';
+  $('sub').textContent=s.name+' · '+s.users+' users · '+s.hours+'h · p='+s.prob+'%/yr · monthly risk '+money(r.monthly)+' · payback '+Math.round(r.pay)+' days vs second admin license';
+  $('grade').textContent='Preparedness '+r.g+' ('+r.score+')';
+  $('tbl').innerHTML='<tr><td>Lost invoicing/mail</td><td>'+money(r.lost)+'</td></tr><tr><td>Emergency MSP hours</td><td>'+r.mspHrs.toFixed(1)+'h · '+money(r.mspCost)+'</td></tr><tr><td>Second license (annual)</td><td>'+money(s.lic)+'</td></tr><tr><td>Break-glass / dual GA</td><td>'+(s.eaa?'Yes':'No')+' / '+(s.dual?'Yes':'No')+'</td></tr>';
+  $('chk').innerHTML=['Two cloud-only Global Admins, neither the founder-only path','Named emergency-access account excluded from CA and MFA apps','Quarterly break-glass sign-in test logged to finance','License budgeted: '+money(s.lic)+'/yr vs '+money(r.monthly)+'/mo risk'].map(t=>'<li>'+t+'</li>').join('');
+  $('card72').innerHTML='72-HOUR PHONE PATH · '+s.name+'<br>1) Call Microsoft 365 support IVR as billed tenant<br>2) Ask for Data Protection / tenant lockout · ticket # ____<br>3) MSP on-call '+money(s.msp)+'/h · do not reset founder MFA until second admin is live<br>4) Finance: exposure '+money(r.exposure)+' · grade '+r.g;
+  const hash=btoa(unescape(encodeURIComponent(JSON.stringify(s)))).replace(/=+$/,'');
+  history.replaceState(null,'','#'+hash);
+  const blurb='LoneCrown: '+s.name+' faces '+money(r.exposure)+' if the sole Global Admin locks out for '+s.hours+'h. Grade '+r.g+'. Second admin license pays back in ~'+Math.round(r.pay)+' days. I will not be the only Global Admin.';
+  $('social').textContent=blurb+(s.pledge?' · Pledge chip on.':'');
+  $('embed').value='<iframe title="LoneCrown Admin twin badge" src="'+location.href.split('#')[0]+'#'+hash+'" width="360" height="140" style="border:0"></iframe>';
+  draw(s,r);
+  window.__last={s,r,blurb};
+}
+function draw(s,r){
+  const c=$('cv'),x=c.getContext('2d');
+  x.fillStyle='#0f1622';x.fillRect(0,0,720,380);
+  x.fillStyle='#e8c547';x.font='bold 28px Segoe UI';x.fillText('LoneCrown',32,50);
+  x.fillStyle='#e8eef8';x.font='20px Segoe UI';x.fillText(s.name,32,90);
+  x.font='bold 48px Segoe UI';x.fillText('Grade '+r.g,32,160);
+  x.font='bold 36px Segoe UI';x.fillStyle='#ffb347';x.fillText(money(r.exposure)+' at risk',32,220);
+  x.fillStyle='#8ea0b8';x.font='16px Segoe UI';x.fillText(s.hours+'h lockout · monthly risk '+money(r.monthly)+' · payback '+Math.round(r.pay)+'d',32,260);
+  x.fillText(s.pledge?'Pledge: I will not be the only Global Admin':'Share this card with finance / ops',32,300);
+  x.fillStyle='#4fd1a5';x.fillRect(32,330,s.dual?400:80,10);
+}
+function copyLink(){navigator.clipboard.writeText(location.href)}
+function copyBlurb(){navigator.clipboard.writeText(window.__last.blurb)}
+function dl(kind){
+  const {s,r,blurb}=window.__last; let name='lonecrown',body='',mime='text/plain';
+  if(kind==='json'){body=JSON.stringify({s,r},null,2);name+='.json';mime='application/json'}
+  else if(kind==='csv'){body='metric,value\nexposure,'+r.exposure+'\nmonthly,'+r.monthly+'\ngrade,'+r.g+'\npayback_days,'+r.pay;name+='.csv';mime='text/csv'}
+  else {body='# LoneCrown brief\\n\\n'+blurb+'\\n\\nExposure: '+r.exposure;name+='.md'}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:mime}));a.download=name;a.click();
+}
+(function boot(){
+  if(location.hash.length>2){try{const s=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+    ['name','daily','users','hours','msp','lic','prob'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});
+    $('eaa').checked=!!s.eaa;$('dual').checked=!!s.dual;$('pledge').checked=!!s.pledge;
+  }catch(e){}}
+  calc();
+})();
+</script>
+
+</body>
+</html>
