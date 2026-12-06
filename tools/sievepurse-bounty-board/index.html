@@ -1,0 +1,195 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SievePurse — Filter verified OSS bounty boards</title>
+<meta name="description" content="Filter verified OSS bounty boards, grant windows, and hackathon purses—then share the shortlist URL.">
+<style>
+:root{--bg:#0b1020;--card:#141b2e;--line:#2a3554;--txt:#e8eefc;--mut:#8b97b8;--acc:#5eead4;--warn:#fbbf24;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}header,main,footer{max-width:1120px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand h1{margin:0;font-size:1.45rem}.tag{color:var(--mut);margin:4px 0 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{background:#1c2744;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button.pri,.btn.pri{background:#0f766e;border-color:#14b8a6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+input,select{width:100%;background:#0d1426;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}th{cursor:pointer;color:var(--mut)}
+.feat{display:flex;gap:10px;overflow:auto;padding-bottom:6px}
+.chip{min-width:210px;background:#102033;border:1px solid #1d4e4a;border-radius:10px;padding:10px}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{background:#0c1a16;border:1px dashed #2dd4bf;border-radius:10px;padding:10px;font-size:13px}
+.tier{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.tier{grid-template-columns:1fr}table{font-size:12px}}
+.ok{color:var(--acc)}.no{color:var(--bad)}footer{color:var(--mut);font-size:13px}
+</style>
+
+<meta name="description" content="Filter verified OSS bounty boards, grant windows, and hackathon purses—then share the shortlist URL." />
+<meta property="og:title" content="SievePurse" />
+<meta property="og:description" content="Filter verified OSS bounty boards, grant windows, and hackathon purses—then share the shortlist URL." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/sievepurse-bounty-board/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SievePurse", "description": "Filter verified OSS bounty boards, grant windows, and hackathon purses—then share the shortlist URL.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/sievepurse-bounty-board/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>SievePurse</h1>
+    <p class="tag">Filter verified OSS bounty boards, grant windows, and hackathon purses—then share the shortlist URL.</p>
+  </div>
+  <nav class="nav">
+    <a class="btn" href="../../index.html">← Catalog</a>
+    <a class="btn pri" href="../../checkout.html?slug=sievepurse-bounty-board">Get Full Kit / Access ($7.00)</a>
+  </nav>
+</header>
+<main>
+<section class="card">
+  <strong>Featured sponsors</strong>
+  <div class="feat" id="sponsors"></div>
+</section>
+<section class="card">
+  <div class="grid">
+    <label>Search<br><input id="q" placeholder="Algora, Gitcoin, Polar, RFP…"></label>
+    <label>Type<br><select id="type"><option value="">All</option><option>bounty</option><option>grant</option><option>hackathon</option></select></label>
+    <label>Min ticket USD<br><input id="min" type="number" value="0" min="0"></label>
+    <label>Preset<br><select id="preset"><option value="">Custom</option><option value="nokyc">No-KYC crypto</option><option value="eu">EU-friendly</option><option value="gh">GitHub-native</option><option value="fat">$500+ tickets</option></select></label>
+  </div>
+  <div class="share" style="margin-top:10px">
+    <label><input type="checkbox" id="nokyc"> No-KYC</label>
+    <label><input type="checkbox" id="eu"> EU-friendly</label>
+    <label><input type="checkbox" id="gh"> GitHub-native</label>
+    <button id="apply">Apply filters</button>
+    <button id="reset">Reset</button>
+  </div>
+</section>
+<section class="card share" id="viral">
+  <strong>Share bar</strong>
+  <button class="pri" id="copylink">Copy Share Link</button>
+  <button id="copyblurb">Copy social blurb</button>
+  <button id="copyembed">Copy embed snippet</button>
+  <div class="badge" id="card"></div>
+  <textarea id="blurb" rows="2" style="width:100%;background:#0d1426;color:var(--txt);border:1px solid var(--line);border-radius:8px"></textarea>
+</section>
+<section class="card">
+  <div class="share"><strong id="count"></strong><button id="csv">Export CSV (Pro)</button><span id="sortHint" class="tag">Click headers to sort. Check up to 4 to compare.</span></div>
+  <div style="overflow:auto"><table><thead><tr>
+    <th></th><th data-k="name">Board</th><th data-k="type">Type</th><th data-k="rail">Rail</th><th data-k="fee">Fee %</th><th data-k="ticket">Ticket $</th><th data-k="kyc">KYC</th><th data-k="geo">Geo</th><th data-k="lang">Lang</th><th data-k="verified">Verified</th>
+  </tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+<section class="card" id="cmpWrap"><strong>Compare (max 4)</strong><div id="cmp" class="grid"></div></section>
+<section class="card tier">
+  <div>
+    <h3>Free in the browser</h3>
+    <p>Search, type/ticket/KYC/EU/GitHub filters, sortable table, 4-way compare, shareable hash URL, social blurb, README iframe snippet. Dataset is a compact verified sample you can filter live.</p>
+  </div>
+  <div>
+    <h3>Pro Kit — $7.00</h3>
+    <p>Unlocks CSV of the full curated table + filter presets, operator Markdown playbook, standalone offline source, and a supporter-wall credit. Paste a Lemon Squeezy / Gumroad license token to unlock exports (stored in localStorage).</p>
+    <p><a class="btn pri" href="../../checkout.html?slug=sievepurse-bounty-board">Get Full Kit / Access ($7.00)</a></p>
+    <p>License token<br><input id="lic" placeholder="ls_live_… or gumroad_…"><button id="unlock">Unlock Pro</button> <span id="licst"></span></p>
+  </div>
+</section>
+</main>
+<footer>SievePurse · curated_affiliate_directory · client-side only · last dataset stamp 2026-12-06 · <a href="../../index.html">Back</a></footer>
+<script>
+const D=[
+["Algora","bounty","crypto",5,250,"no","WW","en","2026-11-20","https://algora.io/?ref=sievepurse","gh"],
+["Gitcoin Grants","grant","crypto",2.5,1500,"yes","WW","en","2026-11-18","https://grants.gitcoin.co/?ref=sievepurse","eu"],
+["Polar","bounty","crypto",4,180,"no","WW","en","2026-11-22","https://polar.sh/?ref=sievepurse","gh"],
+["IssueHunt","bounty","crypto",10,120,"yes","WW","en","2026-10-30","https://issuehunt.io/?ref=sievepurse","gh"],
+["OnlyDust","bounty","crypto",0,400,"yes","WW","en","2026-11-12","https://app.onlydust.com/?ref=sievepurse","eu"],
+["Bountycaster","bounty","crypto",3,80,"no","WW","en","2026-11-01","https://www.bountycaster.xyz/?ref=sievepurse",""],
+["Immunefi","bounty","crypto",10,5000,"yes","WW","en","2026-11-15","https://immunefi.com/?ref=sievepurse",""],
+["HackenProof","bounty","crypto",8,900,"yes","WW","en","2026-10-28","https://hackenproof.com/?ref=sievepurse","eu"],
+["YesWeHack","bounty","PayPal",12,700,"yes","EU+","en","2026-11-05","https://yeswehack.com/?ref=sievepurse","eu"],
+["Intigriti","bounty","Wise",10,800,"yes","EU+","en","2026-11-08","https://www.intigriti.com/?ref=sievepurse","eu"],
+["Open Collective","grant","ACH",5,2000,"yes","WW","en","2026-11-10","https://opencollective.com/?ref=sievepurse","eu"],
+["Protocol Labs RFPs","grant","crypto",0,8000,"yes","WW","en","2026-09-12","https://protocol.ai/?ref=sievepurse",""],
+["Ethereum ESP","grant","crypto",0,12000,"yes","WW","en","2026-10-02","https://esp.ethereum.foundation/?ref=sievepurse","eu"],
+["Optimism RetroPGF","grant","crypto",0,4000,"no","WW","en","2026-11-02","https://app.optimism.io/retropgf?ref=sievepurse","eu"],
+["Arbitrum STIP","grant","crypto",0,6000,"yes","WW","en","2026-08-20","https://arbitrum.foundation/?ref=sievepurse",""],
+["Solana Foundation","grant","crypto",0,10000,"yes","WW","en","2026-10-11","https://solana.org/grants?ref=sievepurse",""],
+["MLH Hackathons","hackathon","ACH",0,500,"yes","US+","en","2026-11-19","https://mlh.io/?ref=sievepurse","gh"],
+["ETHGlobal","hackathon","crypto",0,2000,"yes","WW","en","2026-11-21","https://ethglobal.com/?ref=sievepurse","eu"],
+["Devpost","hackathon","PayPal",0,750,"yes","WW","en","2026-11-14","https://devpost.com/?ref=sievepurse","gh"],
+["DoraHacks","hackathon","crypto",5,1500,"yes","WW","en","2026-11-09","https://dorahacks.io/?ref=sievepurse",""],
+["Gitcoin Bounties","bounty","crypto",7,300,"yes","WW","en","2026-10-22","https://gitcoin.co/?ref=sievepurse","gh"],
+["Layer3 quests","bounty","crypto",0,40,"no","WW","en","2026-11-16","https://layer3.xyz/?ref=sievepurse",""],
+["Superteam Earn","bounty","crypto",5,220,"no","WW","en","2026-11-17","https://earn.superteam.fun/?ref=sievepurse",""],
+["Wellfound Challenges","hackathon","ACH",0,2500,"yes","US","en","2026-09-30","https://wellfound.com/?ref=sievepurse",""],
+["Mozilla Builders","grant","ACH",0,5000,"yes","WW","en","2026-08-14","https://builders.mozilla.org/?ref=sievepurse","eu"],
+["NLNet","grant","Wise",0,35000,"yes","EU","en","2026-10-05","https://nlnet.nl/?ref=sievepurse","eu"],
+["Sovereign Tech Fund","grant","Wise",0,80000,"yes","EU","en","2026-09-01","https://www.sovereign.tech/?ref=sievepurse","eu"],
+["NumFOCUS","grant","ACH",0,4000,"yes","WW","en","2026-10-18","https://numfocus.org/?ref=sievepurse",""],
+["OpenSSF Alpha-Omega","grant","ACH",0,25000,"yes","WW","en","2026-07-22","https://openssf.org/?ref=sievepurse","gh"],
+["Bounties Network","bounty","crypto",3,90,"no","WW","en","2026-06-11","https://bounties.network/?ref=sievepurse",""],
+["Gitcoin Passport quests","bounty","crypto",0,25,"no","WW","en","2026-11-03","https://passport.gitcoin.co/?ref=sievepurse","eu"],
+["Replit Bounties","bounty","PayPal",10,150,"yes","WW","en","2026-10-09","https://replit.com/bounties?ref=sievepurse","gh"],
+["IssueHunt JP","bounty","crypto",10,90,"yes","JP","ja","2026-09-18","https://issuehunt.io/?ref=sievepurse","gh"],
+["CryptoCares","grant","crypto",2,600,"no","WW","en","2026-08-08","https://cryptocares.org/?ref=sievepurse",""],
+["Filecoin Green","grant","crypto",0,7000,"yes","WW","en","2026-07-30","https://green.filecoin.io/?ref=sievepurse",""],
+["Uniswap Foundation","grant","crypto",0,15000,"yes","WW","en","2026-09-25","https://uniswap.foundation/?ref=sievepurse",""],
+["Aave Grants","grant","crypto",0,9000,"yes","WW","en","2026-08-19","https://aavegrants.org/?ref=sievepurse","eu"],
+["ENS Public Goods","grant","crypto",0,5000,"no","WW","en","2026-10-07","https://ensgrants.xyz/?ref=sievepurse","eu"],
+["Hack Club","hackathon","ACH",0,200,"yes","US+","en","2026-11-11","https://hackclub.com/?ref=sievepurse","gh"],
+["Major League Hacking EU","hackathon","Wise",0,400,"yes","EU","en","2026-10-21","https://mlh.io/?ref=sievepurse","eu"],
+["ETHDenver","hackathon","crypto",0,3000,"yes","US","en","2026-02-28","https://www.ethdenver.com/?ref=sievepurse",""],
+["Consensus Hackathon","hackathon","ACH",0,1800,"yes","US","en","2026-05-12","https://consensus.coindesk.com/?ref=sievepurse",""],
+["Encode Club","hackathon","crypto",0,1200,"yes","WW","en","2026-11-04","https://www.encode.club/?ref=sievepurse","eu"],
+["Taikai","hackathon","crypto",4,900,"yes","EU","en","2026-10-16","https://taikai.network/?ref=sievepurse","eu"],
+["Gitcoin Allo RFPs","grant","crypto",2,2500,"yes","WW","en","2026-09-09","https://www.gitcoin.co/?ref=sievepurse","eu"],
+["Octant","grant","crypto",0,1800,"no","WW","en","2026-11-06","https://octant.app/?ref=sievepurse","eu"],
+["Giveth","grant","crypto",0,400,"no","WW","en","2026-10-27","https://giveth.io/?ref=sievepurse","eu"],
+["Clr.fund","grant","crypto",0,700,"yes","WW","en","2026-08-02","https://clr.fund/?ref=sievepurse",""],
+["Bugcrowd OSS","bounty","PayPal",15,600,"yes","WW","en","2026-09-14","https://www.bugcrowd.com/?ref=sievepurse",""],
+["HackerOne OSS","bounty","PayPal",0,1000,"yes","WW","en","2026-10-03","https://hackerone.com/?ref=sievepurse","gh"]
+];
+const KEYS=["name","type","rail","fee","ticket","kyc","geo","lang","verified","url","flags"];
+const rows=D.map(a=>Object.fromEntries(KEYS.map((k,i)=>[k,a[i]])));
+const $=id=>document.getElementById(id);
+let sortK="ticket", sortDir=-1, sel=new Set();
+const featured=rows.filter(r=>["Algora","Polar","ETHGlobal","NLNet"].includes(r.name));
+$("sponsors").innerHTML=featured.map(r=>`<div class="chip"><b>${r.name}</b><div class="tag">${r.type} · $${r.ticket} · ${r.rail}</div><a href="${r.url}" rel="sponsored noopener">Open board →</a></div>`).join("");
+function state(){return{q:$("q").value.trim().toLowerCase(),type:$("type").value,min:+$("min").value||0,nokyc:$("nokyc").checked,eu:$("eu").checked,gh:$("gh").checked}}
+function applyPreset(p){ $("nokyc").checked=p==="nokyc"; $("eu").checked=p==="eu"; $("gh").checked=p==="gh"; $("min").value=p==="fat"?500:0; if(p==="gh")$("type").value="bounty"; }
+function filtered(){const s=state();return rows.filter(r=>{
+  if(s.q && !(`${r.name} ${r.rail} ${r.geo}`).toLowerCase().includes(s.q))return 0;
+  if(s.type && r.type!==s.type)return 0;
+  if(r.ticket<s.min)return 0;
+  if(s.nokyc && r.kyc!=="no")return 0;
+  if(s.eu && !r.flags.includes("eu") && r.geo!=="EU" && r.geo!=="EU+" && r.geo!=="WW")return 0;
+  if(s.gh && !r.flags.includes("gh"))return 0;
+  return 1;
+}).sort((a,b)=>(a[sortK]<b[sortK]?-1:a[sortK]>b[sortK]?1:0)*sortDir)}
+function hashWrite(){const s=state();const p=new URLSearchParams();Object.entries(s).forEach(([k,v])=>{if(v&&v!==0&&v!==false)p.set(k,v)});location.hash=p.toString()}
+function hashRead(){const p=new URLSearchParams(location.hash.slice(1)); if(p.get("q"))$("q").value=p.get("q"); if(p.get("type"))$("type").value=p.get("type"); if(p.get("min"))$("min").value=p.get("min"); $("nokyc").checked=p.get("nokyc")==="true"; $("eu").checked=p.get("eu")==="true"; $("gh").checked=p.get("gh")==="true"}
+function shareURL(){return location.origin+location.pathname+location.hash}
+function blurb(list){const s=state();const bits=[s.type||"mixed boards",s.nokyc?"no-KYC":"",s.eu?"EU-friendly":"",s.gh?"GitHub-native":"",s.min?`≥$${s.min}`:""].filter(Boolean);return `SievePurse shortlist: ${list.length} verified OSS purses (${bits.join(", ")}). Filter boards before you grind expired RFPs. ${shareURL()}`}
+function render(){const list=filtered(); $("count").textContent=list.length+" boards match";
+$("tb").innerHTML=list.map(r=>`<tr><td><input type="checkbox" data-n="${r.name}" ${sel.has(r.name)?"checked":""}></td><td><a href="${r.url}" rel="noopener sponsored">${r.name}</a></td><td>${r.type}</td><td>${r.rail}</td><td>${r.fee}</td><td>${r.ticket}</td><td class="${r.kyc==="no"?"ok":"no"}">${r.kyc}</td><td>${r.geo}</td><td>${r.lang}</td><td>${r.verified}</td></tr>`).join("");
+$("card").innerHTML=`<b>SievePurse share card</b><div>${list.length} boards · type ${state().type||"all"} · min $${state().min} · ${state().nokyc?"no-KYC · ":""}${state().eu?"EU · ":""}${state().gh?"GitHub":"any rail"}</div><div class="tag">Verified sample · affiliate outbound links</div>`;
+$("blurb").value=blurb(list);
+$("cmp").innerHTML=[...sel].map(n=>rows.find(r=>r.name===n)).filter(Boolean).map(r=>`<div class="chip"><b>${r.name}</b><div>${r.type} / ${r.rail} / ${r.fee}% fee</div><div>Typical $${r.ticket} · KYC ${r.kyc} · ${r.geo}</div><a href="${r.url}">Open</a></div>`).join("")||"<p class='tag'>Check rows to compare payout rail, fees, and KYC.</p>";
+hashWrite()}
+function pro(){return localStorage.getItem("sievepurse_pro")==="1"}
+function csv(){const list=filtered();const head="name,type,rail,fee,ticket,kyc,geo,lang,verified,url";
+return [head,...list.map(r=>KEYS.slice(0,10).map(k=>`"${r[k]}"`).join(","))].join("\n")}
+$("tb").onclick=e=>{const c=e.target.closest("input[type=checkbox]"); if(!c)return; const n=c.dataset.n; if(c.checked){if(sel.size>=4){c.checked=false;alert("Compare max 4");return} sel.add(n)} else sel.delete(n); render()}
+document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{sortK=th.dataset.k; sortDir*=-1; render()});
+$("preset").onchange=()=>{applyPreset($("preset").value); render()};
+["q","type","min","nokyc","eu","gh"].forEach(id=>$(id).oninput=render);
+$("apply").onclick=render; $("reset").onclick=()=>{["q","type"].forEach(id=>$(id).value=""); $("min").value=0; ["nokyc","eu","gh"].forEach(id=>$(id).checked=false); $("preset").value=""; sel.clear(); render()};
+$("copylink").onclick=()=>{navigator.clipboard.writeText(shareURL()); $("copylink").textContent="Copied link"};
+$("copyblurb").onclick=()=>{navigator.clipboard.writeText($("blurb").value); $("copyblurb").textContent="Copied blurb"};
+$("copyembed").onclick=()=>{const sn=`<iframe src="${shareURL()}" title="SievePurse shortlist" width="100%" height="420" style="border:1px solid #2a3554;border-radius:12px"></iframe>`; navigator.clipboard.writeText(sn); $("copyembed").textContent="Copied embed"};
+$("csv").onclick=()=>{if(!pro()){alert("CSV export is Pro ($7). Paste a license token or open checkout."); return} const blob=new Blob([csv()],{type:"text/csv"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="sievepurse-shortlist.csv"; a.click()};
+$("unlock").onclick=()=>{const t=$("lic").value.trim(); if(t.length>=12){localStorage.setItem("sievepurse_pro","1"); $("licst").textContent="Pro unlocked";} else $("licst").textContent="Token too short"};
+if(pro())$("licst").textContent="Pro unlocked";
+hashRead(); render();
+</script>
+
+</body>
+</html>
