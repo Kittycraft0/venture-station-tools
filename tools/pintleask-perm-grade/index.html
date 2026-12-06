@@ -1,0 +1,304 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PintleAsk — 60-second A–F grade for permission prompts</title>
+<style>
+:root{--bg:#0b0e14;--card:#141922;--ink:#e8edf5;--mut:#8b95a8;--line:#243044;--acc:#6ee7b7;--warn:#fbbf24;--bad:#fb7185;--pro:#a78bfa}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 ui-sans-serif,system-ui,Segoe UI,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1a2438 0%,var(--bg) 55%);color:var(--ink)}
+a{color:var(--acc)}header,main,footer{max-width:920px;margin:0 auto;padding:20px}
+h1{font-size:1.7rem;margin:.2rem 0} .tag{color:var(--mut);margin:0 0 1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.q{display:block;margin:10px 0 4px;font-weight:600}
+select,input[type=text]{background:#0e131c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.radios{display:flex;flex-wrap:wrap;gap:8px} .radios label{font-weight:400;background:#0e131c;border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--acc);color:#062016;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:#1c2433;color:var(--ink);border:1px solid var(--line)}
+.grade{font-size:4rem;font-weight:800;line-height:1} .bars div{margin:8px 0} .bar{height:10px;background:#1c2433;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--bad),var(--warn),var(--acc));width:0;transition:width .4s}
+.meter{height:16px;background:#1c2433;border-radius:99px;position:relative;overflow:hidden} .meter i{position:absolute;top:0;bottom:0;width:4px;background:#fff}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.kit{grid-template-columns:1fr}}
+.badge{background:#0e131c;padding:8px 10px;border-radius:8px;font-size:12px;border:1px solid var(--line)}
+#shareText{width:100%;min-height:72px;background:#0e131c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+canvas{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.prolock{opacity:.55;filter:grayscale(.3)}
+</style>
+
+<meta name="description" content="60-second A–F grade for when your PWA or SaaS actually asks for notifications, camera, and location." />
+<meta property="og:title" content="PintleAsk" />
+<meta property="og:description" content="60-second A–F grade for when your PWA or SaaS actually asks for notifications, camera, and location." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/pintleask-perm-grade/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PintleAsk", "description": "60-second A–F grade for when your PWA or SaaS actually asks for notifications, camera, and location.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/pintleask-perm-grade/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<div id="vs-studio-bar" style="position:sticky;top:0;z-index:9999;background:#0b1220;border-bottom:1px solid #1e293b;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;align-items:center;gap:10px;font-size:13px"><a href="../../index.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; VentureStation</a><span style="color:#94a3b8">Free client-side tool &middot; Zero login</span></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a href="../../checkout.html?slug=pintleask-perm-grade" data-vs-track="click" style="color:#04121d;background:#38bdf8;padding:4px 11px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:700">Offline Pro Kit .zip ($7.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" data-vs-track="click" style="color:#e2e8f0;background:#1e293b;border:1px solid #334155;padding:4px 10px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600">Support on Ko-fi</a></div></div>
+
+<header>
+  <a href="../../index.html">← Back</a>
+  <h1>PintleAsk</h1>
+  <p class="tag">60-second A–F grade for when your PWA or SaaS actually asks for notifications, camera, and location.</p>
+  <div class="row">
+    <button type="button" id="presetIndie">Preset: Indie PWA</button>
+    <button type="button" class="ghost" id="presetSaaS">Preset: First-paint SaaS</button>
+    <button type="button" class="ghost" id="presetGold">Preset: Gesture-gated</button>
+  </div>
+</header>
+<main>
+<section class="card" id="quiz">
+  <label class="q">When do you fire the first permission prompt?</label>
+  <div class="radios" id="when" data-k="when"></div>
+  <label class="q">Which APIs do you request on that first prompt?</label>
+  <div class="radios" id="apis" data-k="apis"></div>
+  <label class="q">Do you set Permissions-Policy / Feature-Policy headers?</label>
+  <div class="radios" data-k="policy"></div>
+  <label class="q">iOS: do you wait for Add to Home Screen before asking?</label>
+  <div class="radios" data-k="ios"></div>
+  <label class="q">Quiet hours: do you suppress prompts 22:00–08:00 local?</label>
+  <div class="radios" data-k="quiet"></div>
+  <label class="q">After Deny, do you honor a 7+ day cooldown?</label>
+  <div class="radios" data-k="cool"></div>
+  <label class="q">Custom rationale UI before the browser chrome?</label>
+  <div class="radios" data-k="rationale"></div>
+  <label class="q">Fallback if denied: email/SMS opt-in offered?</label>
+  <div class="radios" data-k="fallback"></div>
+  <label class="q">Tied to a real user gesture (click/tap) same turn?</label>
+  <div class="radios" data-k="gesture"></div>
+  <label class="q">Push subscription only after Notification.granted?</label>
+  <div class="radios" data-k="push"></div>
+  <label class="q">Camera/mic requested only on a capture affordance?</label>
+  <div class="radios" data-k="capture"></div>
+  <label class="q">Copy names the concrete payoff in one sentence?</label>
+  <div class="radios" data-k="copy"></div>
+</section>
+<section class="card">
+  <div class="row">
+    <div><div class="grade" id="letter">—</div><div id="roast" class="tag"></div></div>
+    <div style="flex:1;min-width:220px">
+      <div>Peer percentile <b id="pct">—</b></div>
+      <div class="meter"><i id="pctNeedle"></i></div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h3>Share Bar</h3>
+  <canvas id="card" width="800" height="420"></canvas>
+  <p><textarea id="shareText" readonly></textarea></p>
+  <div class="row">
+    <button type="button" id="copyShare">Copy share text</button>
+    <button type="button" class="ghost" id="dlPng">Download PNG</button>
+  </div>
+</section>
+<section class="card kit">
+  <div>
+    <h3>Fix kit</h3>
+    <div id="kit"></div>
+  </div>
+  <div class="prolock" id="pro">
+    <h3>Pro snippets</h3>
+    <p class="tag">Headers, cooldown, and quiet-hours snippets in the $7 kit.</p>
+    <div class="badge">Permissions-Policy · cooldown · iOS A2HS gate</div>
+  </div>
+</section>
+</main>
+<footer class="tag">PintleAsk · client-side only · VentureStation</footer>
+<script>
+(function () {
+  const YESNO = [
+    { k: "yes", label: "Yes", s: 12 },
+    { k: "partial", label: "Partial", s: 6 },
+    { k: "no", label: "No", s: 0 }
+  ];
+  const WHEN = [
+    { k: "gesture", label: "After a task gesture", s: 16 },
+    { k: "onboard", label: "During onboarding", s: 8 },
+    { k: "firstpaint", label: "On first paint", s: 0 }
+  ];
+  const APIS = [
+    { k: "one", label: "One API", s: 12 },
+    { k: "two", label: "Two APIs", s: 6 },
+    { k: "stack", label: "Notification + camera + geo", s: 0 }
+  ];
+  const Q = [
+    { k: "when", opts: WHEN },
+    { k: "apis", opts: APIS },
+    { k: "policy", opts: YESNO },
+    { k: "ios", opts: YESNO },
+    { k: "quiet", opts: YESNO },
+    { k: "cool", opts: YESNO },
+    { k: "rationale", opts: YESNO },
+    { k: "fallback", opts: YESNO },
+    { k: "gesture", opts: YESNO },
+    { k: "push", opts: YESNO },
+    { k: "capture", opts: YESNO },
+    { k: "copy", opts: YESNO }
+  ];
+  const byK = Object.create(null);
+  Q.forEach(function (q) { if (q && q.k) byK[q.k] = q; });
+
+  function hostFor(k) {
+    return document.querySelector('.radios[data-k="' + k + '"]') || document.getElementById(k);
+  }
+
+  function optK(o) { return o && o.k ? o.k : ""; }
+
+  function renderRadios() {
+    Q.forEach(function (q) {
+      if (!q || !q.k) return;
+      const host = hostFor(q.k);
+      if (!host) return;
+      host.setAttribute("data-k", q.k);
+      const opts = Array.isArray(q.opts) ? q.opts : YESNO;
+      host.innerHTML = opts.map(function (o) {
+        const key = optK(o) || "na";
+        const lab = (o && o.label) || key;
+        return '<label><input type="radio" name="' + q.k + '" value="' + key + '"> ' + lab + "</label>";
+      }).join("");
+    });
+  }
+
+  function picked(k) {
+    const el = document.querySelector('input[name="' + k + '"]:checked');
+    return el ? el.value : "";
+  }
+
+  function scoreOf(k, val) {
+    const q = byK[k];
+    const opts = q && Array.isArray(q.opts) ? q.opts : [];
+    const o = opts.find(function (x) { return x && x.k === val; });
+    return o && typeof o.s === "number" ? o.s : 0;
+  }
+
+  function total() {
+    return Q.reduce(function (n, q) {
+      if (!q || !q.k) return n;
+      return n + scoreOf(q.k, picked(q.k));
+    }, 0);
+  }
+
+  function letter(n) {
+    if (n >= 120) return "A";
+    if (n >= 100) return "B";
+    if (n >= 80) return "C";
+    if (n >= 55) return "D";
+    if (n >= 30) return "E";
+    return "F";
+  }
+
+  function roast(L) {
+    const m = {
+      A: "Gesture-gated, one API, cooldown. Ship it.",
+      B: "Close. Quiet hours or iOS A2HS still leak prompts.",
+      C: "First-run chrome is still doing too much work.",
+      D: "Stacking APIs on first paint tanks grant rate.",
+      E: "Users are training themselves to smash Block.",
+      F: "This is a permission ambush, not a product."
+    };
+    return m[L] || "";
+  }
+
+  function setVal(k, v) {
+    const el = document.querySelector('input[name="' + k + '"][value="' + v + '"]');
+    if (el) el.checked = true;
+  }
+
+  function grade() {
+    const n = total();
+    const L = letter(n);
+    const max = Q.reduce(function (m, q) {
+      if (!q || !Array.isArray(q.opts)) return m;
+      const hi = q.opts.reduce(function (h, o) { return Math.max(h, o && o.s ? o.s : 0); }, 0);
+      return m + hi;
+    }, 0);
+    const pct = max ? Math.round((n / max) * 100) : 0;
+    const letterEl = document.getElementById("letter");
+    const roastEl = document.getElementById("roast");
+    const pctEl = document.getElementById("pct");
+    const needle = document.getElementById("pctNeedle");
+    if (letterEl) letterEl.textContent = L;
+    if (roastEl) roastEl.textContent = roast(L);
+    if (pctEl) pctEl.textContent = pct + "th";
+    if (needle) needle.style.left = Math.min(96, Math.max(2, pct)) + "%";
+    const bars = document.getElementById("bars");
+    if (bars) {
+      bars.innerHTML = Q.map(function (q) {
+        if (!q || !q.k) return "";
+        const s = scoreOf(q.k, picked(q.k));
+        const hi = (q.opts || []).reduce(function (h, o) { return Math.max(h, o && o.s ? o.s : 0); }, 1);
+        const w = Math.round((s / hi) * 100);
+        return "<div>" + q.k + '<div class="bar"><i style="width:' + w + '%"></i></div></div>';
+      }).join("");
+    }
+    const kit = document.getElementById("kit");
+    if (kit) {
+      const tips = [];
+      if (picked("when") === "firstpaint") tips.push("Move the first prompt behind a real click on a completed task.");
+      if (picked("apis") === "stack") tips.push("Ask for one API. Camera never rides with notifications.");
+      if (picked("cool") !== "yes") tips.push("Honor 7+ days after Deny. Retrying trains Block.");
+      if (picked("gesture") !== "yes") tips.push("Same-turn user gesture or Chrome will ignore you.");
+      if (picked("rationale") !== "yes") tips.push("Show payoff copy before the browser chrome.");
+      kit.innerHTML = (tips.length ? tips : ["Keep the gold-path: one API, gesture, cooldown."])
+        .map(function (t) { return '<p class="badge">' + t + "</p>"; }).join("");
+    }
+    draw(L, pct, n);
+    const share = document.getElementById("shareText");
+    if (share) share.value = "PintleAsk grade " + L + " (" + pct + "th percentile). Permission prompts scored in 60s.";
+  }
+
+  function draw(L, pct, n) {
+    const c = document.getElementById("card");
+    if (!c || !c.getContext) return;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#0b0e14";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "#e8edf5";
+    ctx.font = "700 28px system-ui,sans-serif";
+    ctx.fillText("PintleAsk", 40, 70);
+    ctx.font = "800 140px system-ui,sans-serif";
+    ctx.fillStyle = "#6ee7b7";
+    ctx.fillText(L, 40, 230);
+    ctx.fillStyle = "#8b95a8";
+    ctx.font = "20px system-ui,sans-serif";
+    ctx.fillText(pct + "th percentile · score " + n, 40, 290);
+    ctx.fillText("When you ask beats what you ask.", 40, 340);
+  }
+
+  function preset(map) {
+    Object.keys(map).forEach(function (k) { setVal(k, map[k]); });
+    grade();
+  }
+
+  renderRadios();
+  document.getElementById("quiz").addEventListener("change", grade);
+  document.getElementById("presetIndie").addEventListener("click", function () {
+    preset({ when: "onboard", apis: "one", policy: "partial", ios: "yes", quiet: "no", cool: "yes", rationale: "yes", fallback: "yes", gesture: "yes", push: "yes", capture: "yes", copy: "yes" });
+  });
+  document.getElementById("presetSaaS").addEventListener("click", function () {
+    preset({ when: "firstpaint", apis: "stack", policy: "no", ios: "no", quiet: "no", cool: "no", rationale: "no", fallback: "no", gesture: "no", push: "no", capture: "no", copy: "no" });
+  });
+  document.getElementById("presetGold").addEventListener("click", function () {
+    preset({ when: "gesture", apis: "one", policy: "yes", ios: "yes", quiet: "yes", cool: "yes", rationale: "yes", fallback: "yes", gesture: "yes", push: "yes", capture: "yes", copy: "yes" });
+  });
+  document.getElementById("copyShare").addEventListener("click", function () {
+    const t = document.getElementById("shareText");
+    if (t) navigator.clipboard.writeText(t.value).catch(function () {});
+  });
+  document.getElementById("dlPng").addEventListener("click", function () {
+    const c = document.getElementById("card");
+    if (!c) return;
+    const a = document.createElement("a");
+    a.href = c.toDataURL("image/png");
+    a.download = "pintleask-grade.png";
+    a.click();
+  });
+  preset({ when: "onboard", apis: "one", policy: "partial", ios: "partial", quiet: "no", cool: "partial", rationale: "yes", fallback: "partial", gesture: "yes", push: "yes", capture: "yes", copy: "partial" });
+})();
+</script>
+
+<section id="vs-pro-footer" style="max-width:960px;margin:28px auto 32px;padding:18px;background:#131a26;border:1px solid #233044;border-radius:12px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px"><div style="max-width:600px"><div style="font-size:12px;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Offline Pro Kit &middot; pintleask-perm-grade-pro-kit.zip ($7.00)</div><h3 style="margin:4px 0 6px;font-size:18px">Take PintleAsk Offline + Automate Your Team Workflow</h3><ul style="margin:0;padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.55"><li><code>pintleask-perm-grade-offline.html</code> &mdash; standalone single-file white-label bundle (runs air-gapped)</li><li><code>presets.json</code> &mdash; 3 calibrated JSON presets mapped to interactive controls</li><li><code>automate.mjs</code> &mdash; zero-dependency Node CLI script for repeatable runs</li><li><code>playbook.md</code> &mdash; operator runbook &amp; internal team reuse license</li></ul></div><div style="display:flex;flex-direction:column;gap:8px;min-width:210px"><a href="../../checkout.html?slug=pintleask-perm-grade" data-vs-track="click" style="display:inline-block;text-align:center;padding:10px 14px;border-radius:8px;background:#38bdf8;color:#04121d;font-weight:700;text-decoration:none;font-size:13px">Unlock Pro Kit .zip ($7.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" data-vs-track="click" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600">Support on Ko-fi</a></div></div><div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">More Free Browser Tools</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a href="../../projects/wicketsalt-ssh-grade/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">WicketSalt</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">60-second A–F SSH hygiene grade for your lonely VPS — screenshot the badge, dare a peer to beat</div></a><a href="../../projects/oddstoll-hundo-wall/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">OddsToll</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Pin your hunt on a live $1 encounter wall and walk away with a shareable IV/shiny receipt card.</div></a><a href="../../projects/camelot-pact-wall/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">CamelotPact</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Pin a $2 harmonic-honesty badge: you will never send a track without key, BPM, and loudness.</div></a></div></div></section><!-- /vs-pro-footer -->
+
+</body>
+</html>
