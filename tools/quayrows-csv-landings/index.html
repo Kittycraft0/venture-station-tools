@@ -1,0 +1,153 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuayRows — Filter which nightly CSV landings still import clean</title>
+<style>
+:root{--bg:#0c1016;--card:#151c27;--ink:#e8eef8;--mut:#8b97ab;--line:#263044;--acc:#3ee0b8;--warn:#f5c542;--bad:#ff6b7a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}header{padding:1.4rem 1.2rem .6rem;max-width:1100px;margin:auto}
+.tag{color:var(--mut);margin:.2rem 0 0}nav{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.8rem}
+.btn{border:1px solid var(--line);background:#1c2533;color:var(--ink);padding:.45rem .75rem;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--acc);color:#06241c;border:0;font-weight:700}
+.wrap{max-width:1100px;margin:auto;padding:0 1.2rem 3rem}
+.grid{display:grid;grid-template-columns:220px 1fr;gap:1rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+aside,section,.bar,.kit,.sponsors{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+label{display:block;font-size:12px;color:var(--mut);margin:.55rem 0 .2rem}
+select,input[type=search]{width:100%;background:#0e141d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.chips button{font-size:12px}
+.row{display:grid;grid-template-columns:1.3fr .8fr .7fr .7fr .6fr .5fr;gap:.4rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:13px}
+.row.head{color:var(--mut);font-size:11px;text-transform:uppercase}
+.ok{color:var(--acc)}.no{color:var(--bad)}.sp{color:var(--warn);font-weight:700}
+.bar{margin:1rem 0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.preview{background:#0e141d;border-radius:8px;padding:.7rem;font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;margin-top:.6rem}
+.kit{margin-top:1rem}.kit h3{margin:.2rem 0}
+.sponsors{margin-bottom:1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.scard{flex:1;min-width:180px;border:1px dashed #3a4a22;border-radius:10px;padding:.6rem;background:#121a12}
+.muted{color:var(--mut);font-size:12px}
+</style>
+
+<meta name="description" content="Filter which nightly CSV landings still import clean — then share the shortlist URL." />
+<meta property="og:title" content="QuayRows" />
+<meta property="og:description" content="Filter which nightly CSV landings still import clean — then share the shortlist URL." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/quayrows-csv-landings/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "QuayRows", "description": "Filter which nightly CSV landings still import clean — then share the shortlist URL.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/quayrows-csv-landings/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+<h1>QuayRows</h1>
+<p class="tag">Filter which nightly CSV landings still import clean — then share the shortlist URL.</p>
+<nav>
+<a class="btn pri" href="../../checkout.html?slug=quayrows-csv-landings">Get Full Kit / Access ($7.00)</a>
+<a class="btn" href="../../index.html">Back to catalog</a>
+</nav>
+</header>
+<div class="wrap">
+<div class="bar" id="share">
+<strong>Share bar</strong>
+<button class="btn pri" id="copyLink">Copy Share Link</button>
+<button class="btn" id="copyBlurb">Copy social blurb</button>
+<button class="btn" id="dlCsv">Download filtered CSV</button>
+<button class="btn" id="copyEmbed">Copy iframe snippet</button>
+<div class="preview" id="card"></div>
+</div>
+<div class="sponsors" id="sponsors"></div>
+<div class="grid">
+<aside>
+<label>Search</label>
+<input type="search" id="q" placeholder="Airtable, BOM, bounty…">
+<label>Landing class</label>
+<select id="cls"><option value="">Any</option><option>destination</option><option>converter</option><option>bounty-board</option></select>
+<label>UTF-8 BOM</label>
+<select id="bom"><option value="">Any</option><option>yes</option><option>no</option></select>
+<label>Locale dates</label>
+<select id="loc"><option value="">Any</option><option>yes</option><option>no</option></select>
+<label>Quoted newlines</label>
+<select id="qn"><option value="">Any</option><option>yes</option><option>no</option></select>
+<label>Header drift</label>
+<select id="hdr"><option value="">Any</option><option>yes</option><option>no</option></select>
+<label>Free tier</label>
+<select id="free"><option value="">Any</option><option>yes</option></select>
+<label>Sort</label>
+<select id="sort"><option value="name">Name</option><option value="verified">Last verified</option><option value="size">Max size</option></select>
+<div class="chips">
+<button class="btn" data-p="sheets">Sheets-safe</button>
+<button class="btn" data-p="airtable">Airtable-safe</button>
+<button class="btn" data-p="bounty">Paid fix boards</button>
+<button class="btn" data-p="reset">Reset</button>
+</div>
+</aside>
+<section>
+<div class="row head"><span>Name</span><span>Type</span><span>BOM / locale / NL</span><span>Auth / size</span><span>Verified</span><span>Pick</span></div>
+<div id="list"></div>
+<p class="muted" id="count"></p>
+</section>
+</div>
+<div class="kit">
+<h3>Free vs. Pro Kit ($7)</h3>
+<p><strong>Free in this browser:</strong> full faceted directory, live shortlist, shareable hash URL, CSV of the current filter, social blurb, and embed snippet. Affiliate outbound links stay free.</p>
+<p><strong>Pro Kit unlocks:</strong> downloadable calibrated JSON of all verified landings (offline pack), operator Markdown playbook (encoding/BOM/date-locale triage), standalone offline HTML source, and a supporter-wall credit on the next catalog drop. Featured sponsor slots for CSV/ETL vendors are sold separately.</p>
+<a class="btn pri" href="../../checkout.html?slug=quayrows-csv-landings">Get Full Kit / Access ($7.00)</a>
+</div>
+</div>
+<script>
+const C=[
+["Google Sheets import","destination","utf8","yes","no","yes","no","50MB","upload","2026-11-28","https://workspace.google.com/products/sheets/?ref=quayrows",0,1],
+["Airtable CSV","destination","utf8","no","no","no","no","5MB","upload","2026-11-20","https://airtable.com/?ref=quayrows",1,1],
+["Notion CSV","destination","utf8","no","no","no","no","2MB","upload","2026-11-12","https://www.notion.so/?ref=quayrows",0,1],
+["QuickBooks import","destination","utf8","yes","yes","no","no","10MB","upload","2026-10-30","https://quickbooks.intuit.com/?ref=quayrows",0,0],
+["BigQuery load","destination","utf8","yes","yes","yes","yes","5GB","oauth","2026-12-01","https://cloud.google.com/bigquery?ref=quayrows",0,0],
+["S3 + Athena","destination","utf8","yes","yes","yes","yes","5GB","oauth","2026-11-22","https://aws.amazon.com/s3/?ref=quayrows",0,0],
+["dbt seeds","destination","utf8","no","no","no","yes","20MB","upload","2026-11-18","https://www.getdbt.com/?ref=quayrows",0,0],
+["Snowflake COPY","destination","utf8","yes","yes","yes","yes","2GB","oauth","2026-11-25","https://www.snowflake.com/?ref=quayrows",0,0],
+["Redshift COPY","destination","utf8","yes","yes","yes","yes","1GB","oauth","2026-11-08","https://aws.amazon.com/redshift/?ref=quayrows",0,0],
+["Postgres COPY","destination","utf8","yes","yes","yes","yes","unlimited","upload","2026-12-02","https://www.postgresql.org/?ref=quayrows",0,1],
+["Excel Power Query","destination","utf8","yes","yes","yes","yes","100MB","upload","2026-11-15","https://www.microsoft.com/excel?ref=quayrows",0,1],
+["Zapier Tables","destination","utf8","no","no","no","no","10MB","oauth","2026-10-22","https://zapier.com/?ref=quayrows",0,1],
+["Make CSV","destination","utf8","no","no","no","no","5MB","oauth","2026-10-18","https://www.make.com/?ref=quayrows",0,1],
+["n8n spreadsheet","destination","utf8","yes","yes","yes","yes","50MB","oauth","2026-11-29","https://n8n.io/?ref=quayrows",0,1],
+["Supabase CSV","destination","utf8","yes","no","yes","yes","50MB","oauth","2026-11-19","https://supabase.com/?ref=quayrows",0,1],
+["Metabase upload","destination","utf8","no","no","no","no","20MB","oauth","2026-11-02","https://www.metabase.com/?ref=quayrows",0,1],
+["csvkit in2csv","converter","utf8","yes","yes","yes","yes","unlimited","upload","2026-12-01","https://csvkit.readthedocs.io/?ref=quayrows",0,1],
+["Miller mlr","converter","utf8","yes","yes","yes","yes","unlimited","upload","2026-12-03","https://miller.readthedocs.io/?ref=quayrows",0,1],
+["xsv","converter","utf8","yes","no","yes","yes","unlimited","upload","2026-11-27","https://github.com/BurntSushi/xsv?ref=quayrows",0,1],
+["Papa Parse","converter","utf8","yes","yes","yes","yes","200MB","upload","2026-11-21","https://www.papaparse.com/?ref=quayrows",0,1],
+["iconv + dos2unix","converter","any","yes","no","yes","yes","unlimited","upload","2026-11-11","https://www.gnu.org/software/libiconv/?ref=quayrows",0,1],
+["OpenRefine","converter","utf8","yes","yes","yes","yes","500MB","upload","2026-11-09","https://openrefine.org/?ref=quayrows",0,1],
+["Flatfile","converter","utf8","yes","yes","yes","yes","1GB","oauth","2026-11-30","https://flatfile.com/?ref=quayrows",1,0],
+["OneSchema","converter","utf8","yes","yes","yes","yes","500MB","oauth","2026-11-26","https://www.oneschema.co/?ref=quayrows",1,0],
+["CSVBox","converter","utf8","yes","yes","no","yes","100MB","oauth","2026-11-14","https://csvbox.io/?ref=quayrows",0,0],
+["Upwork CSV rescue","bounty-board","any","yes","yes","yes","yes","n/a","oauth","2026-12-01","https://www.upwork.com/?ref=quayrows",0,1],
+["Fiverr data-clean gigs","bounty-board","any","yes","yes","yes","yes","n/a","upload","2026-11-16","https://www.fiverr.com/?ref=quayrows",0,1],
+["GitHub bounty issues","bounty-board","utf8","yes","yes","yes","yes","n/a","oauth","2026-11-24","https://github.com/?ref=quayrows",0,1],
+["Airbyte CSV source","destination","utf8","yes","yes","yes","yes","1GB","oauth","2026-11-23","https://airbyte.com/?ref=quayrows",0,0],
+["Fivetran files","destination","utf8","yes","yes","yes","yes","1GB","oauth","2026-11-17","https://www.fivetran.com/?ref=quayrows",0,0]
+];
+const keys=["name","cls","enc","bom","loc","qn","hdr","size","auth","verified","url","sponsor","free"];
+function row(a){const o={};keys.forEach((k,i)=>o[k]=a[i]);o.id=a[0].toLowerCase().replace(/[^a-z0-9]+/g,"-");return o}
+const DATA=C.map(row);
+const $=id=>document.getElementById(id);
+function state(){return{q:$("q").value.trim(),cls:$("cls").value,bom:$("bom").value,loc:$("loc").value,qn:$("qn").value,hdr:$("hdr").value,free:$("free").value,sort:$("sort").value,ids:[...document.querySelectorAll(".pick:checked")].map(x=>x.value)}}
+function applyHash(){const h=new URLSearchParams(location.hash.slice(1));["q","cls","bom","loc","qn","hdr","free","sort"].forEach(k=>{if(h.get(k))$ (k).value=h.get(k)});const ids=(h.get("ids")||"").split(",").filter(Boolean);ids.forEach(id=>{const el=document.querySelector('.pick[value="'+id+'"]');if(el)el.checked=true})}
+function writeHash(){const s=state();const p=new URLSearchParams();Object.entries(s).forEach(([k,v])=>{if(v&&v.length)p.set(k,Array.isArray(v)?v.join(","):v)});history.replaceState(null,"","#"+p.toString())}
+function filtered(){const s=state();let rows=DATA.filter(r=>{if(s.q&&! (r.name+" "+r.cls).toLowerCase().includes(s.q.toLowerCase()))return 0;if(s.cls&&r.cls!==s.cls)return 0;if(s.bom&&r.bom!==s.bom)return 0;if(s.loc&&r.loc!==s.loc)return 0;if(s.qn&&r.qn!==s.qn)return 0;if(s.hdr&&r.hdr!==s.hdr)return 0;if(s.free==="yes"&&!r.free)return 0;return 1});if(s.sort==="verified")rows.sort((a,b)=>b.verified.localeCompare(a.verified));else if(s.sort==="size")rows.sort((a,b)=>String(b.size).localeCompare(String(a.size)));else rows.sort((a,b)=>a.name.localeCompare(b.name));return rows}
+function yn(v){return v==="yes"?'<span class="ok">yes</span>':'<span class="no">no</span>'}
+function render(){const rows=filtered();const picks=new Set(state().ids);$("list").innerHTML=rows.map(r=>`<div class="row"><span>${r.sponsor?'<span class="sp">SPONSORED</span> ':''}<a href="${r.url}" target="_blank" rel="noopener">${r.name}</a></span><span>${r.cls}</span><span>BOM ${yn(r.bom)} · loc ${yn(r.loc)} · NL ${yn(r.qn)}</span><span>${r.auth} / ${r.size}</span><span>${r.verified}</span><span><input class="pick" type="checkbox" value="${r.id}" ${picks.has(r.id)?"checked":""}></span></div>`).join("");$("count").textContent=rows.length+" landings match · "+picks.size+" shortlisted";$("sponsors").innerHTML=DATA.filter(r=>r.sponsor).map(r=>`<div class="scard"><strong>${r.name}</strong><div class="muted">Featured ${r.cls} · last verified ${r.verified}</div><a href="${r.url}" target="_blank" rel="noopener">Open landing</a></div>`).join("");const s=state();const names=DATA.filter(r=>s.ids.includes(r.id)).map(r=>r.name);$("card").textContent="QuayRows shortlist badge\n"+ (names.length?names.join(" · "):rows.slice(0,5).map(r=>r.name).join(" · "))+"\n"+location.href;writeHash()}
+function shareUrl(){writeHash();return location.href}
+$("copyLink").onclick=()=>{navigator.clipboard.writeText(shareUrl());$("copyLink").textContent="Copied";setTimeout(()=>$("copyLink").textContent="Copy Share Link",1200)};
+$("copyBlurb").onclick=()=>{const s=state();const n=filtered().length;const text=`QuayRows: ${n} CSV landings still import clean (BOM/locale/quoted-newline filters). Shortlist: ${shareUrl()} — $7 directory for ops who are done guessing Sheets vs Airtable vs warehouse.`;navigator.clipboard.writeText(text)};
+$("copyEmbed").onclick=()=>{navigator.clipboard.writeText(`<iframe src="${shareUrl()}" title="QuayRows shortlist" width="100%" height="420" style="border:1px solid #263044;border-radius:12px"></iframe>`)};
+$("dlCsv").onclick=()=>{const rows=filtered();const head="name,class,bom,locale_dates,quoted_newlines,header_drift,auth,max_size,verified,url,sponsor\n";const body=rows.map(r=>[r.name,r.cls,r.bom,r.loc,r.qn,r.hdr,r.auth,r.size,r.verified,r.url,r.sponsor].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([head+body],{type:"text/csv"}));a.download="quayrows-shortlist.csv";a.click()};
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p==="reset"){["q","cls","bom","loc","qn","hdr","free"].forEach(k=>$(k).value="");$("sort").value="name"}if(p==="sheets"){$("bom").value="yes";$("qn").value="yes";$("cls").value="destination"}if(p==="airtable"){$("bom").value="no";$("qn").value="no";$("cls").value="destination"}if(p==="bounty"){$("cls").value="bounty-board"}render()});
+["q","cls","bom","loc","qn","hdr","free","sort"].forEach(id=>$(id).oninput=render);
+document.addEventListener("change",e=>{if(e.target.classList.contains("pick"))render()});
+applyHash();render();
+</script>
+
+</body>
+</html>

@@ -1,5 +1,14 @@
 [
   {
+    "slug": "quayrows-csv-landings",
+    "title": "QuayRows",
+    "tagline": "Filter which nightly CSV landings still import clean — then share the shortlist URL.",
+    "product_type": "curated_affiliate_directory",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/quayrows-csv-landings/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=quayrows-csv-landings"
+  },
+  {
     "slug": "lonecrown-lockout-tariff",
     "title": "LoneCrown",
     "tagline": "Price a Microsoft 365 sole-admin lockout in dollars and print a one-page finance brief before MFA or Conditional Access takes the tenant offline.",
