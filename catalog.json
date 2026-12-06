@@ -1,5 +1,14 @@
 [
   {
+    "slug": "ringtrue-pickup-badge",
+    "title": "RingTrue",
+    "tagline": "Drop a live, themeable ‘a human answers here’ pickup widget on any site—with a Powered-By backlink that sells the next embed.",
+    "product_type": "embeddable_growth_widget",
+    "price_usd": 19.0,
+    "tool_url": "https://venture-station.pages.dev/projects/ringtrue-pickup-badge/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=ringtrue-pickup-badge"
+  },
+  {
     "slug": "motive-pin-widget",
     "title": "MotivePin",
     "tagline": "A themeable ‘why this tab exists’ chip you drop on any page—every free embed is a live backlink back to the studio.",
