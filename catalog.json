@@ -1,5 +1,14 @@
 [
   {
+    "slug": "offerrung-loop-brief",
+    "title": "OfferRung",
+    "tagline": "Grade your first-engineer hiring loop in 90 seconds—then ship a scoped fixer brief.",
+    "product_type": "leadgen_audit_funnel",
+    "price_usd": 9.0,
+    "tool_url": "https://venture-station.pages.dev/projects/offerrung-loop-brief/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=offerrung-loop-brief"
+  },
+  {
     "slug": "pipsyard-fill-map",
     "title": "PipsYard",
     "tagline": "Filter verified short-form and in-stream ad networks by geo, floor CPM, payout window, and clip format—then share the shortlist URL.",

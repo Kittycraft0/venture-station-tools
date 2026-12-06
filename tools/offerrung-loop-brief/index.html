@@ -1,0 +1,202 @@
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>OfferRung — Grade your first-engineer hiring loop</title>
+<style>
+:root{--bg:#0c1016;--card:#151c26;--ink:#e8eef7;--muted:#8ea0b8;--line:#263244;--ok:#3dd68c;--warn:#f5c542;--bad:#ff6b7a;--acc:#6ea8ff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+h1{margin:0;font-size:1.7rem} .tag{color:var(--muted);margin:.3rem 0 1rem}
+nav a{color:var(--acc);text-decoration:none}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;margin:10px 0 4px;font-weight:600}
+select,input,button,textarea{font:inherit}
+select,input[type=number]{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0e141c;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,.btn{border:0;border-radius:8px;padding:9px 12px;background:var(--acc);color:#061018;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:#223047;color:var(--ink)}
+.grade{font-size:4rem;margin:0;line-height:1}
+.chips span{display:inline-block;margin:4px 4px 0 0;padding:3px 8px;border-radius:999px;font-size:12px}
+.g{background:#163526;color:var(--ok)}.a{background:#3a3112;color:var(--warn)}.r{background:#3a1520;color:var(--bad)}
+pre,textarea{width:100%;min-height:220px;background:#0a0f16;color:#d7e3f4;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap}
+.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 10px;border-radius:10px;background:#101826}
+.freepro{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.freepro{grid-template-columns:1fr}}
+footer{margin-top:18px;color:var(--muted);font-size:13px}
+canvas{max-width:100%;background:#101826;border-radius:10px;border:1px solid var(--line)}
+@media print{body{background:#fff;color:#111} .no-print{display:none} .card{border-color:#ccc}}
+</style>
+
+<meta name="description" content="Grade your first-engineer hiring loop in 90 seconds—then ship a scoped fixer brief." />
+<meta property="og:title" content="OfferRung" />
+<meta property="og:description" content="Grade your first-engineer hiring loop in 90 seconds—then ship a scoped fixer brief." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/offerrung-loop-brief/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OfferRung", "description": "Grade your first-engineer hiring loop in 90 seconds—then ship a scoped fixer brief.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/offerrung-loop-brief/index.html", "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+<div>
+<h1>OfferRung</h1>
+<p class="tag">Grade your first-engineer hiring loop in 90 seconds—then ship a scoped fixer brief.</p>
+</div>
+<nav class="no-print"><a href="../../index.html">← Back to catalog</a></nav>
+</header>
+<section class="card no-print">
+<div class="row">
+<button type="button" onclick="preset('hn')">HN weekend CTO</button>
+<button type="button" class="ghost" onclick="preset('agency')">Two-person agency</button>
+<button type="button" class="ghost" onclick="preset('saas')">Indie SaaS</button>
+<button type="button" class="ghost" onclick="resetQ()">Reset</button>
+</div>
+<p class="tag">12-question diagnostic. Draft autosaves. Share URL encodes answers for a freelancer.</p>
+</section>
+<div class="grid">
+<section class="card">
+<label>Salary band posted?</label>
+<select id="q0"><option value="0">No / “competitive”</option><option value="1">Range without currency/location</option><option value="2">Public band + equity split</option></select>
+<label>Take-home hours expected</label>
+<input id="q1" type="number" min="0" max="80" value="12"/>
+<label>Reply SLA (days)</label>
+<input id="q2" type="number" min="0" max="30" value="7"/>
+<label>Interviewers in loop</label>
+<input id="q3" type="number" min="1" max="12" value="4"/>
+<label>Calendar owner</label>
+<select id="q4"><option value="0">Candidate chases slots</option><option value="1">Founder books ad-hoc</option><option value="2">Named owner + Cal.com</option></select>
+<label>Equity language</label>
+<select id="q5"><option value="0">“Meaningful equity”</option><option value="1">% only, no strike/vest</option><option value="2">% + strike + 4yr/1yr cliff</option></select>
+<label>Unpaid trial week?</label>
+<select id="q6"><option value="0">Yes, unpaid</option><option value="1">Paid trial / none</option></select>
+<label>Ghost weeks after last touch</label>
+<input id="q7" type="number" min="0" max="12" value="3"/>
+<label>Visa / location note</label>
+<select id="q8"><option value="0">Silent / “must already be local”</option><option value="1">Remote-only, no sponsorship</option><option value="2">Explicit visa + TZ window</option></select>
+<label>Screen format</label>
+<select id="q9"><option value="0">Surprise live whiteboard</option><option value="1">Live only, no async option</option><option value="2">Async first + optional live</option></select>
+<label>Reference check timing</label>
+<select id="q10"><option value="0">Before offer / fishing</option><option value="1">After verbal, before paper</option><option value="2">Post-signed, optional</option></select>
+<label>Offer-letter owner</label>
+<select id="q11"><option value="0">Nobody / lawyer later</option><option value="1">Founder drafts in Gmail</option><option value="2">Template + named signer + 48h</option></select>
+</section>
+<section class="card">
+<p class="grade" id="letter">C</p>
+<p id="scoreline">Score 0 / 24</p>
+<p id="cost"></p>
+<div class="chips" id="chips"></div>
+<div class="share no-print">
+<button type="button" onclick="copyShare()">Copy Share Link</button>
+<button type="button" class="ghost" onclick="copySocial()">Copy social blurb</button>
+<button type="button" class="ghost" onclick="drawCard()">Refresh grade PNG</button>
+</div>
+<canvas id="card" width="720" height="220"></canvas>
+<p class="tag">Embeddable badge:</p>
+<textarea id="embed" rows="3" readonly></textarea>
+<div class="freepro">
+<div>
+<strong>Free in browser</strong>
+<p>A–F score, gap chips, 21-day empty-seat cost vs $9 rewrite, markdown brief, copy/download, hash share, PNG card, localStorage draft, print.</p>
+</div>
+<div>
+<strong>Pro Kit ($9)</strong>
+<p>Printable phone-screen script, contractor intake form, calibrated JSON presets, operator Markdown playbook, standalone offline source, supporter wall credit. Optional $1 pledge chip: “I post a salary band”.</p>
+<a class="btn" href="../../checkout.html?slug=offerrung-loop-brief">Get Full Kit / Access ($9.00)</a>
+</div>
+</div>
+</section>
+</div>
+<section class="card">
+<h2>Scoped fixer brief</h2>
+<div class="row no-print">
+<button type="button" onclick="copyBrief()">Copy brief</button>
+<button type="button" class="ghost" onclick="dlMd()">Download .md</button>
+<button type="button" class="ghost" onclick="print()">Print</button>
+</div>
+<textarea id="brief" readonly></textarea>
+</section>
+<footer>
+Book a 1-hour JD/process remediation gig: <a id="mail" href="mailto:fixer@offerrung.example?subject=OfferRung%20fixer">mailto prefilled with brief</a>
+· <a id="cal" href="https://cal.com/offerrung/fixer">Cal.com</a>
+· Target: indie SaaS, two-person agencies, weekend CTOs posting first engineer/contractor roles.
+</footer>
+</div>
+<script>
+const IDS=["q0","q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11"];
+const LABELS=["Salary band","Take-home hours","Reply SLA","Interviewers","Calendar owner","Equity language","Unpaid trial","Ghost weeks","Visa note","Async vs live","References","Offer owner"];
+function val(i){const el=document.getElementById(IDS[i]);return +el.value}
+function pts(){
+  const t=val(1),sla=val(2),n=val(3),g=val(7);
+  return [
+    val(0),
+    t<=4?2:t<=8?1:0,
+    sla<=2?2:sla<=5?1:0,
+    n<=2?2:n<=3?1:0,
+    val(4),val(5),val(6)*2,
+    g<=1?2:g<=2?1:0,
+    val(8),val(9),val(10),val(11)
+  ];
+}
+function grade(s){return s>=21?"A":s>=17?"B":s>=13?"C":s>=9?"D":s>=5?"E":"F"}
+function chipsFrom(p){
+  return p.map((v,i)=>{const k=v>=2?"g":v===1?"a":"r";const w=v>=2?"green":v===1?"amber":"red";return {k,html:`<span class="${k}">${LABELS[i]} · ${w}</span>`}});
+}
+function seatCost(){return 21*650}
+function briefMd(p,s,L){
+  const hours=Math.max(4, Math.round(10-(s/4)));
+  return `# OfferRung fixer brief\n\n**Loop grade:** ${L} (${s}/24)\n**Buyer:** Indie SaaS / two-person agency / weekend CTO\n**Empty seat (21 days @ $650 blended):** $${seatCost().toLocaleString()} vs **$9 rewrite**\n\n## Tasks (quote against this scope)\n1. JD rewrite with public salary band, equity terms, visa/TZ, reply SLA.\n2. Timebox take-home to ≤4h or replace with paid 2h pairing.\n3. SLA calendar: named owner, 48h first reply, 5-day decision.\n4. Cut interviewers to ≤3; async screen before live.\n5. Offer packet: template letter, signer, 48h turnaround; references post-verbal.\n\n## Hours\n${hours}h scoped contractor (hiring-ops), not a 20% agency.\n\n## Deliverables\n- Rewritten JD (markdown)\n- Take-home spec + honor-system timebox\n- SLA calendar ICS notes\n- Phone-screen outline (Pro Kit)\n- Contractor intake form (Pro Kit)\n\n## Red / amber gaps\n${chipsFrom(p).filter(c=>c.k!=="g").map(c=>"- "+c.html.replace(/<[^>]+>/g,"")).join("\\n")||"- None — keep the SLA public."}\n\n## Answers snapshot\n${IDS.map((id,i)=>`- ${LABELS[i]}: ${document.getElementById(id).value}`).join("\\n")}\n`;
+}
+function social(L,s){return `My first-engineer hiring loop scored ${L} (${s}/24) on OfferRung. I post a salary band. Grade yours in 90s → scoped fixer brief, not a 20% agency.`}
+function encode(){const q=IDS.map(id=>document.getElementById(id).value).join(",");location.hash="a="+encodeURIComponent(q);return location.href.split("#")[0]+"#a="+encodeURIComponent(q)}
+function decode(){const m=location.hash.match(/a=([^&]+)/);if(!m)return;m[1].split("%2C").join(",").split(",").forEach((v,i)=>{const el=document.getElementById(IDS[i]);if(el&&v!=="")el.value=decodeURIComponent(v)})}
+function save(){localStorage.setItem("offerrung",JSON.stringify(IDS.map(id=>document.getElementById(id).value)))}
+function load(){try{const d=JSON.parse(localStorage.getItem("offerrung")||"[]");d.forEach((v,i)=>{if(IDS[i])document.getElementById(IDS[i]).value=v})}catch(e){}}
+function drawCard(){
+  const p=pts(),s=p.reduce((a,b)=>a+b,0),L=grade(s);
+  const c=document.getElementById("card"),x=c.getContext("2d");
+  x.fillStyle="#101826";x.fillRect(0,0,720,220);
+  x.fillStyle="#e8eef7";x.font="bold 28px system-ui";x.fillText("OfferRung Hiring Loop Grade",24,48);
+  x.font="bold 92px system-ui";x.fillStyle=L<="B"?"#3dd68c":L==="C"?"#f5c542":"#ff6b7a";
+  x.fillText(L,24,150);x.font="20px system-ui";x.fillStyle="#8ea0b8";
+  x.fillText(s+"/24  ·  21-day empty seat $"+seatCost().toLocaleString()+" vs $9 rewrite",160,140);
+  x.fillText("I post a salary band",160,172);
+}
+function render(){
+  const p=pts(),s=p.reduce((a,b)=>a+b,0),L=grade(s);
+  document.getElementById("letter").textContent=L;
+  document.getElementById("scoreline").textContent=`Score ${s} / 24 · estimated empty-seat cost $${seatCost().toLocaleString()} vs $9 rewrite`;
+  document.getElementById("cost").textContent="Strong candidates bounce when bands, SLAs, and timeboxes are missing. A scoped fixer beats a 20% agency.";
+  document.getElementById("chips").innerHTML=chipsFrom(p).map(c=>c.html).join("");
+  const md=briefMd(p,s,L);
+  document.getElementById("brief").value=md;
+  const url=encode();
+  document.getElementById("embed").value=`<iframe title="OfferRung grade" src="${url}" width="360" height="140" style="border:0;border-radius:12px"></iframe>`;
+  const sub=encodeURIComponent("OfferRung fixer · grade "+L);
+  const body=encodeURIComponent(md.slice(0,1800));
+  document.getElementById("mail").href=`mailto:fixer@offerrung.example?subject=${sub}&body=${body}`;
+  document.getElementById("cal").href=`https://cal.com/offerrung/fixer?notes=${encodeURIComponent("Grade "+L+" / "+s+"/24")}`;
+  save();drawCard();
+}
+function copyShare(){navigator.clipboard.writeText(encode());}
+function copySocial(){const p=pts(),s=p.reduce((a,b)=>a+b,0);navigator.clipboard.writeText(social(grade(s),s)+" "+encode());}
+function copyBrief(){navigator.clipboard.writeText(document.getElementById("brief").value);}
+function dlMd(){const b=new Blob([document.getElementById("brief").value],{type:"text/markdown"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="offerrung-fixer-brief.md";a.click();}
+function preset(k){
+  const m={hn:[0,16,10,5,0,0,0,4,0,0,0,0],agency:[1,8,5,3,1,1,1,2,1,1,1,1],saas:[2,4,2,2,2,2,1,1,2,2,2,2]};
+  m[k].forEach((v,i)=>document.getElementById(IDS[i]).value=v);render();
+}
+function resetQ(){preset("hn")}
+IDS.forEach(id=>document.getElementById(id).addEventListener("input",render));
+decode();if(!location.hash)load();render();
+</script>
+
+<section id="vs-pro-footer" style="max-width:960px;margin:28px auto 32px;padding:18px;background:#131a26;border:1px solid #233044;border-radius:12px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px"><div style="max-width:600px"><div style="font-size:12px;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Offline Pro Kit &middot; offerrung-loop-brief-pro-kit.zip ($9.00)</div><h3 style="margin:4px 0 6px;font-size:18px">Take OfferRung Offline + Automate Your Team Workflow</h3><ul style="margin:0;padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.55"><li><code>offerrung-loop-brief-offline.html</code> &mdash; standalone single-file white-label bundle (runs air-gapped)</li><li><code>presets.json</code> &mdash; 3 calibrated JSON presets mapped to interactive controls</li><li><code>automate.mjs</code> &mdash; zero-dependency Node CLI script for repeatable runs</li><li><code>playbook.md</code> &mdash; operator runbook &amp; internal team reuse license</li></ul></div><div style="display:flex;flex-direction:column;gap:8px;min-width:210px"><a href="../../checkout.html?slug=offerrung-loop-brief" data-vs-track="click" style="display:inline-block;text-align:center;padding:10px 14px;border-radius:8px;background:#38bdf8;color:#04121d;font-weight:700;text-decoration:none;font-size:13px">Unlock Pro Kit .zip ($9.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" data-vs-track="click" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600">Support on Ko-fi</a></div></div><div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">More Free Browser Tools</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a href="../../projects/splitshore-hosting-brief/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">SplitShore</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Score your multi-model stack for EU-vs-US AI hosting leakage and print a one-page Article 28 do</div></a><a href="../../projects/lonecrown-lockout-tariff/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">LoneCrown</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Price a Microsoft 365 sole-admin lockout in dollars and print a one-page finance brief before M</div></a><a href="../../projects/uplink-gap-brief/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">UplinkGap</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Score your one-ISP office in 90 seconds, then forward a dual-WAN fix brief before the next drop</div></a></div></div></section><!-- /vs-pro-footer -->
+
+</body>
+</html>
