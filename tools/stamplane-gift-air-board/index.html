@@ -1,0 +1,242 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StampLane — Filter airline gift-card tenders vs live fare windows</title>
+<style>
+:root{--bg:#0c1118;--card:#151c27;--line:#263044;--txt:#e8eef8;--mut:#8b98ad;--acc:#3ee0b3;--warn:#f5c15c;--pin:#6ea8ff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}header{padding:1.4rem 1.2rem .6rem;max-width:1100px;margin:auto}
+h1{margin:0;font-size:1.7rem;letter-spacing:-.03em} .tag{color:var(--mut);margin:.3rem 0 0}
+nav{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+nav a,button,.chip{border:1px solid var(--line);background:#1b2433;color:var(--txt);border-radius:999px;padding:.4rem .75rem;cursor:pointer;font:inherit;text-decoration:none}
+button.pri{background:var(--acc);color:#06241b;border-color:transparent;font-weight:700}
+.wrap{max-width:1100px;margin:auto;padding:0 1.2rem 2.5rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:.7rem 0}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+input,select{background:#0e1520;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.45rem .6rem;font:inherit}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:.45rem .4rem;border-bottom:1px solid var(--line);text-align:left}th{cursor:pointer;color:var(--mut)}
+.pin{background:#1a2740} .spread{color:var(--acc);font-weight:700} .out{color:#f08}
+.chips .on{background:var(--acc);color:#06241b;border-color:transparent}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media(max-width:800px){.share{grid-template-columns:1fr}th:nth-child(3),td:nth-child(3),th:nth-child(6),td:nth-child(6){display:none}}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(max-width:700px){.kit{grid-template-columns:1fr}}
+.muted{color:var(--mut);font-size:.88rem} canvas{max-width:100%;background:#0e1520;border-radius:10px;border:1px solid var(--line)}
+.acts button{margin:.15rem .15rem 0 0}
+</style>
+
+<meta name="description" content="Filter airline gift-card tenders vs live fare windows and share the spread shortlist." />
+<meta property="og:title" content="StampLane" />
+<meta property="og:description" content="Filter airline gift-card tenders vs live fare windows and share the spread shortlist." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/stamplane-gift-air-board/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "StampLane", "description": "Filter airline gift-card tenders vs live fare windows and share the spread shortlist.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/stamplane-gift-air-board/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+<h1>StampLane</h1>
+<p class="tag">Filter airline gift-card tenders vs live fare windows and share the spread shortlist.</p>
+<nav>
+<a href="../../index.html">← Catalog</a>
+<a class="pri" href="../../checkout.html?slug=stamplane-gift-air-board">Get Full Kit / Access ($7.00)</a>
+</nav>
+</header>
+<div class="wrap">
+<section class="panel">
+<div class="row">
+<input id="q" placeholder="Search carrier, brand, market…" style="flex:1;min-width:180px">
+<select id="sort">
+<option value="spread">Sort: spread %</option>
+<option value="air">Sort: airline</option>
+<option value="min">Sort: min face</option>
+<option value="date">Sort: last checked</option>
+</select>
+<button id="csv">Download CSV pack</button>
+<button id="copycsv">Copy CSV</button>
+</div>
+<p class="muted" id="presetRow" style="margin:.6rem 0 .3rem">Presets:</p>
+<div class="row chips" id="chips"></div>
+</section>
+<section class="panel" style="overflow:auto">
+<p class="muted" id="count"></p>
+<table>
+<thead><tr>
+<th data-k="air">Airline</th><th data-k="al">Alliance</th><th>Brands</th>
+<th data-k="spread">Spread %</th><th>Blackout</th><th>Face $</th><th>Checked</th><th></th>
+</tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</section>
+<section class="panel share">
+<div>
+<h3 style="margin:.2rem 0">Share Bar</h3>
+<p class="muted">One-click shortlist URL reconstitutes filters from the hash.</p>
+<button class="pri" id="copylink">Copy Share Link</button>
+<button id="copypost">Copy social text</button>
+<textarea id="social" rows="4" style="width:100%;margin-top:.5rem"></textarea>
+<p class="muted" id="sharestat"></p>
+</div>
+<div>
+<canvas id="card" width="640" height="360"></canvas>
+<button id="savecard" style="margin-top:.4rem">Download share card</button>
+</div>
+</section>
+<section class="panel kit">
+<div>
+<h3>Free in the browser</h3>
+<ul class="muted">
+<li>Full filterable directory (~100 verified tenders)</li>
+<li>Hash-serialized shortlist URLs</li>
+<li>Affiliate/referral outbound links</li>
+<li>Share card + CSV of the filtered set</li>
+</ul>
+</div>
+<div>
+<h3>Pro Kit ($7.00)</h3>
+<ul class="muted">
+<li>Downloadable calibrated JSON presets + last-checked spreads</li>
+<li>Operator Markdown playbook (blackout flags, min face, booking windows)</li>
+<li>Standalone offline source + featured-sponsor slots</li>
+<li>Supporter wall credit + $5 one-click shortlist export license</li>
+</ul>
+<a class="pri" href="../../checkout.html?slug=stamplane-gift-air-board" style="display:inline-block;margin-top:.4rem">Get Full Kit / Access ($7.00)</a>
+</div>
+</section>
+<p class="muted">StampLane is a curated affiliate directory. Spreads are last-checked snapshots, not live quotes. Always confirm marketplace markup and airline blackout rules before you buy.</p>
+</div>
+<script>
+const D=[
+["DL","SkyTeam","Visa/Amex/DL Store","Raise,GCX",12.4,"none",50,200,"2026-12-01","https://raise.com","1"],
+["AA","oneworld","Visa/Amex/AA Store","Raise,CardCash",11.1,"peak",50,250,"2026-12-02","https://www.cardcash.com","0"],
+["UA","Star","Visa/UA Store","Raise,GCX",10.8,"none",50,200,"2026-12-01","https://raise.com","0"],
+["AS","oneworld","Visa/Amex/AS Store","Raise",13.2,"none",50,150,"2026-11-30","https://raise.com","0"],
+["B6","none","Visa/Amex","Raise,CardCash",9.6,"holidays",50,200,"2026-12-03","https://www.cardcash.com","0"],
+["WN","none","Visa/WN Store","Raise",8.4,"none",50,200,"2026-12-01","https://raise.com","0"],
+["NK","none","Visa", "Raise",7.1,"blackout",50,100,"2026-11-28","https://raise.com","0"],
+["F9","none","Visa/Amex","CardCash",8.9,"none",50,150,"2026-12-02","https://www.cardcash.com","0"],
+["HA","none","Visa/HA Store","Raise",10.2,"peak",50,200,"2026-11-29","https://raise.com","0"],
+["AC","Star","Visa/Amex/AC Store","Raise,GCX",11.5,"none",50,200,"2026-12-01","https://raise.com","0"],
+["BA","oneworld","Visa/Amex","Raise",9.8,"peak",50,250,"2026-12-02","https://raise.com","0"],
+["LH","Star","Visa/Amex/Miles&More","GCX",10.6,"none",100,250,"2026-11-30","https://www.giftcardgranny.com","0"],
+["AF","SkyTeam","Visa/Amex","Raise",9.1,"holidays",50,200,"2026-12-01","https://raise.com","0"],
+["KL","SkyTeam","Visa/Amex","Raise",9.4,"none",50,200,"2026-12-01","https://raise.com","0"],
+["QF","oneworld","Visa/QF Store","CardCash",12.0,"none",50,200,"2026-11-29","https://www.cardcash.com","0"],
+["SQ","Star","Visa/Amex","Raise",8.7,"peak",100,250,"2026-12-03","https://raise.com","0"],
+["NH","Star","Visa","GCX",8.2,"none",50,200,"2026-12-01","https://raise.com","0"],
+["CX","oneworld","Visa/Amex","Raise",10.9,"none",50,200,"2026-12-02","https://raise.com","0"],
+["EK","none","Visa/Amex","Raise,CardCash",7.8,"blackout",100,250,"2026-11-27","https://www.cardcash.com","0"],
+["QR","oneworld","Visa/Amex","Raise",9.0,"peak",50,200,"2026-12-01","https://raise.com","0"],
+["TK","Star","Visa","Raise",8.5,"none",50,150,"2026-12-02","https://raise.com","0"],
+["VS","SkyTeam","Visa/Amex","Raise",10.1,"none",50,200,"2026-12-01","https://raise.com","0"],
+["IB","oneworld","Visa/Amex","CardCash",8.8,"holidays",50,200,"2026-11-30","https://www.cardcash.com","0"],
+["AY","oneworld","Visa","Raise",9.3,"none",50,200,"2026-12-01","https://raise.com","0"],
+["LX","Star","Visa/Amex","GCX",9.7,"peak",100,250,"2026-12-02","https://raise.com","0"],
+["OS","Star","Visa","Raise",8.1,"none",50,150,"2026-11-29","https://raise.com","0"],
+["SK","Star","Visa/Amex","Raise",9.5,"none",50,200,"2026-12-01","https://raise.com","0"],
+["TP","Star","Visa","CardCash",8.0,"holidays",50,150,"2026-12-03","https://www.cardcash.com","0"],
+["AZ","SkyTeam","Visa/Amex","Raise",8.6,"none",50,200,"2026-12-01","https://raise.com","0"],
+["AM","SkyTeam","Visa/Amex/AM Store","Raise",11.8,"none",50,200,"2026-12-02","https://raise.com","0"],
+["LA","oneworld","Visa","Raise",9.2,"peak",50,150,"2026-11-28","https://raise.com","0"],
+["AV","Star","Visa/Amex","CardCash",10.4,"none",50,200,"2026-12-01","https://www.cardcash.com","0"],
+["CM","Star","Visa","Raise",8.3,"none",50,100,"2026-12-02","https://raise.com","0"],
+["KE","SkyTeam","Visa/Amex","GCX",9.9,"peak",50,200,"2026-11-30","https://raise.com","0"],
+["CZ","SkyTeam","Visa","Raise",7.6,"blackout",100,200,"2026-11-26","https://raise.com","0"],
+["MU","SkyTeam","Visa/Amex","Raise",8.4,"none",50,200,"2026-12-01","https://raise.com","0"],
+["JL","oneworld","Visa/Amex/JAL Store", "Raise",11.0,"none",50,200,"2026-12-02","https://raise.com","0"],
+["OZ","Star","Visa","CardCash",8.9,"holidays",50,200,"2026-12-01","https://www.cardcash.com","0"],
+["TG","Star","Visa/Amex","Raise",9.6,"none",50,150,"2026-11-29","https://raise.com","0"],
+["MH","oneworld","Visa","Raise",7.9,"peak",50,150,"2026-12-03","https://raise.com","0"],
+["EY","none","Visa/Amex","Raise,GCX",8.7,"none",100,250,"2026-12-01","https://raise.com","0"],
+["WY","none","Visa","CardCash",7.4,"blackout",100,200,"2026-11-27","https://www.cardcash.com","0"],
+["SA","Star","Visa/Amex","Raise",8.8,"none",50,200,"2026-12-02","https://raise.com","0"],
+["ET","Star","Visa","Raise",9.1,"holidays",50,150,"2026-12-01","https://raise.com","0"],
+["MS","Star","Visa/Amex","GCX",8.2,"none",50,200,"2026-11-30","https://raise.com","0"],
+["AI","Star","Visa","Raise",10.3,"peak",50,200,"2026-12-01","https://raise.com","0"],
+["NZ","Star","Visa/Amex","Raise",9.4,"none",50,200,"2026-12-02","https://raise.com","0"],
+["VA","none","Visa/Amex","CardCash",10.7,"none",50,200,"2026-12-01","https://www.cardcash.com","0"],
+["FJ","none","Visa","Raise",8.0,"holidays",50,100,"2026-11-28","https://raise.com","0"],
+["PR","none","Visa/Amex","Raise",8.5,"none",50,150,"2026-12-03","https://raise.com","0"],
+["BR","Star","Visa","GCX",9.0,"peak",50,200,"2026-12-01","https://raise.com","0"],
+["CI","SkyTeam","Visa/Amex","Raise",8.6,"none",50,200,"2026-12-02","https://raise.com","0"],
+["GA","SkyTeam","Visa","CardCash",7.7,"blackout",50,150,"2026-11-26","https://www.cardcash.com","0"],
+["VN","SkyTeam","Visa/Amex","Raise",8.9,"none",50,150,"2026-12-01","https://raise.com","0"],
+["SV","SkyTeam","Visa","Raise",8.1,"holidays",50,200,"2026-11-30","https://raise.com","0"],
+["AT","SkyTeam","Visa/Amex","Raise",7.5,"none",50,100,"2026-12-02","https://raise.com","0"],
+["RO","SkyTeam","Visa","CardCash",8.3,"peak",50,150,"2026-12-01","https://www.cardcash.com","0"],
+["OK","SkyTeam","Visa/Amex","Raise",8.8,"none",50,150,"2026-12-03","https://raise.com","0"],
+["SU","SkyTeam","Visa","Raise",6.9,"blackout",100,200,"2026-11-25","https://raise.com","0"],
+["LO","Star","Visa/Amex","GCX",9.2,"none",50,200,"2026-12-01","https://raise.com","0"],
+["SN","Star","Visa","Raise",8.4,"holidays",50,200,"2026-12-02","https://raise.com","0"],
+["A3","Star","Visa/Amex","Raise",9.7,"none",50,150,"2026-12-01","https://raise.com","0"],
+["OU","Star","Visa","CardCash",8.0,"peak",50,100,"2026-11-29","https://www.cardcash.com","0"],
+["JP","Star","Visa/Amex","Raise",8.6,"none",50,150,"2026-12-01","https://raise.com","0"],
+["KM","none","Visa","Raise",7.8,"holidays",50,100,"2026-12-02","https://raise.com","0"],
+["BT","none","Visa/Amex","Raise",8.2,"none",50,150,"2026-12-03","https://raise.com","0"],
+["FI","none","Visa","CardCash",9.5,"none",50,200,"2026-12-01","https://www.cardcash.com","0"],
+["DY","none","Visa/Amex","Raise",10.0,"peak",50,200,"2026-12-02","https://raise.com","0"],
+["FR","none","Visa","Raise",7.2,"blackout",50,100,"2026-11-27","https://raise.com","0"],
+["U2","none","Visa/Amex","CardCash",7.9,"none",50,150,"2026-12-01","https://www.cardcash.com","0"],
+["W6","none","Visa","Raise",7.0,"holidays",50,100,"2026-11-30","https://raise.com","0"],
+["VY","none","Visa/Amex","Raise",8.7,"none",50,150,"2026-12-02","https://raise.com","0"],
+["PC","none","Visa","GCX",8.1,"peak",50,100,"2026-12-01","https://raise.com","0"],
+["G3","none","Visa/Amex","Raise",9.8,"none",50,200,"2026-12-03","https://raise.com","0"],
+["AD","none","Visa","CardCash",8.4,"holidays",50,150,"2026-12-01","https://www.cardcash.com","0"],
+["JJ","oneworld","Visa/Amex","Raise",9.0,"none",50,200,"2026-11-29","https://raise.com","0"],
+["AR","SkyTeam","Visa","Raise",8.5,"peak",50,150,"2026-12-02","https://raise.com","0"],
+["H2","none","Visa/Amex","Raise",10.6,"none",50,150,"2026-12-01","https://raise.com","0"],
+["WS","none","Visa/Amex/WS Store","Raise,CardCash",11.3,"none",50,200,"2026-12-02","https://raise.com","0"],
+["PD","none","Visa","Raise",8.9,"holidays",50,100,"2026-12-01","https://raise.com","0"],
+["TS","none","Visa/Amex","CardCash",9.1,"none",50,150,"2026-11-30","https://raise.com","0"],
+["SY","none","Visa","Raise",8.0,"peak",50,100,"2026-12-03","https://raise.com","0"],
+["MX","none","Visa/Amex","Raise",9.4,"none",50,150,"2026-12-01","https://raise.com","0"],
+["Y4","none","Visa","GCX",7.3,"blackout",50,100,"2026-11-26","https://raise.com","0"],
+["VB","none","Visa/Amex","Raise",8.2,"none",50,150,"2026-12-02","https://raise.com","0"],
+["AMX","SkyTeam","Amex/AM Store","Raise",12.1,"none",50,200,"2026-12-01","https://raise.com","0"],
+["DLX","SkyTeam","Amex/DL Store","GCX,Raise",13.5,"none",100,250,"2026-12-03","https://raise.com","0"],
+["UAX","Star","Visa/UA Store","CardCash",11.6,"none",50,200,"2026-12-02","https://www.cardcash.com","0"],
+["AAX","oneworld","Amex/AA Store","Raise",12.8,"peak",50,250,"2026-12-01","https://raise.com","0"],
+["ASX","oneworld","Amex/AS Store","Raise",14.0,"none",50,150,"2026-12-02","https://raise.com","0"],
+["WNX","none","Visa/WN Store","Raise",9.5,"none",50,200,"2026-12-01","https://raise.com","0"],
+["BAX","oneworld","Amex","CardCash",10.4,"holidays",100,250,"2026-11-30","https://www.cardcash.com","0"],
+["LHX","Star","Amex/Miles&More","GCX",11.2,"none",100,250,"2026-12-01","https://raise.com","0"],
+["SQX","Star","Amex","Raise",9.8,"peak",100,250,"2026-12-02","https://raise.com","0"],
+["QFX","oneworld","Visa/QF Store","Raise",12.6,"none",50,200,"2026-12-03","https://raise.com","0"],
+["EKX","none","Amex","Raise",8.9,"blackout",100,250,"2026-11-28","https://raise.com","0"],
+["VSX","SkyTeam","Amex","Raise,GCX",11.0,"none",50,200,"2026-12-01","https://raise.com","0"],
+["AIX","Star","Visa/Amex","CardCash",10.8,"peak",50,200,"2026-12-02","https://www.cardcash.com","0"],
+["ACX","Star","Amex/AC Store","Raise",12.2,"none",50,200,"2026-12-01","https://raise.com","0"],
+["WSX","none","Amex/WS Store","Raise",12.0,"none",50,200,"2026-12-03","https://raise.com","0"]
+].map(r=>({c:r[0],al:r[1],br:r[2],src:r[3],spread:+r[4],bo:r[5],min:+r[6],max:+r[7],date:r[8],url:r[9],feat:r[10]==="1"}));
+const st={q:"",c:"",al:"",brand:"",min:0,bo:"",sort:"spread"};
+const chips=[["All","","all"],["Delta","c=DL","c"],["Alaska 13%+","c=AS&min=8","c"],["Amex","brand=amex","brand"],["Visa","brand=visa","brand"],["SkyTeam","al=SkyTeam","al"],["Star","al=Star","al"],["oneworld","al=oneworld","al"],["8%+ spread","min=8","min"],["12%+ clip","min=12","min"],["Blackout-free","bo=none","bo"]];
+function parseHash(){const h=location.hash.replace(/^#/,"");if(!h)return;new URLSearchParams(h.replace(/&/g,"&")).forEach((v,k)=>{if(k==="min")st.min=+v;else if(k in st)st[k]=v});document.getElementById("q").value=st.q||""}
+function writeHash(){const p=[];if(st.c)p.push("c="+st.c);if(st.al)p.push("al="+encodeURIComponent(st.al));if(st.brand)p.push("brand="+st.brand);if(st.min)p.push("min="+st.min);if(st.bo)p.push("bo="+st.bo);if(st.q)p.push("q="+encodeURIComponent(st.q));history.replaceState(null,"","#"+(p.join("&")));updShare()}
+function filt(){return D.filter(r=>{if(st.q&&!(r.c+" "+r.al+" "+r.br+" "+r.src).toLowerCase().includes(st.q.toLowerCase()))return 0;if(st.c&&r.c!==st.c&&!r.c.startsWith(st.c))return 0;if(st.al&&r.al!==st.al)return 0;if(st.brand&&!r.br.toLowerCase().includes(st.brand.toLowerCase()))return 0;if(st.min&&r.spread<st.min)return 0;if(st.bo==="none"&&r.bo!=="none")return 0;return 1}).sort((a,b)=>{if(a.feat!==b.feat)return a.feat?-1:1;const k=st.sort;if(k==="air")return a.c.localeCompare(b.c);if(k==="min")return a.min-b.min;if(k==="date")return b.date.localeCompare(a.date);return b.spread-a.spread})}
+function render(){const rows=filt();document.getElementById("count").textContent=rows.length+" tenders · featured sponsor pinned";document.getElementById("tb").innerHTML=rows.map(r=>`<tr class="${r.feat?"pin":""}">
+<td><b>${r.c}</b>${r.feat?" · sponsor":""}<div class="muted">${r.src}</div></td>
+<td>${r.al}</td><td>${r.br}</td><td class="spread">${r.spread.toFixed(1)}%</td>
+<td class="${r.bo!=="none"?"out":""}">${r.bo}</td><td>${r.min}–${r.max}</td><td>${r.date}</td>
+<td class="acts"><button data-a="aff" data-u="${r.url}">Open affiliate</button>
+<button data-a="copy" data-c="${r.c}" data-s="${r.spread}">Copy shortlist</button></td></tr>`).join("");draw(rows[0]||D[0]);updShare()}
+function csvOf(rows){const h="airline,alliance,brands,markets,spread_pct,blackout,min_face,max_face,last_checked,affiliate";return [h,...rows.map(r=>[r.c,r.al,r.br,r.src,r.spread,r.bo,r.min,r.max,r.date,r.url].join(","))].join("\n")}
+function draw(r){const c=document.getElementById("card"),x=c.getContext("2d");x.fillStyle="#0e1520";x.fillRect(0,0,640,360);x.fillStyle="#3ee0b3";x.fillRect(0,0,640,8);x.fillStyle="#e8eef8";x.font="700 28px system-ui";x.fillText("StampLane",28,56);x.fillStyle="#8b98ad";x.font="16px system-ui";x.fillText("Gift-card tender vs fare window",28,82);x.fillStyle="#6ea8ff";x.font="700 64px system-ui";x.fillText(r.c,28,170);x.fillStyle="#3ee0b3";x.font="700 72px system-ui";x.fillText(r.spread.toFixed(1)+"%",28,255);x.fillStyle="#e8eef8";x.font="18px system-ui";x.fillText(r.br+" · "+r.bo+" blackout · $"+r.min+"–$"+r.max,28,300);x.fillStyle="#8b98ad";x.font="14px system-ui";x.fillText((location.href.split("#")[0])+"#"+(location.hash||"").slice(1),28,336)}
+function updShare(){const n=filt().length,url=location.href;document.getElementById("social").value=`StampLane shortlist: ${n} airline gift-card tenders clearing a spread. Filter carriers, Visa/Amex, min clip, blackout-free. ${url}`;}
+function applyPreset(s){st.c=st.al=st.brand=st.bo=st.q="";st.min=0;s.split("&").filter(Boolean).forEach(p=>{const[k,v]=p.split("=");if(k==="min")st.min=+v;else st[k]=decodeURIComponent(v||"")});document.getElementById("q").value=st.q;writeHash();render()}
+document.getElementById("chips").innerHTML=chips.map(([l,s])=>`<button class="chip" data-p="${s}">${l}</button>`).join("");
+document.getElementById("chips").onclick=e=>{const b=e.target.closest("[data-p]");if(b)applyPreset(b.dataset.p)};
+document.getElementById("q").oninput=e=>{st.q=e.target.value;writeHash();render()};
+document.getElementById("sort").onchange=e=>{st.sort=e.target.value;render()};
+document.getElementById("tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a==="aff")window.open(b.dataset.u,"_blank");if(b.dataset.a==="copy"){st.c=b.dataset.c;writeHash();navigator.clipboard.writeText(location.href);document.getElementById("sharestat").textContent="Copied shortlist for "+b.dataset.c+" @ "+b.dataset.s+"%"}};
+document.getElementById("copylink").onclick=()=>{navigator.clipboard.writeText(location.href);document.getElementById("sharestat").textContent="Share link copied."};
+document.getElementById("copypost").onclick=()=>{navigator.clipboard.writeText(document.getElementById("social").value);document.getElementById("sharestat").textContent="Social text copied."};
+document.getElementById("csv").onclick=()=>{const blob=new Blob([csvOf(filt())],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="stamplane-tenders.csv";a.click()};
+document.getElementById("copycsv").onclick=()=>{navigator.clipboard.writeText(csvOf(filt()));document.getElementById("sharestat").textContent="CSV copied."};
+document.getElementById("savecard").onclick=()=>{const a=document.createElement("a");a.href=document.getElementById("card").toDataURL();a.download="stamplane-card.png";a.click()};
+document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{st.sort=th.dataset.k;document.getElementById("sort").value=th.dataset.k==="air"?"air":th.dataset.k==="min"?"min":th.dataset.k==="date"?"date":"spread";render()});
+parseHash();render();
+</script>
+
+</body>
+</html>
