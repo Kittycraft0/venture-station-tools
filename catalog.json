@@ -4,7 +4,7 @@
     "title": "HonorHeaders",
     "tagline": "A live A–F security-header chip you drop on any indie site—every embed is a powered-by referral back to the studio.",
     "product_type": "embeddable_growth_widget",
-    "price_usd": 19.0,
+    "price_usd": 5.0,
     "tool_url": "https://venture-station.pages.dev/projects/honor-headers-chip/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=honor-headers-chip"
   },
@@ -22,7 +22,7 @@
     "title": "RingTrue",
     "tagline": "Drop a live, themeable ‘a human answers here’ pickup widget on any site—with a Powered-By backlink that sells the next embed.",
     "product_type": "embeddable_growth_widget",
-    "price_usd": 19.0,
+    "price_usd": 5.0,
     "tool_url": "https://venture-station.pages.dev/projects/ringtrue-pickup-badge/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=ringtrue-pickup-badge"
   },
@@ -31,7 +31,7 @@
     "title": "MotivePin",
     "tagline": "A themeable ‘why this tab exists’ chip you drop on any page—every free embed is a live backlink back to the studio.",
     "product_type": "embeddable_growth_widget",
-    "price_usd": 19.0,
+    "price_usd": 5.0,
     "tool_url": "https://venture-station.pages.dev/projects/motive-pin-widget/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=motive-pin-widget"
   },
@@ -49,7 +49,7 @@
     "title": "Observability Bill Shock Desk",
     "tagline": "Paste log, trace, and custom-metric volume. Get a vendor bill forecast and a retention-cut pack before Datadog or Grafana Cloud invoices you.",
     "product_type": "interactive client-side calculator + downloadable retention/export kit",
-    "price_usd": 19.0,
+    "price_usd": 9.0,
     "tool_url": "https://venture-station.pages.dev/projects/obs-bill-shock-desk/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=obs-bill-shock-desk"
   },
@@ -58,7 +58,7 @@
     "title": "TZ-Safe Billing Date Desk",
     "tagline": "See whether Stripe, Chargebee, or Paddle will invoice, trial-end, or lock a customer a calendar day early in their timezone.",
     "product_type": "interactive timezone billing calculator + invoice CSV auditor + downloadable worksheet kit",
-    "price_usd": 19.0,
+    "price_usd": 9.0,
     "tool_url": "https://venture-station.pages.dev/projects/tz-safe-billing-date-desk/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=tz-safe-billing-date-desk"
   },
@@ -67,7 +67,7 @@
     "title": "Apple Account Holder Escape Hatch",
     "tagline": "Score your App Store Connect succession risk and export a printable Account Holder break-glass pack before 2FA or a lost laptop freezes every app, cert, and payout.",
     "product_type": "interactive calculator + downloadable Word/PDF/Markdown kit",
-    "price_usd": 19.0,
+    "price_usd": 9.0,
     "tool_url": "https://venture-station.pages.dev/projects/apple-account-holder-escape-hatch/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=apple-account-holder-escape-hatch"
   },
@@ -76,7 +76,7 @@
     "title": "Git Handoff Inventory Desk",
     "tagline": "Turn a contract-ending git log into a client-safe delivery binder in one paste.",
     "product_type": "interactive calculator + downloadable handoff kit",
-    "price_usd": 19.0,
+    "price_usd": 5.0,
     "tool_url": "https://venture-station.pages.dev/projects/git-handoff-inventory-desk/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=git-handoff-inventory-desk"
   },
@@ -85,7 +85,7 @@
     "title": "EU VAT OSS Headroom Desk",
     "tagline": "Paste last-12-month EU consumer sales and see remaining Union OSS headroom, country mix, and the accountant-ready table before you trip the €10k switch.",
     "product_type": "interactive calculator + paid CSV/PDF accountant kit",
-    "price_usd": 19.0,
+    "price_usd": 9.0,
     "tool_url": "https://venture-station.pages.dev/projects/eu-vat-oss-headroom-desk/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=eu-vat-oss-headroom-desk"
   },
@@ -94,7 +94,7 @@
     "title": "EU LLM Subprocessor Pack",
     "tagline": "Paste your model and host mix. Get an EU-vs-US risk sheet, audit tables, and a one-page DPA addendum kit.",
     "product_type": "interactive calculator + downloadable disclosure kit",
-    "price_usd": 24.0,
+    "price_usd": 9.0,
     "tool_url": "https://venture-station.pages.dev/projects/eu-llm-subprocessor-pack/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=eu-llm-subprocessor-pack"
   },
@@ -103,7 +103,7 @@
     "title": "Indie Release Sign-Off Desk",
     "tagline": "Ship a signed download with a checksum, a canonical pubkey, and a one-line verify card buyers can actually run.",
     "product_type": "interactive release-attestation calculator with printable kit export",
-    "price_usd": 19.0,
+    "price_usd": 5.0,
     "tool_url": "https://venture-station.pages.dev/projects/indie-release-signoff-desk/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=indie-release-signoff-desk"
   },
@@ -112,7 +112,7 @@
     "title": "Workspace Super-Admin Escape Hatch",
     "tagline": "Score your Google Workspace Super Admin recovery path and export a break-glass kit before 2-Step Verification or a Context-Aware Access change locks you out.",
     "product_type": "interactive readiness calculator + printable kit exporter",
-    "price_usd": 19.0,
+    "price_usd": 5.0,
     "tool_url": "https://venture-station.pages.dev/projects/gws-super-admin-escape-hatch/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=gws-super-admin-escape-hatch"
   },
@@ -121,7 +121,7 @@
     "title": "DSAR Clock & Export Desk",
     "tagline": "Turn a GDPR/CCPA data request into a 30-day clock, a data-map score, and a lawyer-ready export pack before the SLA burns.",
     "product_type": "interactive client-side calculator + downloadable response kit",
-    "price_usd": 19.0,
+    "price_usd": 5.0,
     "tool_url": "https://venture-station.pages.dev/projects/dsar-clock-export-desk/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=dsar-clock-export-desk"
   },
@@ -130,70 +130,16 @@
     "title": "Trade Export Scrub Desk",
     "tagline": "Redact API keys, wallet addresses, and client emails from an exchange export before it reaches ChatGPT, Slack, or a CPA.",
     "product_type": "Client-side redaction calculator with a paid full-export kit",
-    "price_usd": 19.0,
+    "price_usd": 5.0,
     "tool_url": "https://venture-station.pages.dev/projects/trade-export-scrub-desk/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=trade-export-scrub-desk"
-  },
-  {
-    "slug": "m365-break-glass-preflight",
-    "title": "Break-Glass Pre-Flight",
-    "tagline": "Fifteen minutes before you change MFA, print the second admin, the rollback, and the script you will read to Microsoft.",
-    "product_type": "Client-side readiness calculator with printable recovery pack, CSV inventory, and Markdown runbook",
-    "price_usd": 19.0,
-    "tool_url": "https://venture-station.pages.dev/projects/m365-break-glass-preflight/index.html",
-    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=m365-break-glass-preflight"
-  },
-  {
-    "slug": "m365-break-glass-readiness",
-    "title": "Break-Glass Readiness Scorer",
-    "tagline": "Score your sole-admin Microsoft 365 lockout risk and download the 72-hour support evidence pack while you still have access.",
-    "product_type": "client-side readiness calculator with Markdown and CSV export",
-    "price_usd": 19.0,
-    "tool_url": "https://venture-station.pages.dev/projects/m365-break-glass-readiness/index.html",
-    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=m365-break-glass-readiness"
-  },
-  {
-    "slug": "out-of-band-global-admin-binder",
-    "title": "Out-of-Band Global Admin Binder",
-    "tagline": "Fill this while you still have the only Global Admin seat. Walk away with a second-admin path, a leftover-access sweep, and a 72-hour Microsoft support packet stored outside the tenant.",
-    "product_type": "Client-side audit workbook and Markdown/CSV pack generator",
-    "price_usd": 19.0,
-    "tool_url": "https://venture-station.pages.dev/projects/out-of-band-global-admin-binder/index.html",
-    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=out-of-band-global-admin-binder"
-  },
-  {
-    "slug": "tenant-leak-refusal-scorecard",
-    "title": "Tenant Leak Refusal Scorecard",
-    "tagline": "Map every EF Core entity to its tenant filter, flag IgnoreQueryFilters, and export a red/yellow/green refusal pack before another customer's rows can leak.",
-    "product_type": "client-side audit calculator with CSV and Markdown export",
-    "price_usd": 24.0,
-    "tool_url": "https://venture-station.pages.dev/projects/tenant-leak-refusal-scorecard/index.html",
-    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=tenant-leak-refusal-scorecard"
-  },
-  {
-    "slug": "silent-tenant-isolation-audit",
-    "title": "Silent Tenant Isolation Audit",
-    "tagline": "Score pooled-database tenant isolation, rank accounts that error without complaining, and download the audit pack before a leak or a silent churn.",
-    "product_type": "Client-side HTML audit calculator with Markdown, CSV, and JSON export",
-    "price_usd": 24.0,
-    "tool_url": "https://venture-station.pages.dev/projects/silent-tenant-isolation-audit/index.html",
-    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=silent-tenant-isolation-audit"
-  },
-  {
-    "slug": "agent-seat-crossover-desk",
-    "title": "Agent Seat-to-Usage Crossover Desk",
-    "tagline": "Find the month seat pricing under-collects work your agents already run, and export the pricing memo.",
-    "product_type": "Client-side pricing calculator with Markdown and CSV export",
-    "price_usd": 24.0,
-    "tool_url": "https://venture-station.pages.dev/projects/agent-seat-crossover-desk/index.html",
-    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=agent-seat-crossover-desk"
   },
   {
     "slug": "pq-crypto-migration-planner",
     "title": "PQ Readiness Planner: Post-Quantum Crypto Migration Calculator",
     "tagline": "Inventory your crypto, score your quantum risk, and export a CNSA 2.0-aligned migration roadmap in minutes, all in your browser.",
     "product_type": "Interactive client-side calculator + report generator (single HTML/CSS/JS app)",
-    "price_usd": 19.0,
+    "price_usd": 9.0,
     "tool_url": "https://venture-station.pages.dev/projects/pq-crypto-migration-planner/index.html",
     "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=pq-crypto-migration-planner"
   }

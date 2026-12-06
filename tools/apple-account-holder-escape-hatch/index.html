@@ -1,0 +1,234 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple Account Holder Escape Hatch</title>
+<style>
+:root{--bg:#0c1016;--card:#151c26;--line:#2a3544;--ink:#e8eef6;--muted:#93a0b3;--acc:#7dd3fc;--good:#34d399;--warn:#fbbf24;--bad:#f87171;--btn:#1e293b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}header,main,footer{max-width:980px;margin:0 auto;padding:20px}
+header{padding-top:28px}.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+h1{font-size:1.55rem;margin:8px 0 4px}p.tag{color:var(--muted);margin:0 0 16px}
+nav a{color:var(--muted);text-decoration:none}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+h2{font-size:1.05rem;margin:0 0 10px}label{display:block;font-size:.82rem;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;background:#0b1220;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.btn{background:var(--btn);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+.cta{background:#0ea5e9;border-color:#38bdf8;color:#041018;font-weight:700}
+.score{font-size:2.4rem;font-weight:800}.pill{padding:3px 8px;border-radius:999px;font-size:.75rem}
+.g{background:#064e3b;color:var(--good)}.y{background:#78350f;color:var(--warn)}.r{background:#7f1d1d;color:var(--bad)}
+ul.gaps{margin:8px 0;padding-left:18px}ul.gaps li{margin:4px 0}
+pre{white-space:pre-wrap;background:#0b1220;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:280px;overflow:auto;font-size:.78rem}
+@media print{body{background:#fff;color:#111}header nav,.no-print,footer{display:none}.card{border:1px solid #999;break-inside:avoid}}
+</style>
+
+<meta name="description" content="Score your App Store Connect succession risk and export a printable Account Holder break-glass pack before 2FA or a lost laptop freezes every app, cert, and payout." />
+<meta property="og:title" content="Apple Account Holder Escape Hatch" />
+<meta property="og:description" content="Score your App Store Connect succession risk and export a printable Account Holder break-glass pack before 2FA or a lost laptop freezes every app, cert, and payout." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Apple Account Holder Escape Hatch", "description": "Score your App Store Connect succession risk and export a printable Account Holder break-glass pack before 2FA or a lost laptop freezes every app, cert, and payout.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/apple-account-holder-escape-hatch/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/apple-account-holder-escape-hatch/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+  <nav class="brand"><a href="../../index.html">← Catalog</a><a class="btn cta" href="../../checkout.html?slug=apple-account-holder-escape-hatch">Unlock Pro Export Kit ($19.00)</a></nav>
+  <h1>Apple Account Holder Escape Hatch</h1>
+  <p class="tag">Score your App Store Connect succession risk and export a printable Account Holder break-glass pack before 2FA or a lost laptop freezes every app, cert, and payout.</p>
+</header>
+<main>
+<section class="card">
+  <h2>1. Role matrix</h2>
+  <div class="grid">
+    <div><label>You are Account Holder</label><select id="ah"><option value="1">Yes — sole holder</option><option value="0">No / shared org</option></select></div>
+    <div><label>Admin seats (not Account Holder)</label><input id="admins" type="number" min="0" value="0"></div>
+    <div><label>Finance / Legal seats</label><input id="finance" type="number" min="0" value="0"></div>
+    <div><label>App Manager seats</label><input id="managers" type="number" min="0" value="1"></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" onclick="preset('solo')">Preset: solo indie</button>
+    <button type="button" onclick="preset('agency')">Preset: tiny agency</button>
+    <button type="button" onclick="preset('ready')">Preset: break-glass ready</button>
+  </div>
+</section>
+<section class="card">
+  <h2>2. 2FA & recovery inventory</h2>
+  <div class="grid">
+    <div><label>Trusted devices</label><input id="devices" type="number" min="0" value="1"></div>
+    <div><label>Recovery key stored offline</label><select id="rkey"><option value="0">No</option><option value="1">Yes</option></select></div>
+    <div><label>Second person can unlock device</label><select id="second"><option value="0">No</option><option value="1">Yes</option></select></div>
+    <div><label>Apple ID recovery contact named</label><select id="rec"><option value="0">No</option><option value="1">Yes</option></select></div>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Legal, DUNS, banking, tax</h2>
+  <div class="grid">
+    <div><label>Legal entity</label><input id="entity" value="Solo LLC"></div>
+    <div><label>DUNS on file</label><select id="duns"><option value="1">Yes</option><option value="0">No</option></select></div>
+    <div><label>Banking contact (not Account Holder)</label><select id="bank"><option value="0">Same person only</option><option value="1">Named backup</option></select></div>
+    <div><label>Tax / W-8 or W-9 backup</label><select id="tax"><option value="0">Holder only</option><option value="1">Counsel / bookkeeper</option></select></div>
+  </div>
+</section>
+<section class="card">
+  <h2>4. Certificates, profiles, notarization</h2>
+  <div class="grid">
+    <div><label>WWDR / Apple Distribution expiry</label><input id="dist" type="date"></div>
+    <div><label>Provisioning profile expiry</label><input id="prov" type="date"></div>
+    <div><label>Developer ID / notarization expiry</label><input id="notary" type="date"></div>
+    <div><label>Push / APNs cert expiry</label><input id="push" type="date"></div>
+  </div>
+</section>
+<section class="card">
+  <h2>Live lockout-risk score</h2>
+  <div class="row"><div class="score" id="score">0</div><span class="pill r" id="band">CRITICAL</span><span id="why" style="color:var(--muted)"></span></div>
+  <ul class="gaps" id="gaps"></ul>
+</section>
+<section class="card">
+  <h2>On-screen kit preview</h2>
+  <pre id="preview"></pre>
+  <div class="row no-print" style="margin-top:10px">
+    <button type="button" onclick="copyOut()">Copy Markdown</button>
+    <button type="button" onclick="dl('md')">Download .md</button>
+    <button type="button" onclick="dl('csv')">Download CSV worksheet</button>
+    <button type="button" onclick="dl('txt')">Download escalation .txt</button>
+    <button type="button" onclick="print()">Print one-pager</button>
+    <a class="btn cta" href="../../checkout.html?slug=apple-account-holder-escape-hatch">Unlock Pro Export Kit ($19.00)</a>
+  </div>
+  <p id="lic" style="color:var(--muted);font-size:.85rem;margin:10px 0 0"></p>
+</section>
+</main>
+<footer><p style="color:var(--muted)">All data stays in this browser. License flag: localStorage <code>aah_escape_pro</code>. $19.00.</p></footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='aah_escape_pro';
+function daysUntil(v){if(!v)return 9999;const d=(new Date(v)-new Date())/864e5;return Math.floor(d)}
+function scoreNow(){
+  const ah=+$('ah').value, adm=+$('admins').value, fin=+$('finance').value, mgr=+$('managers').value;
+  const dev=+$('devices').value, rk=+$('rkey').value, sec=+$('second').value, rec=+$('rec').value;
+  const duns=+$('duns').value, bank=+$('bank').value, tax=+$('tax').value;
+  const exp=[daysUntil($('dist').value),daysUntil($('prov').value),daysUntil($('notary').value),daysUntil($('push').value)];
+  let s=100, gaps=[];
+  if(ah){s-=28;gaps.push({c:'r',t:'Sole Account Holder: no second Global Admin equivalent. Team transfer is weeks, not hours.'});}
+  if(adm<1){s-=18;gaps.push({c:'r',t:'Zero Admin seats. A contractor cannot ship or revoke certs if you are unreachable.'});}
+  else if(adm<2){s-=6;gaps.push({c:'y',t:'Only one Admin. Add a second Admin without transferring Account Holder.'});}
+  if(dev<2){s-=22;gaps.push({c:'r',t:'Single trusted device. Lost phone + 2FA freeze App Store Connect, banking, and tax forms.'});}
+  if(!rk){s-=10;gaps.push({c:'y',t:'No offline recovery key. Print and vault a recovery key today.'});}
+  if(!sec){s-=6;gaps.push({c:'y',t:'No second person can unlock a trusted device or passcode.'});}
+  if(!rec){s-=5;gaps.push({c:'y',t:'No Apple ID recovery contact named.'});}
+  if(!fin){s-=4;gaps.push({c:'y',t:'No Finance role. Payouts and agreements stay locked to the holder.'});}
+  if(!bank){s-=5;gaps.push({c:'r',t:'Banking contact is the Account Holder only.'});}
+  if(!tax){s-=3;gaps.push({c:'y',t:'Tax forms have no backup signer / counsel.'});}
+  if(!duns){s-=3;gaps.push({c:'y',t:'DUNS not confirmed on the membership.'});}
+  if(mgr<1){s-=2;gaps.push({c:'y',t:'No App Manager for build/TestFlight continuity.'});}
+  exp.forEach((d,i)=>{const n=['Distribution cert','Provisioning profile','Developer ID / notarization','APNs'][i];
+    if(d<0){s-=8;gaps.push({c:'r',t:n+' already expired.'});}
+    else if(d<30){s-=6;gaps.push({c:'r',t:n+' expires in '+d+' days.'});}
+    else if(d<90){s-=3;gaps.push({c:'y',t:n+' expires in '+d+' days — calendar it.'});}
+  });
+  if(ah&&dev<2){s-=8;gaps.push({c:'r',t:'CRITICAL combo: sole Account Holder + one device. This is the freeze scenario.'});}
+  s=Math.max(0,Math.min(100,s));
+  const band=s>=75?'g':s>=45?'y':'r';
+  const label=s>=75?'GREEN':s>=45?'YELLOW':'CRITICAL';
+  $('score').textContent=s;
+  $('band').className='pill '+band; $('band').textContent=label;
+  $('why').textContent='0 = total lockout risk · 100 = succession-ready';
+  $('gaps').innerHTML=gaps.map(g=>'<li><span class="pill '+g.c+'">'+g.c.toUpperCase()+'</span> '+g.t+'</li>').join('')||'<li>No gaps. Keep the kit current after every phone rotation.</li>';
+  const kit=buildKit(s,label,gaps); $('preview').textContent=kit.md;
+  window.__kit=kit;
+}
+function buildKit(s,label,gaps){
+  const ent=$('entity').value||'Studio';
+  const md=`# Apple Account Holder Break-Glass Pack
+**Entity:** ${ent}  
+**Lockout-risk score:** ${s}/100 (${label})  
+**Generated:** ${new Date().toISOString().slice(0,10)}
+
+## Emergency-access role checklist
+- [ ] Account Holder identity documented (legal name, Apple ID, team ID)
+- [ ] At least two Admin seats (not Account Holder transfer)
+- [ ] Finance role for banking/tax if holder unavailable
+- [ ] App Manager for TestFlight / metadata
+- [ ] Written successor: who petitions Apple for team transfer
+
+## 2FA device inventory
+| Device | OS | Trusted | Recovery key copy | Custodian |
+|---|---|---|---|---|
+| Phone 1 | iOS | ${$('devices').value>=1?'Yes':'No'} | ${$('rkey').value==1?'Vault':'MISSING'} | Holder |
+| Spare | — | ${$('devices').value>=2?'Yes':'No'} | — | Named backup |
+
+## Certificate & provisioning calendar
+| Asset | Expiry | Owner |
+|---|---|---|
+| Apple Distribution / WWDR | ${$('dist').value||'unset'} | Account Holder |
+| Provisioning profile | ${$('prov').value||'unset'} | Admin |
+| Developer ID / notarization | ${$('notary').value||'unset'} | Account Holder |
+| APNs | ${$('push').value||'unset'} | Admin |
+
+## App Store Connect evidence log
+Record screenshots of: team membership, Agreements/Tax/Banking status, Users and Access roles, pending transfers.
+Keep copies offline. Do not store Apple ID passwords in this pack.
+
+## Apple Support decision card
+1. Lost trusted device, holder alive: use recovery key → trusted device → account recovery (can take days).
+2. Holder incapacitated: counsel + executor; Apple team-transfer is not Microsoft tenant support. Expect weeks. Have death/incapacity docs ready.
+3. Phone: developer.apple.com/contact and Account Holder identity proof. Email is slower; phone with team ID ready.
+4. Do **not** create a second personal team and republish — that breaks clients, IAP, and reviews.
+
+## Contractor addendum (Admin without Account Holder transfer)
+Contractor is granted **Admin** or **App Manager** only. Account Holder, banking, and tax stay with ${ent}.
+Contractor must use their own Apple ID. Revoke on last day. No recovery-key copies to contractors.
+
+## Gap list
+${gaps.map(g=>'- ('+g.c+') '+g.t).join('\n')||'- none'}
+`;
+  const csv='asset,expiry,notes\nroles,AH='+$('ah').value+';admins='+$('admins').value+',keep 2 admins\ndevices,'+$('devices').value+',min 2 trusted\ndistribution,'+($('dist').value||'')+',WWDR\nprofile,'+($('prov').value||'')+',\nnotarization,'+($('notary').value||'')+',\napns,'+($('push').value||'')+',\n';
+  const txt=`ESCALATION SCRIPT
+1. Confirm Account Holder reachable (call, SMS, in person).
+2. If device lost: recovery key at vault location; do not reset Apple ID.
+3. If holder unavailable >48h: Admin ships builds; Finance watches payouts; do not transfer Account Holder yet.
+4. If deceased/incapacitated: counsel opens Apple team-transfer with legal docs, DUNS, and this pack.
+5. Contact: developer.apple.com/contact — have Team ID, DUNS, legal entity ${ent}.
+`;
+  return{md,csv,txt};
+}
+function licensed(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+function gate(fn){
+  if(licensed()){fn();return}
+  $('lic').textContent='Free scorer is live. Exports unlock after purchase ($19). Checkout sets localStorage aah_escape_pro=1, or paste a license in the console: localStorage.setItem("aah_escape_pro","1")';
+  location.href='../../checkout.html?slug=apple-account-holder-escape-hatch';
+}
+function dl(kind){
+  gate(()=>{
+    const k=window.__kit; const map={md:['apple-break-glass.md',k.md],csv:['apple-worksheets.csv',k.csv],txt:['apple-escalation.txt',k.txt]};
+    const [n,b]=map[kind]; const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([b],{type:'text/plain'})); a.download=n; a.click();
+  });
+}
+function copyOut(){gate(()=>navigator.clipboard.writeText(window.__kit.md))}
+function print(){gate(()=>window.print())}
+function preset(k){
+  const p={solo:{ah:'1',admins:0,finance:0,managers:1,devices:1,rkey:'0',second:'0',rec:'0',bank:'0',tax:'0',duns:'1'},
+           agency:{ah:'1',admins:1,finance:1,managers:2,devices:2,rkey:'0',second:'1',rec:'0',bank:'1',tax:'1',duns:'1'},
+           ready:{ah:'1',admins:2,finance:1,managers:2,devices:3,rkey:'1',second:'1',rec:'1',bank:'1',tax:'1',duns:'1'}};
+  const x=p[k]; $('ah').value=x.ah; $('admins').value=x.admins; $('finance').value=x.finance; $('managers').value=x.managers;
+  $('devices').value=x.devices; $('rkey').value=x.rkey; $('second').value=x.second; $('rec').value=x.rec; $('bank').value=x.bank; $('tax').value=x.tax; $('duns').value=x.duns;
+  scoreNow();
+}
+function seedDates(){
+  const add=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+  if(!$('dist').value)$('dist').value=add(40);
+  if(!$('prov').value)$('prov').value=add(20);
+  if(!$('notary').value)$('notary').value=add(200);
+  if(!$('push').value)$('push').value=add(80);
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',scoreNow));
+try{if(new URLSearchParams(location.search).get('licensed')==='1')localStorage.setItem(KEY,'1')}catch(e){}
+$('lic').textContent=licensed()?'Pro license active on this browser. Exports unlocked.':'Free in-browser scorer. Unlock Pro Export Kit ($19.00) for Markdown/CSV/print/.txt.';
+seedDates();scoreNow();
+</script>
+
+</body>
+</html>

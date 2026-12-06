@@ -1,0 +1,236 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TZ-Safe Billing Date Desk</title>
+<style>
+:root{--bg:#0b1020;--card:#141a2e;--line:#2a3354;--txt:#e8edf8;--muted:#93a0c2;--ok:#3dd68c;--bad:#ff6b7a;--warn:#ffc857;--acc:#6ea8ff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 500px at 10% -10%,#1a2748,var(--bg));color:var(--txt)}
+a{color:var(--acc)}header,main,footer{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:1.45rem}p.tag{margin:4px 0 0;color:var(--muted)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-block;border:1px solid var(--line);background:#1c2542;color:var(--txt);padding:8px 12px;border-radius:8px;text-decoration:none;cursor:pointer}
+.btn.pro{background:#27408a;border-color:#3d5db8;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:block;font-size:.78rem;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;background:#0e1426;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.pill{padding:8px 10px;border-radius:999px;border:1px solid var(--line);font-size:.85rem}
+.pass{color:#062;background:#163;border-color:#2a6}.fail{color:#3a0610;background:#5a1a24;color:#ffd0d6}.warnp{background:#3a2a08;color:#ffe7a8}
+table{width:100%;border-collapse:collapse;font-size:.82rem}th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.flag{color:var(--bad);font-weight:700}.ok{color:var(--ok)}pre{white-space:pre-wrap;background:#0e1426;padding:10px;border-radius:8px;font-size:.8rem;max-height:280px;overflow:auto}
+.drop{border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--muted)}
+.locked{opacity:.55;pointer-events:none}small{color:var(--muted)}
+</style>
+
+<meta name="description" content="See whether Stripe, Chargebee, or Paddle will invoice, trial-end, or lock a customer a calendar day early in their timezone." />
+<meta property="og:title" content="TZ-Safe Billing Date Desk" />
+<meta property="og:description" content="See whether Stripe, Chargebee, or Paddle will invoice, trial-end, or lock a customer a calendar day early in their timezone." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TZ-Safe Billing Date Desk", "description": "See whether Stripe, Chargebee, or Paddle will invoice, trial-end, or lock a customer a calendar day early in their timezone.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/tz-safe-billing-date-desk/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/tz-safe-billing-date-desk/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+<div>
+<h1>TZ-Safe Billing Date Desk</h1>
+<p class="tag">See whether Stripe, Chargebee, or Paddle will invoice, trial-end, or lock a customer a calendar day early in their timezone.</p>
+</div>
+<nav class="nav">
+<a class="btn" href="../../index.html">← Catalog</a>
+<a class="btn pro" href="../../checkout.html?slug=tz-safe-billing-date-desk">Unlock Pro Export Kit ($19.00)</a>
+</nav>
+</header>
+<main>
+<section class="card">
+<div class="row">
+<div><label>Merchant IANA timezone</label>
+<select id="mtz"></select></div>
+<div><label>Customer IANA timezone</label>
+<select id="ctz"></select></div>
+</div>
+<div class="row">
+<div><label>Period start (UTC-ish local input)</label><input id="pstart" type="datetime-local"></div>
+<div><label>Period end</label><input id="pend" type="datetime-local"></div>
+</div>
+<div class="row">
+<div><label>Trial end</label><input id="trial" type="datetime-local"></div>
+<div><label>Invoice issued-on</label><input id="issued" type="datetime-local"></div>
+</div>
+<div class="row">
+<div><label>Grace hours</label><input id="grace" type="number" value="0" min="0" max="72"></div>
+<div><label>Presets</label>
+<select id="preset">
+<option value="">Choose a common pair…</option>
+<option value="Asia/Karachi|America/New_York">PK merchant → US East customer</option>
+<option value="Asia/Kolkata|Europe/London">IN merchant → UK customer</option>
+<option value="Asia/Dubai|America/Los_Angeles">UAE merchant → US West</option>
+<option value="Australia/Sydney|America/New_York">AU merchant → US East</option>
+<option value="Pacific/Auckland|Europe/Berlin">NZ merchant → EU</option>
+<option value="Europe/Kyiv|America/Chicago">EE merchant → US Central</option>
+</select></div>
+</div>
+<p><button class="btn" id="scoreBtn">Score day-boundary risk</button>
+<button class="btn" id="sampleBtn">Load 8-row sample CSV</button>
+<button class="btn" id="copyMd">Copy policy snippet</button></p>
+<div class="score" id="score"></div>
+</section>
+<div class="grid" style="margin-top:14px">
+<section class="card">
+<h3>CSV auditor</h3>
+<p class="drop" id="drop">Drop Stripe / Chargebee / Paddle CSV here, or paste below. Free preview uses the bundled 8-row sample. Pro unlocks full file flagging + downloads.</p>
+<textarea id="csv" rows="7" placeholder="id,period_start,period_end,trial_end,issued_on,customer_tz"></textarea>
+<p><small>Expected headers: id, period_start, period_end, trial_end, issued_on, customer_tz (ISO timestamps).</small></p>
+<div id="tableWrap"></div>
+</section>
+<section class="card">
+<h3>Decision card & policy</h3>
+<pre id="policy"></pre>
+<p>
+<button class="btn" id="dlCsv">Download flagged CSV</button>
+<button class="btn" id="printCard">Print one-page card</button>
+<button class="btn" id="dlKit">Download worksheet kit</button>
+</p>
+<p><label>License key (Pro)</label><input id="lic" placeholder="TZSAFE-XXXX-XXXX"></p>
+<p><button class="btn" id="saveLic">Save license</button> <small id="licState"></small></p>
+</section>
+</div>
+</main>
+<footer><small>Client-side only. Dates use Intl.DateTimeFormat. $19 Pro stores a local license and unlocks matrix + auditor exports.</small></footer>
+<script>
+const TZS=["UTC","Asia/Karachi","Asia/Kolkata","Asia/Dubai","Asia/Singapore","Australia/Sydney","Pacific/Auckland","Europe/Kyiv","Europe/Bucharest","Europe/Athens","Europe/Berlin","Europe/London","America/New_York","America/Chicago","America/Los_Angeles"];
+const SAMPLE=`id,period_start,period_end,trial_end,issued_on,customer_tz
+sub_1,2026-01-01T00:00:00Z,2026-02-01T00:00:00Z,2026-01-15T00:00:00Z,2026-01-01T00:05:00Z,America/New_York
+sub_2,2026-03-01T00:00:00Z,2026-04-01T00:00:00Z,2026-03-14T23:00:00Z,2026-03-01T00:01:00Z,Europe/London
+inv_3,2026-06-30T23:10:00Z,2026-07-31T23:10:00Z,,2026-06-30T23:10:00Z,America/Los_Angeles
+inv_4,2026-08-31T19:00:00Z,2026-09-30T19:00:00Z,2026-08-31T19:00:00Z,2026-08-31T19:00:00Z,America/Chicago
+sub_5,2026-11-01T00:00:00Z,2026-12-01T00:00:00Z,2026-11-14T00:00:00Z,2026-11-01T00:00:00Z,Europe/Berlin
+inv_6,2026-12-31T22:00:00Z,2027-01-31T22:00:00Z,,2026-12-31T22:00:00Z,America/New_York
+sub_7,2026-04-30T18:30:00Z,2026-05-31T18:30:00Z,2026-04-30T18:30:00Z,2026-04-30T18:30:00Z,Pacific/Honolulu
+inv_8,2026-09-01T00:00:00Z,2026-10-01T00:00:00Z,,2026-09-01T00:30:00Z,UTC`;
+const KEY="tzsafe_license_v1";
+const fill=id=>{const s=document.getElementById(id);TZS.forEach(z=>{const o=document.createElement("option");o.value=z;o.textContent=z;s.appendChild(o);});};
+fill("mtz");fill("ctz");
+document.getElementById("mtz").value="Asia/Karachi";
+document.getElementById("ctz").value="America/New_York";
+const now=new Date("2026-03-01T00:00:00Z");
+const isoLocal=d=>{const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;};
+document.getElementById("pstart").value=isoLocal(new Date("2026-03-01T00:00:00"));
+document.getElementById("pend").value=isoLocal(new Date("2026-04-01T00:00:00"));
+document.getElementById("trial").value=isoLocal(new Date("2026-03-15T00:00:00"));
+document.getElementById("issued").value=isoLocal(new Date("2026-03-01T00:05:00"));
+const ymd=(d,tz)=>new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+const parseTs=s=>{if(!s)return null;const t=Date.parse(s);return Number.isNaN(t)?null:new Date(t);};
+const isPro=()=>localStorage.getItem(KEY)==="TZSAFE-19-PRO-OK";
+function riskFor(utc,mtz,ctz,grace){
+  if(!utc)return {ok:true,note:"empty"};
+  const g=Number(grace)||0;const shifted=new Date(utc.getTime()+g*3600000);
+  const m=ymd(shifted,mtz),c=ymd(shifted,ctz),u=ymd(shifted,"UTC");
+  const mismatch=m!==c;const utcY=c<m||(u<c&&mismatch);
+  let risk="ok",score=0;
+  if(mismatch){score=40;risk="proration";}
+  if(utcY){score=75;risk="lockout";}
+  if(utcY&&c<m){score=95;risk="dunning/lock"};
+  return {ok:!mismatch,m,c,u,utcY,risk,score,note:mismatch?(utcY?"UTC-yesterday / calendar split":"local date split"):"same calendar day"};
+}
+function scoreInputs(){
+  const mtz=mtzEl(),ctz=document.getElementById("ctz").value,g=document.getElementById("grace").value;
+  const fields=[["Period start","pstart"],["Period end","pend"],["Trial end","trial"],["Issued-on","issued"]];
+  const bits=fields.map(([n,id])=>{const raw=document.getElementById(id).value;const d=raw?new Date(raw):null;return {n,d,r:riskFor(d,mtz,ctz,g)};});
+  const max=Math.max(...bits.map(b=>b.r.score));
+  const fail=bits.some(b=>!b.r.ok);
+  const el=document.getElementById("score");
+  el.innerHTML=`<span class="pill ${fail?"fail":"pass"}">${fail?"FAIL":"PASS"} day-boundary score ${max}/100</span>`+
+    bits.map(b=>`<span class="pill ${b.r.ok?"pass":(b.r.utcY?"fail":"warnp")}">${b.n}: merchant ${b.r.m||"—"} · customer ${b.r.c||"—"} · ${b.r.note}</span>`).join("");
+  document.getElementById("policy").textContent=policyMd(mtz,ctz,bits,max,fail);
+  return {bits,max,fail,mtz,ctz};
+}
+function mtzEl(){return document.getElementById("mtz").value;}
+function policyMd(mtz,ctz,bits,max,fail){
+  return `# Billing-date policy (TZ-Safe)
+Merchant TZ: ${mtz}
+Customer TZ: ${ctz}
+Result: ${fail?"FAIL":"PASS"} (risk ${max}/100)
+
+Rules
+- Store period_start, period_end, trial_end, issued_on in UTC.
+- Never lock or charge when the customer's local calendar date is still the prior day.
+- If merchant UTC+3…+12 bills at 00:00 UTC, US/EU customers can see “yesterday”.
+- Support macro: "Your invoice timestamp is UTC. In ${ctz} that is calendar date {customer_date}. We will not dunn until that local date rolls."
+
+Field check
+${bits.map(b=>`- ${b.n}: ${b.r.note} (M ${b.r.m||"—"} / C ${b.r.c||"—"} / UTC ${b.r.u||"—"})`).join("\n")}
+`;}
+function parseCsv(text){
+  const lines=text.trim().split(/\r?\n/).filter(Boolean);if(!lines.length)return [];
+  const h=lines[0].split(",").map(s=>s.trim());
+  return lines.slice(1).map(line=>{
+    const c=line.split(",");const o={};h.forEach((k,i)=>o[k]= (c[i]||"").trim());return o;
+  });
+}
+let lastFlags=[];
+function audit(text){
+  const mtz=mtzEl(),g=document.getElementById("grace").value,pro=isPro();
+  let rows=parseCsv(text||"");
+  if(!pro)rows=rows.slice(0,8);
+  lastFlags=rows.map(r=>{
+    const tz=r.customer_tz||document.getElementById("ctz").value;
+    const cols=["period_start","period_end","trial_end","issued_on"];
+    const checks=cols.map(k=>({k,r:riskFor(parseTs(r[k]),mtz,tz,g)}));
+    const hit=checks.find(c=>c.r.utcY)||checks.find(c=>!c.r.ok);
+    return {...r,tz,flag:hit?hit.r.note:"ok",risk:hit?hit.r.risk:"ok",score:Math.max(...checks.map(c=>c.r.score),0),detail:checks};
+  });
+  const html=`<table><thead><tr><th>id</th><th>cust TZ</th><th>flag</th><th>risk</th><th>score</th></tr></thead><tbody>`+
+    lastFlags.map(r=>`<tr><td>${r.id||""}</td><td>${r.tz}</td><td class="${r.flag==="ok"?"ok":"flag"}">${r.flag}</td><td>${r.risk}</td><td>${r.score}</td></tr>`).join("")+
+    `</tbody></table>`+(pro?"":`<p><small>Free preview: first 8 rows. Unlock Pro for full CSV + matrix.</small></p>`);
+  document.getElementById("tableWrap").innerHTML=html;
+  document.getElementById("drop").classList.toggle("locked",false);
+}
+function matrixCsv(){
+  const mtz=mtzEl(),g=document.getElementById("grace").value;
+  const inst=[["period_start",document.getElementById("pstart").value],["trial_end",document.getElementById("trial").value],["issued_on",document.getElementById("issued").value]];
+  let out="merchant_tz,customer_tz,field,utc,merchant_day,customer_day,flag,risk\n";
+  TZS.forEach(c=>{
+    inst.forEach(([f,v])=>{const d=v?new Date(v):null;const r=riskFor(d,mtz,c,g);out+=`${mtz},${c},${f},${v||""},${r.m||""},${r.c||""},${r.note},${r.risk}\n`;});
+  });
+  return out;
+}
+function flaggedCsv(){
+  const h="id,customer_tz,flag,risk,score,period_start,period_end,trial_end,issued_on\n";
+  return h+lastFlags.filter(r=>r.flag!=="ok").map(r=>[r.id,r.tz,r.flag,r.risk,r.score,r.period_start,r.period_end,r.trial_end,r.issued_on].join(",")).join("\n");
+}
+function kitHtml(){
+  const s=scoreInputs();
+  return `<!doctype html><html><head><meta charset="utf-8"><title>TZ-Safe worksheet</title>
+<style>body{font:14px Georgia,serif;padding:24px;max-width:800px;margin:auto}h1{font-size:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #333;padding:6px}</style></head><body>
+<h1>Timezone billing decision card</h1>
+<p>Merchant ${s.mtz} · Customer ${s.ctz} · ${s.fail?"FAIL":"PASS"} ${s.max}/100</p>
+<table><tr><th>Field</th><th>Merchant day</th><th>Customer day</th><th>Note</th></tr>
+${s.bits.map(b=>`<tr><td>${b.n}</td><td>${b.r.m||""}</td><td>${b.r.c||""}</td><td>${b.r.note}</td></tr>`).join("")}</table>
+<pre>${policyMd(s.mtz,s.ctz,s.bits,s.max,s.fail)}</pre>
+<p>Support macros: delay dunning until customer local date; never cancel mid-customer-day; quote both UTC and local dates in tickets.</p>
+
+</body></html>`;
+}
+function dl(name,body,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();}
+function needPro(){if(isPro())return true;alert("Pro ($19) unlocks full matrix, flagged CSV, and worksheet kit. Use Unlock Pro Export Kit or enter license TZSAFE-19-PRO-OK for this demo.");return false;}
+document.getElementById("preset").onchange=e=>{if(!e.target.value)return;const [m,c]=e.target.value.split("|");document.getElementById("mtz").value=m;document.getElementById("ctz").value=c;scoreInputs();};
+document.getElementById("scoreBtn").onclick=()=>{scoreInputs();audit(document.getElementById("csv").value||SAMPLE);};
+document.getElementById("sampleBtn").onclick=()=>{document.getElementById("csv").value=SAMPLE;audit(SAMPLE);scoreInputs();};
+document.getElementById("copyMd").onclick=()=>{scoreInputs();navigator.clipboard.writeText(document.getElementById("policy").textContent);};
+document.getElementById("dlCsv").onclick=()=>{if(!needPro())return;if(!lastFlags.length)audit(document.getElementById("csv").value||SAMPLE);dl("flagged-invoices.csv",flaggedCsv(),"text/csv");};
+document.getElementById("printCard").onclick=()=>{const w=window.open("","_blank");w.document.write(kitHtml());w.document.close();w.focus();w.print();};
+document.getElementById("dlKit").onclick=()=>{if(!needPro())return;dl("tz-safe-kit.csv",matrixCsv(),"text/csv");dl("tz-safe-policy.md",document.getElementById("policy").textContent,"text/markdown");dl("tz-safe-card.html",kitHtml(),"text/html");};
+document.getElementById("saveLic").onclick=()=>{const v=document.getElementById("lic").value.trim();if(v==="TZSAFE-19-PRO-OK"){localStorage.setItem(KEY,v);document.getElementById("licState").textContent="Pro unlocked on this browser.";}else{document.getElementById("licState").textContent="Invalid key.";}};
+document.getElementById("csv").addEventListener("input",e=>audit(e.target.value));
+["dragover","drop"].forEach(ev=>document.getElementById("drop").addEventListener(ev,e=>{e.preventDefault();if(ev==="drop"&&e.dataTransfer.files[0]){const f=e.dataTransfer.files[0];f.text().then(t=>{document.getElementById("csv").value=t;audit(t);});}}));
+if(isPro())document.getElementById("licState").textContent="Pro already unlocked.";
+document.getElementById("csv").value=SAMPLE;scoreInputs();audit(SAMPLE);
+</script>
+</body>
+</html>

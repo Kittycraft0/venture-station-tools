@@ -1,0 +1,219 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workspace Super-Admin Escape Hatch</title>
+<style>
+:root{--bg:#0b1018;--card:#141c28;--line:#243044;--txt:#e8eef8;--muted:#8ea0b8;--g:#3dd68c;--a:#f5c542;--r:#ff6b6b;--acc:#5b8cff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}header{padding:1.4rem 1.2rem;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:1.25rem}p.tag{margin:.25rem 0 0;color:var(--muted);max-width:42rem}
+.nav{display:flex;gap:.6rem;flex-wrap:wrap}.nav a,button,.btn{border:1px solid var(--line);background:#1a2434;color:var(--txt);padding:.55rem .85rem;border-radius:8px;text-decoration:none;cursor:pointer;font:inherit}
+.nav a.pay{background:#1e3a8a;border-color:#3b6dff}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1rem;max-width:1100px;margin:auto}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+label,fieldset{display:block;margin:.55rem 0;font-size:.9rem}input,select{width:100%;margin-top:.25rem;padding:.45rem;border-radius:6px;border:1px solid var(--line);background:#0d1420;color:var(--txt)}
+fieldset{border:1px solid var(--line);border-radius:8px}legend{color:var(--muted)}
+.score{font-size:3rem;font-weight:700}.bar{height:10px;background:#0d1420;border-radius:99px;overflow:hidden;margin:.4rem 0 1rem}
+.bar>i{display:block;height:100%;width:0;transition:width .25s}
+.gap{padding:.45rem .6rem;border-left:3px solid var(--a);background:#0d1420;margin:.4rem 0;border-radius:0 8px 8px 0}
+.g-r{border-color:var(--r)}.g-g{border-color:var(--g)}
+pre{white-space:pre-wrap;background:#0d1420;padding:.8rem;border-radius:8px;font-size:.78rem;max-height:280px;overflow:auto}
+.row{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+.pill{font-size:.75rem;padding:.15rem .5rem;border-radius:99px;background:#0d1420;border:1px solid var(--line)}
+.ok{color:var(--g)}.warn{color:var(--a)}.bad{color:var(--r)}
+footer{padding:1rem;color:var(--muted);text-align:center;font-size:.8rem}
+</style>
+
+<meta name="description" content="Score your Google Workspace Super Admin recovery path and export a break-glass kit before 2-Step Verification or a Context-Aware Access change locks you out." />
+<meta property="og:title" content="Workspace Super-Admin Escape Hatch" />
+<meta property="og:description" content="Score your Google Workspace Super Admin recovery path and export a break-glass kit before 2-Step Verification or a Context-Aware Access change locks you out." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Workspace Super-Admin Escape Hatch", "description": "Score your Google Workspace Super Admin recovery path and export a break-glass kit before 2-Step Verification or a Context-Aware Access change locks you out.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/gws-super-admin-escape-hatch/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/gws-super-admin-escape-hatch/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+<div>
+<h1>Workspace Super-Admin Escape Hatch</h1>
+<p class="tag">Score your Google Workspace Super Admin recovery path and export a break-glass kit before 2-Step Verification or a Context-Aware Access change locks you out.</p>
+</div>
+<nav class="nav">
+<a href="../../index.html">← Catalog</a>
+<a class="pay" href="../../checkout.html?slug=gws-super-admin-escape-hatch">Unlock Pro Export Kit ($19.00)</a>
+</nav>
+</header>
+<main>
+<section>
+<h2>Tenant snapshot</h2>
+<label>Preset
+<select id="preset"><option value="">Custom</option><option value="solo">Solo founder (typical)</option><option value="msp">MSP onboarding client</option><option value="hard">Hardened dual-admin</option></select>
+</label>
+<label>Super Admins (total) <input id="admins" type="number" min="1" value="1"></label>
+<label>2SV methods on Super Admin
+<select id="mfa"><option value="0">None / SMS only</option><option value="1">Authenticator app</option><option value="2">App + backup codes</option><option value="3">Security keys (2+)</option></select>
+</label>
+<label>Backup codes stored off-device?
+<select id="codes"><option value="0">No</option><option value="1">Yes (sealed / password manager vault)</option></select>
+</label>
+<label>Registered security keys <input id="keys" type="number" min="0" value="0"></label>
+<label>Recovery phone &amp; email owned by this org (not personal Gmail)?
+<select id="rec"><option value="0">No / mixed personal</option><option value="1">Yes, org-owned</option></select>
+</label>
+<label>Context-Aware Access or Advanced Protection on Super Admin OU?
+<select id="caa"><option value="0">Off</option><option value="1">On — no rollback owner</option><option value="2">On — documented rollback</option></select>
+</label>
+<label>Billing admin overlap (same person as sole Super Admin)?
+<select id="bill"><option value="0">Same person only</option><option value="1">Separate billing contact</option></select>
+</label>
+<label>Domain registrar access independent of Workspace login?
+<select id="reg"><option value="0">Tied to Workspace mailbox</option><option value="1">Independent registrar + 2FA</option></select>
+</label>
+<label>Est. daily downtime cost (invoice + mail) USD <input id="cost" type="number" min="0" value="2500"></label>
+<div class="row">
+<button type="button" id="scoreBtn">Recalculate</button>
+<button type="button" id="copyBtn">Copy JSON</button>
+<button type="button" id="mdBtn">Copy Markdown</button>
+<button type="button" id="csvBtn">Download CSV</button>
+<button type="button" id="kitBtn">Export Pro Kit (ZIP)</button>
+<button type="button" id="licBtn">Enter license</button>
+</div>
+</section>
+<section>
+<div class="pill" id="licPill">Free scorer</div>
+<div class="score" id="scoreN">0</div>
+<div class="bar"><i id="bar"></i></div>
+<p id="band"></p>
+<h3>Top gaps</h3>
+<div id="gaps"></div>
+<h3>Sample phone-script snippet (free)</h3>
+<pre id="script"></pre>
+<h3>Live kit preview</h3>
+<pre id="preview"></pre>
+</section>
+</main>
+<footer>Client-side only. License stored in localStorage. $19 unlocks printable cards + ZIP worksheets.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='wsaeh_lic';
+const licensed=()=>!!localStorage.getItem(KEY);
+function applyLic(){$('licPill').textContent=licensed()?'Pro kit unlocked':'Free scorer'}
+function vals(){return{admins:+$('admins').value||1,mfa:+$('mfa').value,codes:+$('codes').value,keys:+$('keys').value||0,rec:+$('rec').value,caa:+$('caa').value,bill:+$('bill').value,reg:+$('reg').value,cost:+$('cost').value||0}}
+function score(v){
+ let s=20;
+ s+=Math.min(40,(v.admins-1)*20);
+ s+=[0,10,18,28][v.mfa]||0;
+ s+=v.codes?12:0;
+ s+=Math.min(12,v.keys*4);
+ s+=v.rec?8:0;
+ s+=v.caa===2?8:v.caa===1?-10:4;
+ s+=v.bill?6:0;
+ s+=v.reg?8:0;
+ return Math.max(0,Math.min(100,Math.round(s)));
+}
+function gaps(v){
+ const g=[];
+ if(v.admins<2)g.push({c:'r',t:'Single Super Admin',d:'Add a second emergency Super Admin on a separate identity and device before any 2SV change.'});
+ if(v.mfa<2)g.push({c:'r',t:'Weak 2SV path',d:'Enroll authenticator plus printed backup codes; then add two security keys stored apart.'});
+ if(!v.codes)g.push({c:'a',t:'Backup codes not off-device',d:'Print 10 backup codes; store in a sealed envelope and a vault the MSP/bookkeeper can reach.'});
+ if(v.keys<2)g.push({c:'a',t:'Fewer than two security keys',d:'Register two FIDO2 keys; keep one off-site. Do not store both with the laptop.'});
+ if(!v.rec)g.push({c:'a',t:'Personal recovery contacts',d:'Move recovery phone/email to org-owned numbers so a personal SIM loss cannot lock the tenant.'});
+ if(v.caa===1)g.push({c:'r',t:'CAA with no rollback owner',d:'Document a Context-Aware Access exception Super Admin and test from an allowed network before tightening.'});
+ if(!v.bill)g.push({c:'a',t:'Billing = Super Admin',d:'Add a billing admin who is not the sole Super Admin so invoices survive a lockout.'});
+ if(!v.reg)g.push({c:'r',t:'Registrar tied to Workspace mail',d:'Put domain registrar 2FA on a non-Workspace mailbox and store transfer PIN offline.'});
+ return g;
+}
+function band(s){return s>=80?['g','Green — dual-admin recovery path looks usable']:s>=50?['a','Amber — lockout likely during a 2SV or CAA change']:['r','Red — sole-admin lockout risk. Do not change 2SV until a second Super Admin exists.']}
+function script(v,s){
+ return `Google Workspace support (IVR) — 72h lockout card
+Tenant: [your company]. Super Admins: ${v.admins}. Score: ${s}/100.
+Ask: "Workspace Super Admin lockout after 2-Step / CAA. I need account recovery, not generic password reset."
+Have ready: domain, admin email, last good login time, billing ID, registrar proof, government ID.
+If IVR loops: ask for Workspace specialist, cite production mail/Drive outage, daily cost $${v.cost}.
+Do not: enroll a new security key or tighten CAA until a second Super Admin can sign in.`;
+}
+function md(v,s,g){
+ return `# Super Admin Escape Hatch
+Score **${s}/100**. Daily outage cost **$${v.cost}**. 72h exposure **$${v.cost*3}**.
+## Emergency Super Admin
+- [ ] Create second Super Admin (separate person/device)
+- [ ] Store 10 backup codes off-device
+- [ ] Register 2 hardware keys
+- [ ] Org-owned recovery phone/email
+- [ ] Independent registrar 2FA
+## Gaps
+${g.map(x=>'- **'+x.t+'**: '+x.d).join('\n')}
+## CAA rollback
+If CAA blocks admin: use documented exception identity from allowed network; revert Access level; disable Advanced Protection on break-glass OU if it was just enabled.
+## MSP onboarding
+Client Super Admins: ${v.admins}. MFA: ${v.mfa}. Keys: ${v.keys}. CAA: ${v.caa}. Billing overlap: ${v.bill?'no':'yes'}.`;
+}
+function csv(v,s){return 'field,value\nadmins,'+v.admins+'\nmfa,'+v.mfa+'\ncodes,'+v.codes+'\nkeys,'+v.keys+'\nrecovery_org,'+v.rec+'\ncaa,'+v.caa+'\nbilling_separate,'+v.bill+'\nregistrar_independent,'+v.reg+'\ndaily_cost,'+v.cost+'\nscore,'+s+'\n72h_cost,'+(v.cost*3)}
+function htmlCard(title,body){return `<!doctype html><html><head><meta charset=utf-8><title>${title}</title><style>body{font:14px/1.4 Georgia,serif;max-width:720px;margin:24px auto;padding:16px}h1{font-size:20px}@media print{a{display:none}}</style></head><body><h1>${title}</h1><pre>${body.replace(/[<>]/g,'')}</pre>
+</body></html>`}
+function zipLike(files){
+ const parts=[],enc=new TextEncoder();
+ function crc32(b){let c=~0;for(let i=0;i<b.length;i++){c^=b[i];for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1}return ~c>>>0}
+ let off=0,cds='',cdl=0;
+ for(const [name,text] of files){
+  const data=enc.encode(text),crc=crc32(data),n=enc.encode(name);
+  const lh=new Uint8Array(30+n.length);const dv=new DataView(lh.buffer);
+  dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(8,0,true);dv.setUint16(10,0,true);
+  dv.setUint32(14,crc,true);dv.setUint32(18,data.length,true);dv.setUint32(22,data.length,true);dv.setUint16(26,n.length,true);
+  lh.set(n,30);parts.push(lh,data);
+  const cd=new Uint8Array(46+n.length);const cv=new DataView(cd.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);
+  cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,n.length,true);
+  cv.setUint32(42,off,true);cd.set(n,46);cds+=String.fromCharCode(...cd);cdl+=cd.length;off+=lh.length+data.length;
+ }
+ const e=new Uint8Array(22);const ev=new DataView(e.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);
+ ev.setUint32(12,cdl,true);ev.setUint32(16,off,true);
+ const blob=new Blob([...parts,Uint8Array.from(cds,c=>c.charCodeAt(0)),e],{type:'application/zip'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='super-admin-escape-hatch.zip';a.click();
+}
+function render(){
+ const v=vals(),s=score(v),g=gaps(v),b=band(s);
+ $('scoreN').textContent=s; $('bar').style.width=s+'%';
+ $('bar').style.background=b[0]==='g'?'var(--g)':b[0]==='a'?'var(--a)':'var(--r)';
+ $('band').className=b[0]==='g'?'ok':b[0]==='a'?'warn':'bad'; $('band').textContent=b[1];
+ $('gaps').innerHTML=g.slice(0,3).map(x=>`<div class="gap g-${x.c}"><strong>${x.t}</strong><br>${x.d}</div>`).join('')||'<div class="gap g-g">No critical gaps.</div>';
+ $('script').textContent=script(v,s);
+ $('preview').textContent=md(v,s,g);
+}
+$('preset').onchange=()=>{
+ const p=$('preset').value;
+ if(p==='solo')Object.assign($('admins'),{value:1}),$('mfa').value=1,$('codes').value=0,$('keys').value=0,$('rec').value=0,$('caa').value=0,$('bill').value=0,$('reg').value=0,$('cost').value=2500;
+ if(p==='msp'){$('admins').value=1;$('mfa').value=2;$('codes').value=1;$('keys').value=1;$('rec').value=0;$('caa').value=1;$('bill').value=1;$('reg').value=0;$('cost').value=8000}
+ if(p==='hard'){$('admins').value=3;$('mfa').value=3;$('codes').value=1;$('keys').value=2;$('rec').value=1;$('caa').value=2;$('bill').value=1;$('reg').value=1;$('cost').value=12000}
+ render();
+};
+function needPro(){if(licensed())return true;alert('Unlock Pro ($19) or paste a checkout token / license key.');return false}
+$('scoreBtn').onclick=render;
+$('copyBtn').onclick=()=>navigator.clipboard.writeText(JSON.stringify({...vals(),score:score(vals()),gaps:gaps(vals()).map(g=>g.t)},null,2));
+$('mdBtn').onclick=()=>navigator.clipboard.writeText(md(vals(),score(vals()),gaps(vals())));
+$('csvBtn').onclick=()=>{if(!needPro())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv(vals(),score(vals()))],{type:'text/csv'}));a.download='mfa-inventory.csv';a.click()};
+$('kitBtn').onclick=()=>{
+ if(!needPro())return;
+ const v=vals(),s=score(v),g=gaps(v),m=md(v,s,g);
+ zipLike([
+  ['README.md',m],
+  ['emergency-super-admin.md','# Emergency Super Admin checklist\n'+m],
+  ['mfa-inventory.csv',csv(v,s)],
+  ['caa-rollback.md','# CAA rollback matrix\nTrigger,Owner,Action,Verify\n2SV enrollment fail,Break-glass admin,Use backup codes then key,Sign in from allowed CIDR\nCAA deny,Rollback owner,Revert Access level on Super Admin OU,Test from laptop + phone\nAdvanced Protection,Security lead,Exempt break-glass OU 24h,Confirm Drive/mail'],
+  ['escalation-log.csv','time,actor,channel,result\n'],
+  ['msp-onboarding.md','# MSP client pack\n'+m+'\nHandoff: second Super Admin credentials in client vault; IVR card printed; registrar PIN sealed.'],
+  ['ivr-card.html',htmlCard('Support IVR decision card',script(v,s))],
+  ['print-kit.html',htmlCard('Workspace Super-Admin Escape Hatch',m)]
+ ]);
+};
+$('licBtn').onclick=()=>{const k=prompt('License or checkout token');if(k&&k.trim().length>=6){localStorage.setItem(KEY,k.trim());applyLic();alert('Pro unlocked on this browser.')}};
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',render));
+applyLic();render();
+</script>
+</body>
+</html>

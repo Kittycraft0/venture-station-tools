@@ -1,0 +1,152 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU LLM Subprocessor Pack</title>
+<style>
+:root{--bg:#0b1020;--card:#141c2e;--line:#2a3654;--tx:#e8eefc;--mut:#93a0c0;--acc:#6ee7b7;--warn:#fbbf24;--bad:#fb7185;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:var(--acc)}header,main,footer{max-width:980px;margin:0 auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.35rem}p.tag{margin:4px 0 0;color:var(--mut);font-size:.92rem}
+.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;border:1px solid var(--line);background:#1b2540;color:var(--tx);padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none;font:inherit}
+.btn.pri{background:#0f3d32;border-color:#1f6b57;color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+label{display:block;margin:8px 0 4px;color:var(--mut);font-size:.85rem}
+input,select,textarea{width:100%;background:#0d1424;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px} .chips label{display:flex;gap:6px;align-items:center;margin:0;color:var(--tx);background:#0d1424;border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.score{font-size:2.2rem;font-weight:700} .ok{color:var(--ok)} .mid{color:var(--warn)} .hi{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.88rem} th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+pre{white-space:pre-wrap;background:#0d1424;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:.82rem;max-height:280px;overflow:auto}
+.bar{height:8px;background:#0d1424;border-radius:99px;overflow:hidden;margin:8px 0} .bar>i{display:block;height:100%;background:var(--acc)}
+.note{color:var(--mut);font-size:.85rem} .lock{opacity:.7}
+</style>
+
+<meta name="description" content="Paste your model and host mix. Get an EU-vs-US risk sheet, audit tables, and a one-page DPA addendum kit." />
+<meta property="og:title" content="EU LLM Subprocessor Pack" />
+<meta property="og:description" content="Paste your model and host mix. Get an EU-vs-US risk sheet, audit tables, and a one-page DPA addendum kit." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "EU LLM Subprocessor Pack", "description": "Paste your model and host mix. Get an EU-vs-US risk sheet, audit tables, and a one-page DPA addendum kit.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/eu-llm-subprocessor-pack/index.html", "offers": {"@type": "Offer", "price": "24.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/eu-llm-subprocessor-pack/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>EU LLM Subprocessor Pack</h1>
+    <p class="tag">Paste your model and host mix. Get an EU-vs-US risk sheet, audit tables, and a one-page DPA addendum kit.</p>
+  </div>
+  <nav class="nav">
+    <a class="btn" href="../../index.html">← Catalog</a>
+    <a class="btn pri" href="../../checkout.html?slug=eu-llm-subprocessor-pack">Unlock Pro Export Kit ($24.00)</a>
+  </nav>
+</header>
+<main>
+<section class="card">
+  <div class="grid">
+    <div>
+      <label>Product type</label>
+      <select id="ptype">
+        <option value="saas">B2B SaaS</option>
+        <option value="agency">Agency / studio</option>
+        <option value="marketplace">Marketplace</option>
+        <option value="consumer">Consumer app</option>
+      </select>
+      <label>Company / product name</label>
+      <input id="cname" value="Northwind Labs">
+      <label>Hosting region (primary inference)</label>
+      <select id="region">
+        <option value="EU">EU (EEA)</option>
+        <option value="UK">UK</option>
+        <option value="US">US</option>
+        <option value="other">Other / mixed</option>
+      </select>
+      <label>Customer DPA in place?</label>
+      <select id="dpa"><option value="no">No</option><option value="yes">Yes</option><option value="draft">Draft only</option></select>
+    </div>
+    <div>
+      <label>Models in stack</label>
+      <div class="chips" id="models"></div>
+      <label>Data categories sent to models</label>
+      <div class="chips" id="cats"></div>
+      <label>Industry preset (Pro unlocks extra rows)</label>
+      <select id="preset">
+        <option value="none">None — start from your mix</option>
+        <option value="saas">SaaS support copilot</option>
+        <option value="agency">Agency content pipeline</option>
+        <option value="marketplace">Marketplace listing AI</option>
+      </select>
+    </div>
+  </div>
+  <p class="note">Free mixer: live risk score + 3-row sample table. Pro (localStorage license) unlocks full Markdown/CSV workbook, industry preset rows, and DPA addendum download.</p>
+</section>
+<section class="card">
+  <div class="grid">
+    <div>
+      <div class="score" id="scoreEl">—</div>
+      <div id="bandEl" class="note"></div>
+      <div class="bar"><i id="bar"></i></div>
+      <ul id="gaps"></ul>
+    </div>
+    <div>
+      <strong>Transfer map</strong>
+      <p class="note" id="mapEl"></p>
+      <div>
+        <button class="btn" id="copyMd">Copy Markdown sample</button>
+        <button class="btn" id="dlMd" disabled>Download Markdown</button>
+        <button class="btn" id="dlCsv" disabled>Download CSV</button>
+        <button class="btn" id="copyDpa" disabled>Copy DPA addendum</button>
+      </div>
+      <p class="note" id="licNote">Enter a Pro key to unlock exports.</p>
+      <label>License key</label>
+      <input id="lic" placeholder="EULLM-XXXX-XXXX">
+    </div>
+  </div>
+</section>
+<section class="card">
+  <h2>Subprocessor table</h2>
+  <div style="overflow:auto"><table id="tbl"></table></div>
+</section>
+<section class="card">
+  <h2>Printable risk sheet &amp; DPA addendum</h2>
+  <pre id="out"></pre>
+</section>
+</main>
+<footer class="note">Client-side only. Scores are coarse transfer heuristics, not legal advice. Attach outputs to your privacy notice or customer DPA after counsel review.</footer>
+<script>
+const MODELS=[{id:"openai",n:"OpenAI",hq:"US",dpa:"Yes (DPA+SCC)"},{id:"anthropic",n:"Anthropic",hq:"US",dpa:"Yes (DPA+SCC)"},{id:"google",n:"Google Gemini",hq:"US/EU opt",dpa:"GCP DPA"},{id:"mistral",n:"Mistral",hq:"EU",dpa:"EU DPA"},{id:"self",n:"Self-host",hq:"Your region",dpa:"Internal"},{id:"other",n:"Other vendor",hq:"Unknown",dpa:"Unknown"}];
+const CATS=[{id:"prompts",n:"Prompts"},{id:"files",n:"Files / docs"},{id:"pii",n:"PII / customer data"},{id:"logs",n:"Logs / traces"}];
+const PRESETS={saas:["openai","anthropic"],agency:["openai","google"],marketplace:["google","mistral"]};
+const SAMPLE_CAP=3;
+const $=id=>document.getElementById(id);
+function chips(el,items,name){el.innerHTML=items.map(i=>`<label><input type="checkbox" name="${name}" value="${i.id}" ${i.id==="openai"||i.id==="prompts"?"checked":""}> ${i.n}</label>`).join("");}
+chips($("models"),MODELS,"m"); chips($("cats"),CATS,"c");
+function sel(name){return [...document.querySelectorAll(`[name="${name}"]:checked`)].map(i=>i.value)}
+function licensed(){const k=localStorage.getItem("eullm_lic")||$("lic").value.trim();return /^EULLM-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(k)}
+function applyLic(){const ok=licensed(); if(ok) localStorage.setItem("eullm_lic",$("lic").value.trim()||localStorage.getItem("eullm_lic")); ["dlMd","dlCsv","copyDpa"].forEach(id=>$ (id).disabled=!ok); $("licNote").textContent=ok?"Pro unlocked — full workbook and DPA addendum enabled.":"Free: 3-row sample. Unlock Pro for full tables and downloads."; $("tbl").classList.toggle("lock",!ok);}
+function vendorRows(){const ids=sel("m"); const region=$("region").value; const cats=sel("c"); const extra=licensed()?PRESETS[$("preset").value]||[]:[]; const all=[...new Set([...ids,...extra])]; return all.map(id=>{const v=MODELS.find(x=>x.id===id); const xfer=(v.hq.includes("US")&&region!=="US")||(region==="US"&&v.hq==="EU")?"Chapter V transfer likely":(v.id==="self"?"No third-country vendor":"Intra-region / check contract"); const risk=v.hq.startsWith("US")&&region!=="US"? (cats.includes("pii")? "High":"Medium"): (v.id==="other"?"High":"Low"); return {vendor:v.n,role:"LLM inference / embeddings",hq:v.hq,host:region,dpa:v.dpa,cats:cats.join(", ")||"—",xfer,risk};});}
+function score(){const rows=vendorRows(); const cats=sel("c"); const dpa=$("dpa").value; const region=$("region").value; let s=20; rows.forEach(r=>{if(r.risk==="High")s+=28; else if(r.risk==="Medium")s+=16; else s+=6}); if(cats.includes("pii"))s+=12; if(cats.includes("files"))s+=6; if(dpa==="no")s+=18; if(dpa==="draft")s+=8; if(region==="US")s+=10; if(region==="other")s+=8; return Math.min(100,s);}
+function band(s){return s>=70?["hi","High transfer / documentation risk"]:s>=40?["mid","Elevated — close DPA and region gaps"]:["ok","Lower residual — still list subprocessors"];}
+function gaps(){const g=[]; if($("dpa").value!=="yes")g.push("Customer-facing DPA missing or draft."); if(sel("c").includes("pii")&&sel("m").some(id=>MODELS.find(v=>v.id===id).hq.includes("US"))&&$("region").value!=="US")g.push("PII may leave EEA/UK without documented SCC/IDTA path."); if(!sel("m").includes("self")&&$("region").value!=="EU")g.push("No EU-resident inference option listed."); if(sel("m").includes("other"))g.push("Unknown vendor: capture legal name, HQ, and DPA before go-live."); if(!sel("c").includes("logs"))g.push("Confirm whether prompts persist in vendor logs."); return g;}
+function md(full){const rows=vendorRows(); const show=full?rows:rows.slice(0,SAMPLE_CAP); const s=score(); const [cls,lab]=band(s); let t=`# LLM subprocessor disclosure — ${$("cname").value}\n\nProduct type: ${$("ptype").value} · Host: ${$("region").value} · DPA: ${$("dpa").value} · Score: ${s}/100 (${lab})\n\n| Vendor | Role | HQ | Host region | DPA | Data | Transfer | Risk |\n|---|---|---|---|---|---|---|---|\n`; show.forEach(r=>{t+=`| ${r.vendor} | ${r.role} | ${r.hq} | ${r.host} | ${r.dpa} | ${r.cats} | ${r.xfer} | ${r.risk} |\n`}); if(!full&&rows.length>SAMPLE_CAP)t+=`\n_Sample of ${SAMPLE_CAP} rows. Pro export includes ${rows.length} vendors plus DPA addendum._\n`; t+=`\n## Gaps\n`+gaps().map(x=>`- ${x}`).join("\n")+`\n\n## DPA addendum (one page)\n`+dpaText(); return t;}
+function csv(){const h=["Vendor","Role","HQ","Host region","DPA","Data categories","Transfer note","Risk"]; const lines=[h.join(",")]; vendorRows().forEach(r=>lines.push([r.vendor,r.role,r.hq,r.host,r.dpa,r.cats,r.xfer,r.risk].map(x=>`"${String(x).replaceAll('"','""')}"`).join(","))); return lines.join("\n")}
+function dpaText(){const c=$("cname").value; const rows=vendorRows(); return `This Addendum lists AI subprocessors used by ${c} for ${$("ptype").value} processing. Customer personal data in prompts, files, or logs may be processed by: ${rows.map(r=>r.vendor+" ("+r.hq+", host "+r.host+", "+r.dpa+")").join("; ")}. ${c} will not add a subprocessor that involves a Chapter V transfer without updating this list and offering the contractual remedies in the main DPA (objection window, SCC/IDTA, or equivalent). Retention of prompts follows each vendor's DPA; ${c} disables training-on-customer-data where the vendor offers that control. This sheet is an operational annex, not a substitute for legal review.`;}
+function render(){applyLic(); const s=score(); const [cls,lab]=band(s); $("scoreEl").className="score "+cls; $("scoreEl").textContent=s+"/100"; $("bandEl").textContent=lab; $("bar").style.width=s+"%"; $("bar").style.background=cls==="hi"?"var(--bad)":cls==="mid"?"var(--warn)":"var(--ok)"; $("gaps").innerHTML=gaps().map(g=>`<li>${g}</li>`).join("")||"<li>No major documentation gaps flagged.</li>"; const rows=vendorRows(); $("mapEl").textContent=`${rows.length} vendor(s). Host ${$("region").value}. US-HQ models from an EU/UK host still need a transfer tool if prompts contain personal data.`; const show=licensed()?rows:rows.slice(0,SAMPLE_CAP); $("tbl").innerHTML="<tr><th>Vendor</th><th>HQ</th><th>Host</th><th>DPA</th><th>Data</th><th>Transfer</th><th>Risk</th></tr>"+show.map(r=>`<tr><td>${r.vendor}</td><td>${r.hq}</td><td>${r.host}</td><td>${r.dpa}</td><td>${r.cats}</td><td>${r.xfer}</td><td>${r.risk}</td></tr>`).join(""); $("out").textContent=md(licensed());}
+function dl(name,body,type){const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([body],{type})); a.download=name; a.click()}
+["ptype","cname","region","dpa","preset","lic"].forEach(id=>$ (id).addEventListener("input",render));
+document.body.addEventListener("change",e=>{if(e.target.matches("input,select"))render()});
+$("copyMd").onclick=()=>navigator.clipboard.writeText(md(licensed()));
+$("dlMd").onclick=()=>dl("llm-subprocessors.md",md(true),"text/markdown");
+$("dlCsv").onclick=()=>dl("llm-subprocessors.csv",csv(),"text/csv");
+$("copyDpa").onclick=()=>navigator.clipboard.writeText(dpaText());
+if(localStorage.getItem("eullm_lic"))$("lic").value=localStorage.getItem("eullm_lic");
+render();
+</script>
+
+</body>
+</html>

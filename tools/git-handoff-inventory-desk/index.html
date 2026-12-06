@@ -1,0 +1,203 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git Handoff Inventory Desk</title>
+<style>
+:root{--bg:#0b1016;--card:#141c26;--line:#243244;--ink:#e8eef6;--muted:#8ea0b5;--acc:#3dd6c6;--warn:#f0b429;--bad:#f07178;--ok:#7ee787}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}header,main,footer{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.35rem}p.tag{margin:4px 0 0;color:var(--muted)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:#1b2633;color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.acc{background:var(--acc);color:#06211e;border-color:transparent;font-weight:700}
+.btn.warn{background:var(--warn);color:#1a1404;border:0;font-weight:700}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px} @media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:block;margin:8px 0 4px;color:var(--muted);font-size:12px}
+input,textarea,select{width:100%;background:#0e151d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{min-height:140px;font:12px/1.4 ui-monospace,Consolas,monospace}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px} @media(max-width:640px){.row{grid-template-columns:1fr}}
+.score{font-size:48px;font-weight:800;letter-spacing:-1px}
+.bar{height:10px;background:#0e151d;border-radius:99px;overflow:hidden} .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--bad),var(--warn),var(--ok))}
+.gaps li{margin:6px 0} canvas{width:100%;height:160px;background:#0e151d;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px} th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.locked{opacity:.55;filter:grayscale(.2)} .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+kbd{background:#0e151d;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+</style>
+
+<meta name="description" content="Turn a contract-ending git log into a client-safe delivery binder in one paste." />
+<meta property="og:title" content="Git Handoff Inventory Desk" />
+<meta property="og:description" content="Turn a contract-ending git log into a client-safe delivery binder in one paste." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Git Handoff Inventory Desk", "description": "Turn a contract-ending git log into a client-safe delivery binder in one paste.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/git-handoff-inventory-desk/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/git-handoff-inventory-desk/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+<div>
+<h1>Git Handoff Inventory Desk</h1>
+<p class="tag">Turn a contract-ending git log into a client-safe delivery binder in one paste.</p>
+</div>
+<div class="nav">
+<a class="btn" href="../../index.html">← Catalog</a>
+<a class="btn warn" href="../../checkout.html?slug=git-handoff-inventory-desk">Unlock Pro Export Kit ($19.00)</a>
+</div>
+</header>
+<main>
+<section class="card" style="margin-bottom:16px">
+<label>Preset</label>
+<select id="preset">
+<option value="sample">Sample fixed-bid closeout (demo)</option>
+<option value="thin">Thin log — missing tags</option>
+<option value="blank">Blank</option>
+</select>
+<div class="row">
+<div><label>Repo name</label><input id="repo" value="acme-portal"></div>
+<div><label>Contract end</label><input id="end" type="date"></div>
+<div><label>Billed hours</label><input id="hours" type="number" min="0" value="120"></div>
+</div>
+<label>git log --pretty=format:"%H|%an|%ae|%ad|%s" --date=short --stat</label>
+<textarea id="log"></textarea>
+<div class="row">
+<div><label>git tag -l (optional)</label><textarea id="tags" style="min-height:80px"></textarea></div>
+<div><label>git branch -a (optional)</label><textarea id="branches" style="min-height:80px"></textarea></div>
+<div><label>License / checkout token</label><input id="key" placeholder="LOCAL-PRO or checkout token"><button class="btn acc" id="unlock" style="margin-top:8px;width:100%">Save unlock</button></div>
+</div>
+</section>
+<div class="grid">
+<section class="card">
+<div>Handoff readiness</div>
+<div class="score" id="score">—</div>
+<div class="bar"><i id="bar" style="width:0"></i></div>
+<p class="tag" id="verdict"></p>
+<h3>Top gaps</h3>
+<ol class="gaps" id="gaps"></ol>
+<canvas id="chart" width="640" height="160"></canvas>
+<p class="tag">Author hours heatmap (commit share × billed hours)</p>
+<canvas id="heat" width="640" height="120"></canvas>
+</section>
+<section class="card" id="preview">
+<h3>Live inventory preview</h3>
+<div id="stats"></div>
+<h3>Branch map (sample)</h3>
+<pre id="map" style="white-space:pre-wrap;font:12px ui-monospace,Consolas,monospace"></pre>
+<div id="pro" class="locked">
+<h3>Pro export kit</h3>
+<p class="tag">Unlock to download CSV, Markdown binder, printable HTML, and the next-engagement command card.</p>
+<button class="btn" id="csv">Download CSV</button>
+<button class="btn" id="md">Download Markdown</button>
+<button class="btn" id="html">Download printable HTML</button>
+<button class="btn" id="copy">Copy command card</button>
+</div>
+</section>
+</div>
+</main>
+<footer><p class="tag">All parsing runs locally. No network. Free preview: first ~200 log lines. Paid unlock stores a token in localStorage.</p></footer>
+<script>
+const SECRET=/api[_-]?key|secret|password|aws_secret|private_key|\.pem|id_rsa/i;
+const LOCK=/node_modules|vendor\/|dist\/|\.lock$/i;
+const SAMPLE_LOG=`a1b2c3d4e5f60718293a4b5c6d7e8f9012345678|Ada Chen|ada@dev.local|2026-11-02|Release v1.2 portal handoff
+ src/app.js | 40 ++++
+ README.md  | 12 ++
+a9f8e7d6c5b4a3210987654321fedcba98765432|Ada Chen|ada@dev.local|2026-10-28|Hotfix auth cookie
+ src/auth.js | 88 +++++++++
+ config/.env.example | 6 +
+c0ffee12abad1dea5e1f1234567890abcdef1234|Beau Kim|beau@dev.local|2026-10-12|WIP feature dump
+ assets/hero.png | 400 +++++++++++++++++++++++++++++++++
+ src/legacy.js | 210 +++++++++++++++++
+deadbeef0123456789abcdef0123456789abcdef|Ada Chen|ada@dev.local|2026-09-01|Initial import
+ package-lock.json | 900 +++++++++++++++++++++++++++++++++++++++++++++++++++`;
+const SAMPLE_TAGS="v1.2.0\nv1.1.0";
+const SAMPLE_BR="* main\n  remotes/origin/main\n  remotes/origin/hotfix/auth\n  orphan/experiment";
+const THIN=`1111111111111111111111111111111111111111|Solo Dev|solo@x.dev|2026-12-01|wip
+ big.bin | 8000 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++`;
+const $=id=>document.getElementById(id);
+const pro=()=>localStorage.getItem("ghid_pro")==="1"||localStorage.getItem("ghid_token");
+function parseLog(raw,cap){
+  const lines=raw.split(/\r?\n/); const keep=cap?lines.slice(0,cap):lines;
+  const commits=[]; let cur=null;
+  for(const ln of keep){
+    const m=ln.match(/^([0-9a-f]{7,40})\|([^|]*)\|([^|]*)\|([^|]*)\|(.*)$/i);
+    if(m){cur={hash:m[1],author:m[2].trim(),email:m[3].trim(),date:m[4].trim(),subject:m[5].trim(),files:[],ins:0,del:0,signed:/gpg|signed/i.test(m[5])};commits.push(cur);continue;}
+    const st=ln.match(/^\s*(.+?)\s+\|\s+(\d+|\-+)\s+([+\-]*)/);
+    if(st&&cur){const plus=(st[3].match(/\+/g)||[]).length,minus=(st[3].match(/-/g)||[]).length;cur.files.push({path:st[1].trim(),chg:+st[2]||plus+minus});cur.ins+=plus;cur.del+=minus;}
+  }
+  return commits;
+}
+function score(c,tags,br){
+  const gaps=[],auth={}; let files=0,big=0,sec=0,lock=0,unsigned=0;
+  c.forEach(x=>{auth[x.author]=(auth[x.author]||0)+1;files+=x.files.length;if(!x.signed)unsigned++;
+    x.files.forEach(f=>{if(f.chg>200||/png|jpg|zip|bin|mp4/i.test(f.path))big++;if(SECRET.test(f.path)||SECRET.test(x.subject))sec++;if(LOCK.test(f.path))lock++;});});
+  const authors=Object.keys(auth); const n=c.length||1;
+  const vtags=tags.filter(t=>/^v?\d+\.\d+/.test(t));
+  const live=br.filter(b=>/main|master|prod|release/i.test(b));
+  const orphan=br.filter(b=>/orphan|wip|experiment|tmp/i.test(b));
+  let s=100;
+  if(!vtags.length){s-=18;gaps.push("No version tags (vX.Y) in tag list — client cannot pin a release.");}
+  if(authors.length===1){s-=16;gaps.push("Single-author bus factor: all commits from one person.");}
+  if(unsigned/n>.7){s-=12;gaps.push("Most commits unsigned — no GPG trail for SOW evidence.");}
+  if(big){s-=10;gaps.push(big+" oversized blobs/diffs (binaries or >200-line hunks).");}
+  if(sec){s-=20;gaps.push("Secret-like paths or subjects in history — strip before client copy.");}
+  if(!live.length&&br.length){s-=8;gaps.push("No obvious live branch (main/master/release) in dump.");}
+  if(orphan.length){s-=6;gaps.push(orphan.length+" orphan/WIP branches still listed.");}
+  if(lock){s-=5;gaps.push("Vendor lock-in paths (lockfiles/vendor/dist) dominate churn.");}
+  if(!c.length){s=8;gaps.push("Empty or unparsed log — paste git log --stat format.");}
+  if(gaps.length<5&&c.length) gaps.push("Document untracked paths and deploy SHA in the worksheet.","Confirm billed hours vs commit cadence.","Archive a read-only bundle, never grant write access.");
+  return {s:Math.max(0,Math.min(100,s)),gaps:gaps.slice(0,5),auth,unsigned,vtags,orphan,live,sec,big,authors,files};
+}
+function drawBar(cv,auth){
+  const ctx=cv.getContext("2d"),ks=Object.keys(auth),max=Math.max(1,...ks.map(k=>auth[k]));
+  ctx.clearRect(0,0,cv.width,cv.height); const w=cv.width/Math.max(ks.length,1);
+  ks.forEach((k,i)=>{const h=auth[k]/max*(cv.height-28);ctx.fillStyle="#3dd6c6";ctx.fillRect(i*w+8,cv.height-h-18,w-16,h);ctx.fillStyle="#8ea0b5";ctx.font="11px system-ui";ctx.fillText(k.slice(0,12),i*w+8,cv.height-4);});
+}
+function drawHeat(cv,auth,hours){
+  const ctx=cv.getContext("2d"),ks=Object.keys(auth),tot=ks.reduce((a,k)=>a+auth[k],0)||1;
+  ctx.clearRect(0,0,cv.width,cv.height); let x=8;
+  ks.forEach(k=>{const w=(auth[k]/tot)*(cv.width-16);ctx.fillStyle=`hsl(${160-auth[k]*8},70%,45%)`;ctx.fillRect(x,20,w-4,60);ctx.fillStyle="#e8eef6";ctx.font="11px system-ui";ctx.fillText(k.split(" ")[0]+" "+Math.round(hours*auth[k]/tot)+"h",x+4,54);x+=w;});
+}
+function binder(c,meta,sc){
+  const rows=c.map(x=>[x.hash.slice(0,10),x.date,x.author,x.subject.replace(/,/g,";"),x.files.length,x.ins,x.del].join(","));
+  const csv="hash,date,author,subject,files,ins,del\n"+rows.join("\n");
+  const md=`# ${meta.repo} handoff binder\nEnd: ${meta.end||"—"} | Hours: ${meta.hours}\nScore: ${sc.s}/100\n\n## Gaps\n${sc.gaps.map(g=>"- "+g).join("\n")}\n\n## Commits\n`+c.map(x=>`- ${x.hash.slice(0,8)} ${x.date} ${x.author}: ${x.subject}`).join("\n")+`\n\n## Tag checklist\n${sc.vtags.map(t=>"- [x] "+t).join("\n")||"- [ ] add v-tags"}\n\n## Secret-scan reminders\n- Rotate keys if SECRET-like paths appeared\n- Confirm .env never committed\n- Client receives read-only archive only\n\n## Untracked-path worksheet\n- [ ] deploy scripts\n- [ ] CI secrets store\n- [ ] infra not in git\n`;
+  const letter=`Dear client,\n\nPlease find the read-only inventory for ${meta.repo} as of ${meta.end||"contract end"}. Score ${sc.s}/100. This binder lists shipped commits, authors, tags, and residual risks. No write access is granted.\n\nRegards,\nDelivery engineer`;
+  const cmd=`# Next engagement command card\ngit log --pretty=format:"%H|%an|%ae|%ad|%s" --date=short --stat > handoff.log\ngit tag -l > tags.txt\ngit branch -a > branches.txt\ngit archive --format=zip HEAD -o client-readonly.zip`;
+  return {csv,md,letter,cmd,html:`<!doctype html><meta charset=utf-8><title>${meta.repo} binder</title><pre>${md}\n\n${letter}\n\n${cmd}</pre>`};
+}
+function run(){
+  const cap=pro()?1e9:200; const c=parseLog($("log").value,cap);
+  const tags=$("tags").value.split(/\n/).map(s=>s.trim()).filter(Boolean);
+  const br=$("branches").value.split(/\n/).map(s=>s.replace(/^\*?\s*/,"").trim()).filter(Boolean);
+  const hours=+$("hours").value||0; const sc=score(c,tags,br);
+  $("score").textContent=sc.s; $("bar").style.width=sc.s+"%";
+  $("verdict").textContent=sc.s>=80?"Client-safe with minor notes.":sc.s>=55?"File with SOW after closing gaps.":"Not ready — remediate before send.";
+  $("gaps").innerHTML=sc.gaps.map(g=>`<li>${g}</li>`).join("");
+  $("stats").innerHTML=`<table><tr><th>Commits</th><td>${c.length}${!pro()&&$("log").value.split("\n").length>200?" (preview cap 200 lines)":""}</td></tr>
+  <tr><th>Authors</th><td>${sc.authors.join(", ")||"—"}</td></tr>
+  <tr><th>Files touched</th><td>${sc.files}</td></tr>
+  <tr><th>v-tags</th><td>${sc.vtags.join(", ")||"<span class=bad>none</span>"}</td></tr>
+  <tr><th>Orphans</th><td>${sc.orphan.join(", ")||"<span class=ok>none</span>"}</td></tr>
+  <tr><th>Secret flags</th><td class="${sc.sec?"bad":"ok"}">${sc.sec}</td></tr></table>`;
+  $("map").textContent=(br.length?br:["(paste git branch -a)"]).map(b=> ( /main|master/.test(b)?"● ":"○ ")+b).join("\n");
+  drawBar($("chart"),sc.auth); drawHeat($("heat"),sc.auth,hours);
+  $("pro").classList.toggle("locked",!pro());
+  window.__kit=binder(c,{repo:$("repo").value,end:$("end").value,hours},sc);
+}
+function dl(name,text,type){if(!pro()){alert("Unlock Pro Export Kit ($19.00) to download the binder.");return;} const b=new Blob([text],{type}); const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();}
+$("preset").onchange=()=>{const v=$("preset").value; if(v==="blank"){$("log").value=$("tags").value=$("branches").value="";} else if(v==="thin"){$("log").value=THIN;$("tags").value="";$("branches").value="* feature/wip";} else {$("log").value=SAMPLE_LOG;$("tags").value=SAMPLE_TAGS;$("branches").value=SAMPLE_BR;} run();};
+$("unlock").onclick=()=>{const k=$("key").value.trim(); if(k==="LOCAL-PRO"||k.length>=8){localStorage.setItem("ghid_pro","1");localStorage.setItem("ghid_token",k);alert("Pro unlocked on this device.");} else alert("Enter LOCAL-PRO or a checkout token."); run();};
+["log","tags","branches","repo","end","hours"].forEach(id=>$ (id).oninput=run);
+$("csv").onclick=()=>dl("handoff-inventory.csv",window.__kit.csv,"text/csv");
+$("md").onclick=()=>dl("handoff-binder.md",window.__kit.md+"\n\n"+window.__kit.letter,"text/markdown");
+$("html").onclick=()=>dl("handoff-binder.html",window.__kit.html,"text/html");
+$("copy").onclick=()=>{if(!pro()){alert("Unlock Pro to copy the command card.");return;} navigator.clipboard.writeText(window.__kit.cmd);};
+$("end").value=new Date().toISOString().slice(0,10);
+$("log").value=SAMPLE_LOG; $("tags").value=SAMPLE_TAGS; $("branches").value=SAMPLE_BR; run();
+</script>
+
+</body>
+</html>

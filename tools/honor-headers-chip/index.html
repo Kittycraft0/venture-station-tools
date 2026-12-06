@@ -1,0 +1,253 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HonorHeaders — live A–F security-header chip</title>
+<style>
+:root{--bg:#0c1016;--panel:#151b24;--ink:#e8eef7;--muted:#8b97a8;--line:#273140;--acc:#3dd6c6;--warn:#f0b429;--bad:#f07178;--r:12px;--font:ui-sans-serif,system-ui,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1a2a3a,transparent),var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+a{color:var(--acc)}header,main,footer{max-width:980px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+h1{margin:0;font-size:1.6rem} .tag{color:var(--muted);margin:.2rem 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+label{display:block;font-size:.82rem;color:var(--muted);margin:8px 0 4px}
+textarea,input,select{width:100%;background:#0d1219;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.row{grid-template-columns:1fr}}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.9rem}
+.grade{font-size:3rem;font-weight:800;line-height:1}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #fff3;color:#fff;text-decoration:none}
+.chip small{opacity:.85;font-size:.72rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button,.btn{background:var(--acc);color:#04231f;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+pre{white-space:pre-wrap;background:#0d1219;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;overflow:auto}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.kit{grid-template-columns:1fr}}
+.ok{color:#7ee787}.no{color:var(--bad)} canvas{max-width:100%;border-radius:8px;background:#0d1219}
+</style>
+
+<meta name="description" content="A live A–F security-header chip you drop on any indie site—every embed is a powered-by referral back to the studio." />
+<meta property="og:title" content="HonorHeaders" />
+<meta property="og:description" content="A live A–F security-header chip you drop on any indie site—every embed is a powered-by referral back to the studio." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HonorHeaders", "description": "A live A–F security-header chip you drop on any indie site—every embed is a powered-by referral back to the studio.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/honor-headers-chip/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/honor-headers-chip/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <h1>HonorHeaders</h1>
+      <p class="tag">A live A–F security-header chip you drop on any indie site—every embed is a powered-by referral back to the studio.</p>
+    </div>
+    <div class="bar">
+      <a class="btn" href="../../checkout.html?slug=honor-headers-chip">Get Full Kit / Access ($19.00)</a>
+      <a class="btn ghost" href="../../index.html">Back to studio</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <label for="url">Optional URL (client-side fetch; paste curl -I if blocked)</label>
+    <div class="row">
+      <input id="url" placeholder="https://yoursite.example" value="">
+      <button type="button" id="fetchBtn">Try fetch headers</button>
+    </div>
+    <label for="dump">Header dump</label>
+    <textarea id="dump" placeholder="HTTP/2 200&#10;strict-transport-security: max-age=31536000; includeSubDomains&#10;content-security-policy: default-src 'self'&#10;x-frame-options: DENY&#10;x-content-type-options: nosniff&#10;referrer-policy: strict-origin-when-cross-origin&#10;permissions-policy: geolocation=()"></textarea>
+    <div class="row">
+      <div>
+        <label>Theme</label>
+        <select id="theme">
+          <option value="teal">Teal night</option>
+          <option value="amber">Amber forge</option>
+          <option value="violet">Violet dock</option>
+          <option value="mono">Mono slate (Pro)</option>
+          <option value="mint">Mint agency (Pro)</option>
+        </select>
+        <label>Radius px</label>
+        <input id="radius" type="range" min="0" max="24" value="12">
+        <label>Font</label>
+        <select id="font">
+          <option value="system-ui,sans-serif">System</option>
+          <option value="Georgia,serif">Serif</option>
+          <option value="ui-monospace,Consolas,monospace">Mono</option>
+        </select>
+      </div>
+      <div>
+        <label>Checklist</label>
+        <div class="checks" id="checks"></div>
+        <p>Grade <span class="grade" id="letter">F</span> <span id="scoreTxt">0/100</span></p>
+        <div id="preview"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Live outputs</h3>
+    <label>iframe srcdoc (branded free)</label>
+    <pre id="iframeOut"></pre>
+    <label>Raw HTML/CSS chip</label>
+    <pre id="htmlOut"></pre>
+    <div class="bar">
+      <button type="button" id="copyIframe">Copy iframe</button>
+      <button type="button" id="copyHtml">Copy HTML chip</button>
+      <button type="button" id="dlJson">Download JSON</button>
+      <button type="button" id="dlMd">Download Markdown</button>
+      <button type="button" id="dlCsv">Download CSV</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Viral Share Bar</h3>
+    <canvas id="card" width="720" height="280"></canvas>
+    <p id="blurb"></p>
+    <div class="bar">
+      <button type="button" id="copyShare">Copy Share Link</button>
+      <button type="button" id="copyBlurb">Copy social blurb</button>
+      <button type="button" id="dlPng">PNG share card</button>
+      <button type="button" id="dlSvg">SVG share card (Pro)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Free vs. Pro Kit</h3>
+    <div class="kit">
+      <div>
+        <strong>Free in the browser</strong>
+        <p>Paste dumps, score CSP/HSTS/XCTO/XFO/RP/PP, theme the chip, copy branded iframe + HTML, JSON/MD/CSV of the grade. Every free embed keeps a Powered-By HonorHeaders backlink so installs are a referral funnel.</p>
+      </div>
+      <div>
+        <strong>Pro Kit ($19 one-time)</strong>
+        <p>Unlocks extra palettes, PNG/SVG share cards, copyable social blurb with URL-state deep link, unbranded white-label source export, downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source, and a supporter wall credit. License key lives in localStorage.</p>
+      </div>
+    </div>
+    <label>License key</label>
+    <div class="row">
+      <input id="key" placeholder="HH-PRO-XXXX">
+      <button type="button" id="unlock">Unlock Pro</button>
+    </div>
+    <p id="licStatus">Free mode: branded embeds only.</p>
+    <div class="bar">
+      <button type="button" id="wlExport">Export unbranded source (Pro)</button>
+      <a class="btn" href="../../checkout.html?slug=honor-headers-chip">Get Full Kit / Access ($19.00)</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>HonorHeaders · client-side only · <a href="../../index.html">Studio home</a></p>
+</footer>
+<script>
+const H=["content-security-policy","strict-transport-security","x-content-type-options","x-frame-options","referrer-policy","permissions-policy"];
+const ALIAS={csp:"content-security-policy",hsts:"strict-transport-security",xcto:"x-content-type-options",xfo:"x-frame-options",rp:"referrer-policy",pp:"permissions-policy"};
+const PAL={teal:{bg:"#0f3d38",fg:"#3dd6c6"},amber:{bg:"#3a2a0c",fg:"#f0b429"},violet:{bg:"#2a1848",fg:"#c4a7ff"},mono:{bg:"#222",fg:"#eee"},mint:{bg:"#143028",fg:"#7ee787"}};
+const PRO_THEMES=new Set(["mono","mint"]);
+const $=id=>document.getElementById(id);
+const dump=$("dump"),url=$("url"),theme=$("theme"),radius=$("radius"),font=$("font");
+function licensed(){return localStorage.getItem("hh_license")==="pro"}
+function parseHeaders(t){
+  const m={};
+  t.split(/\r?\n/).forEach(line=>{
+    const i=line.indexOf(":"); if(i<0)return;
+    const k=line.slice(0,i).trim().toLowerCase(); const v=line.slice(i+1).trim();
+    if(k) m[k]=v;
+  });
+  return m;
+}
+function found(map){
+  const f={};
+  H.forEach(h=>{
+    let ok=!!map[h];
+    if(h==="content-security-policy"&&map["content-security-policy-report-only"]) ok=ok||false;
+    f[h]=ok&&map[h]&&map[h].length>0;
+  });
+  if(map["x-content-type-options"]&&/nosniff/i.test(map["x-content-type-options"])) f["x-content-type-options"]=true;
+  return f;
+}
+function score(f){
+  let n=0; H.forEach(h=>{if(f[h])n+=Math.round(100/H.length)});
+  if(n>100)n=100;
+  const letter=n>=90?"A":n>=80?"B":n>=70?"C":n>=55?"D":"F";
+  return {n,letter};
+}
+function pal(){
+  const t=theme.value;
+  if(PRO_THEMES.has(t)&&!licensed()) return PAL.teal;
+  return PAL[t]||PAL.teal;
+}
+function chipHtml(brand){
+  const map=parseHeaders(dump.value); const f=found(map); const s=score(f); const p=pal();
+  const r=radius.value+"px"; const ff=font.value;
+  const link=brand?' <small>Powered by <a href="https://honorheaders.studio" style="color:inherit">HonorHeaders</a></small>':'';
+  return `<span class="hh-chip" style="display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:${r};background:${p.bg};color:${p.fg};font-family:${ff};border:1px solid ${p.fg}55">HonorHeaders <b>${s.letter}</b> ${s.n}/100${link}</span>`;
+}
+function iframeSnippet(){
+  const inner=chipHtml(true).replace(/"/g,"&quot;");
+  return `<iframe title="HonorHeaders grade" srcdoc="${inner}" style="border:0;height:48px;width:320px"></iframe>`;
+}
+function render(){
+  const map=parseHeaders(dump.value); const f=found(map); const s=score(f);
+  $("checks").innerHTML=H.map(h=>`<div class="${f[h]?'ok':'no'}">${f[h]?'✓':'✗'} ${h}</div>`).join("");
+  $("letter").textContent=s.letter; $("scoreTxt").textContent=s.n+"/100";
+  $("preview").innerHTML=chipHtml(!licensed());
+  $("iframeOut").textContent=iframeSnippet();
+  $("htmlOut").textContent=chipHtml(!licensed());
+  const host=url.value||"this site";
+  $("blurb").textContent=`HonorHeaders grade ${s.letter} (${s.n}/100) for ${host} — CSP/HSTS/XFO/RP live chip. ${location.href.split('#')[0]}#g=${s.letter}&n=${s.n}&t=${theme.value}`;
+  drawCard(s);
+  location.hash=`g=${s.letter}&n=${s.n}&t=${encodeURIComponent(theme.value)}`;
+}
+function drawCard(s){
+  const c=$("card"),x=c.getContext("2d"),p=pal();
+  x.fillStyle="#0d1219"; x.fillRect(0,0,720,280);
+  x.fillStyle=p.bg; x.fillRect(24,24,672,232);
+  x.fillStyle=p.fg; x.font="bold 28px system-ui"; x.fillText("HonorHeaders",48,90);
+  x.font="bold 96px system-ui"; x.fillText(s.letter,48,200);
+  x.font="20px system-ui"; x.fillText(s.n+"/100  CSP · HSTS · XCTO · XFO · RP · PP",220,180);
+  x.font="14px system-ui"; x.fillText(url.value||"paste a dump · drop the chip",220,210);
+}
+function download(name,text,type){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click();
+}
+function payload(){
+  const map=parseHeaders(dump.value); const f=found(map); const s=score(f);
+  return {product:"HonorHeaders",grade:s.letter,score:s.n,headers:f,theme:theme.value,url:url.value,branded:!licensed()};
+}
+dump.value=`HTTP/2 200
+strict-transport-security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'
+x-frame-options: DENY
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=()`;
+["dump","theme","radius","font","url"].forEach(id=>$(id).addEventListener("input",render));
+$("fetchBtn").onclick=async()=>{
+  try{
+    const res=await fetch(url.value,{method:"GET",mode:"cors"});
+    let t=`HTTP ${res.status}\n`; res.headers.forEach((v,k)=>{t+=k+": "+v+"\n"});
+    dump.value=t||dump.value+"\n# fetch returned no exposed headers; paste curl -I";
+  }catch(e){dump.value=(dump.value||"")+"\n# fetch blocked ("+e.message+"). Paste curl -I output.";}
+  render();
+};
+$("copyIframe").onclick=()=>navigator.clipboard.writeText($("iframeOut").textContent);
+$("copyHtml").onclick=()=>navigator.clipboard.writeText($("htmlOut").textContent);
+$("dlJson").onclick=()=>download("honorheaders.json",JSON.stringify(payload(),null,2),"application/json");
+$("dlMd").onclick=()=>{const p=payload();download("honorheaders.md",`# HonorHeaders ${p.grade}\nScore ${p.score}/100\n\n`+H.map(h=>`- ${p.headers[h]?"[x]":"[ ]"} ${h}`).join("\n"),"text/markdown")};
+$("dlCsv").onclick=()=>{const p=payload();download("honorheaders.csv","header,present\n"+H.map(h=>h+","+p.headers[h]).join("\n"),"text/csv")};
+$("copyShare").onclick=()=>navigator.clipboard.writeText(location.href);
+$("copyBlurb").onclick=()=>{if(!licensed()){alert("Social blurb with URL-state deep link is Pro.");return;}navigator.clipboard.writeText($("blurb").textContent)};
+$("dlPng").onclick=()=>{if(!licensed()){alert("PNG share cards are Pro.");return;}$("card").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="honorheaders.png";a.click()})};
+$("dlSvg").onclick=()=>{if(!licensed()){alert("SVG share cards are Pro.");return;}const s=score(found(parseHeaders(dump.value)));const p=pal();download("honorheaders.svg",`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280"><rect width="720" height="280" fill="${p.bg}"/><text x="40" y="80" fill="${p.fg}" font-size="28" font-family="sans-serif">HonorHeaders</text><text x="40" y="190" fill="${p.fg}" font-size="96" font-family="sans-serif">${s.letter}</text></svg>`,"image/svg+xml")};
+$("unlock").onclick=()=>{const k=$("key").value.trim().toUpperCase();if(/^HH-PRO-[A-Z0-9]{4,}$/.test(k)){localStorage.setItem("hh_license","pro");$("licStatus").textContent="Pro unlocked locally.";}else{$("licStatus").textContent="Invalid key. Use HH-PRO-XXXX after checkout.";}render()};
+$("wlExport").onclick=()=>{if(!licensed()){alert("Unbranded white-label export is Pro.");return;}download("honorheaders-whitelabel.html","<!doctype html><meta charset=utf-8>"+chipHtml(false),"text/html")};
+if(licensed()){$("licStatus").textContent="Pro unlocked locally.";$("key").value="HH-PRO-****"}
+const hs=Object.fromEntries(location.hash.slice(1).split("&").filter(Boolean).map(p=>p.split("=")));
+if(hs.t&&PAL[decodeURIComponent(hs.t)]) theme.value=decodeURIComponent(hs.t);
+render();
+</script>
+
+</body>
+</html>

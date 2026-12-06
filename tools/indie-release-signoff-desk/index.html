@@ -1,0 +1,220 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indie Release Sign-Off Desk</title>
+<style>
+:root{--bg:#0e1116;--card:#171c24;--ink:#e8edf4;--muted:#93a0b4;--line:#2a3342;--acc:#6ee7b7;--warn:#fbbf24;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header,main,footer{max-width:980px;margin:0 auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{margin:0;font-size:1.45rem}p.tag{margin:4px 0 0;color:var(--muted)}
+a{color:var(--acc)}nav a,button,select,input{font:inherit}
+.btn{display:inline-block;border:0;border-radius:8px;padding:10px 14px;background:var(--acc);color:#042018;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:#243042;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:block;font-size:.78rem;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;background:#0f141c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left}th{color:var(--muted);font-weight:600}
+.score{font-size:2.2rem;font-weight:800;color:var(--acc)}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#243042;margin:2px 4px 2px 0;font-size:.78rem}
+.ok{color:var(--acc)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+pre{white-space:pre-wrap;background:#0b0f14;padding:10px;border-radius:8px;overflow:auto;font-size:.82rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}a.btn,nav,.no-print{display:none}.card{border:1px solid #ccc;background:#fff}}
+</style>
+
+<meta name="description" content="Ship a signed download with a checksum, a canonical pubkey, and a one-line verify card buyers can actually run." />
+<meta property="og:title" content="Indie Release Sign-Off Desk" />
+<meta property="og:description" content="Ship a signed download with a checksum, a canonical pubkey, and a one-line verify card buyers can actually run." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Indie Release Sign-Off Desk", "description": "Ship a signed download with a checksum, a canonical pubkey, and a one-line verify card buyers can actually run.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/indie-release-signoff-desk/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/indie-release-signoff-desk/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+<div>
+<h1>Indie Release Sign-Off Desk</h1>
+<p class="tag">Ship a signed download with a checksum, a canonical pubkey, and a one-line verify card buyers can actually run.</p>
+</div>
+<nav>
+<a href="../../index.html">← Catalog</a>
+<a class="btn" href="../../checkout.html?slug=indie-release-signoff-desk">Unlock Pro Export Kit ($19.00)</a>
+</nav>
+</header>
+<main>
+<section class="grid">
+<div class="card">
+<label>Product name</label><input id="name" value="Harbor CLI">
+<label>Version</label><input id="ver" value="1.4.2">
+<label>Channel</label>
+<select id="ch"><option>GitHub Release</option><option>Gumroad</option><option>self-hosted</option></select>
+<label>OS targets</label>
+<select id="os" multiple size="3"><option selected>Windows</option><option selected>macOS</option><option selected>Linux</option><option>firmware</option></select>
+<label>Signing method</label>
+<select id="sig"><option>minisign</option><option>signify</option><option>cosign</option><option>detached GPG</option><option>checksums-only</option></select>
+<label>Canonical pubkey URL</label><input id="pk" value="https://example.dev/minisign.pub">
+<label>Backup holders (comma names)</label><input id="bak" value="Alex, Priya">
+<label>Previous version key still valid?</label>
+<select id="oldk"><option value="yes">yes</option><option value="no">no — rotated</option></select>
+<div class="row">
+<button class="btn ghost" type="button" onclick="preset('gh')">GitHub preset</button>
+<button class="btn ghost" type="button" onclick="preset('gum')">Gumroad preset</button>
+<button class="btn ghost" type="button" onclick="addRow()">+ Artifact</button>
+</div>
+</div>
+<div class="card">
+<div>Completeness <span class="score" id="sc">0</span></div>
+<div id="flags"></div>
+<p class="tag">Free preview: name up to three artifacts, pick a signing method, live score + stub verify one-liner. Pro unlocks worksheet, pubkey inventory, buyer card, channel checklist, and leak revocation script.</p>
+<label>Buyer verify one-liner</label>
+<pre id="one"></pre>
+<div class="row no-print">
+<button class="btn ghost" type="button" onclick="copyOut()">Copy verify</button>
+<button class="btn ghost" type="button" onclick="saveDraft()">Save draft</button>
+<button class="btn" type="button" onclick="proExport()">Print / export pack</button>
+</div>
+</div>
+</section>
+<section class="card" style="margin-top:14px">
+<table>
+<thead><tr><th>Filename</th><th>Size</th><th>SHA-256 (optional)</th><th></th></tr></thead>
+<tbody id="arts"></tbody>
+</table>
+</section>
+<section class="card" style="margin-top:14px">
+<label>Live kit preview</label>
+<pre id="prev"></pre>
+</section>
+</main>
+<footer class="tag">$19.00 · client-side only · drafts stay in this browser · no backend.</footer>
+<script>
+const MAXF=3;
+const CMDS={
+minisign:'minisign -Vm ART -p pubkey.minisign',
+signify:'signify -V -p pubkey.pub -m ART',
+cosign:'cosign verify-blob --key cosign.pub --signature ART.sig ART',
+'detached GPG':'gpg --verify ART.sig ART',
+'checksums-only':'sha256sum -c SHA256SUMS'
+};
+function os(){return [...osEl.selectedOptions].map(o=>o.value)}
+const osEl=document.getElementById('os');
+function rows(){return [...document.querySelectorAll('#arts tr')].map(tr=>({
+f:tr.querySelector('.fn').value.trim(),
+s:tr.querySelector('.sz').value.trim(),
+h:tr.querySelector('.hs').value.trim()
+})).filter(r=>r.f)}
+function addRow(d={f:'',s:'',h:''}){
+if(document.querySelectorAll('#arts tr').length>=MAXF){alert('Free preview: up to three artifacts.');return}
+const tr=document.createElement('tr');
+tr.innerHTML=`<td><input class="fn" value="${d.f||''}"></td><td><input class="sz" value="${d.s||''}"></td><td><input class="hs" value="${d.h||''}"></td><td><button class="btn ghost" type="button">×</button></td>`;
+tr.querySelector('button').onclick=()=>{tr.remove();tick()};
+tr.querySelectorAll('input').forEach(i=>i.oninput=tick);
+document.getElementById('arts').appendChild(tr);tick();
+}
+function preset(k){
+document.getElementById('ch').value=k==='gum'?'Gumroad':'GitHub Release';
+document.getElementById('sig').value='minisign';
+document.getElementById('arts').innerHTML='';
+addRow({f:'harbor-1.4.2-win64.zip',s:'12.4 MB',h:''});
+addRow({f:'harbor-1.4.2-macos.dmg',s:'14.1 MB',h:''});
+addRow({f:'harbor-1.4.2-linux.tar.gz',s:'11.8 MB',h:''});
+tick();
+}
+function score(){
+const r=rows(), pk=document.getElementById('pk').value.trim(), bak=document.getElementById('bak').value.trim();
+const sig=document.getElementById('sig').value;
+let n=100, flags=[];
+if(!r.length){n-=35;flags.push(['bad','No artifacts named'])}
+if(r.some(x=>!x.h)){n-=20;flags.push(['warn','Missing hash on at least one file'])}
+if(!pk){n-=20;flags.push(['bad','Missing canonical pubkey URL'])}
+const extra=r.filter(x=>/\.zip$/i.test(x.f)&&sig!=='checksums-only'&&!x.h);
+if(extra.length){n-=10;flags.push(['warn','Unsigned extra zip (no hash yet)'])}
+if(!bak||bak.split(',').filter(Boolean).length<2){n-=15;flags.push(['bad','No second-person key backup'])}
+if(document.getElementById('oldk').value==='no') flags.push(['ok','Key rotated vs previous version']);
+else flags.push(['warn','Previous key still valid — document overlap window']);
+if(sig==='checksums-only') flags.push(['warn','Checksums-only: no signature, buyers cannot pin a signer']);
+return {n:Math.max(0,n),flags,r,pk,bak,sig};
+}
+function oneLiner(st){
+const art=st.r[0]?.f||'ARTIFACT';
+const c=CMDS[st.sig].replaceAll('ART',art);
+return `curl -fsSL ${st.pk||'PUBKEY_URL'} -o pubkey && ${c}`;
+}
+function kit(st){
+const n=document.getElementById('name').value, v=document.getElementById('ver').value, ch=document.getElementById('ch').value;
+const arts=st.r.map(x=>`- ${x.f}  ${x.s||'?'}  ${x.h||'(sha256 pending)'}`).join('\n');
+return `# ${n} ${v} sign-off
+Channel: ${ch}
+OS: ${os().join(', ')||'unspecified'}
+Method: ${st.sig}
+Pubkey: ${st.pk||'(missing)'}
+Backup holders: ${st.bak||'(none)'}
+Previous key valid: ${document.getElementById('oldk').value}
+Score: ${st.n}/100
+
+## Artifacts
+${arts||'(none)'}
+
+## Buyer verify card
+${oneLiner(st)}
+
+## GitHub/Gumroad checklist
+1. Attach every listed artifact plus .minisig/.sig.
+2. Pin pubkey URL in release notes (same URL as this kit).
+3. Paste the one-liner on the store page.
+4. Keep SHA256SUMS next to binaries.
+5. Tag ${v} only after hashes match local copies.
+
+## Signing key leaked — revocation
+1. Tell backup holders (${st.bak||'TBD'}) to freeze the old key.
+2. Publish a new pubkey at a new URL; never reuse the leaked file name.
+3. Yank ${v} artifacts; ship ${v}+hotfix signed with the new key.
+4. Post a notice: old signatures after TODAY are invalid.
+5. Rotate GitHub/Gumroad secrets; shred the leaked .key offline.
+`;
+}
+function tick(){
+const st=score();
+document.getElementById('sc').textContent=st.n;
+document.getElementById('flags').innerHTML=st.flags.map(([k,t])=>`<span class="badge ${k}">${t}</span>`).join('');
+document.getElementById('one').textContent=oneLiner(st);
+document.getElementById('prev').textContent=kit(st);
+localStorage.setItem('irdraft',JSON.stringify({
+name:name.value,ver:ver.value,ch:ch.value,os:os(),sig:sig.value,pk:pk.value,bak:bak.value,oldk:oldk.value,rows:rows()
+}));
+}
+function copyOut(){navigator.clipboard.writeText(document.getElementById('one').textContent)}
+function saveDraft(){tick();alert('Draft saved in this browser.')}
+function dl(name,text,type){
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();
+}
+function proExport(){
+const st=score();const md=kit(st);
+const csv=['file,size,sha256',...st.r.map(x=>`"${x.f}","${x.s}","${x.h}"`)].join('\n');
+dl('signoff.md',md,'text/markdown');
+dl('artifacts.csv',csv,'text/csv');
+dl('signoff.json',JSON.stringify({product:name.value,version:ver.value,score:st.n,artifacts:st.r,pubkey:st.pk},null,2),'application/json');
+window.print();
+}
+function load(){
+try{
+const d=JSON.parse(localStorage.getItem('irdraft')||'null');
+if(d){name.value=d.name;ver.value=d.ver;ch.value=d.ch;sig.value=d.sig;pk.value=d.pk;bak.value=d.bak;oldk.value=d.oldk;
+[...osEl.options].forEach(o=>o.selected=(d.os||[]).includes(o.value));
+(d.rows||[]).forEach(addRow);return}
+}catch(e){}
+preset('gh');
+}
+['name','ver','ch','sig','pk','bak','oldk'].forEach(id=>document.getElementById(id).oninput=tick);
+osEl.onchange=tick;
+load();
+</script>
+
+</body>
+</html>

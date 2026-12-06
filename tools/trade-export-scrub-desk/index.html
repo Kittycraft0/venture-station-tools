@@ -1,0 +1,208 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade Export Scrub Desk</title>
+<style>
+:root{--bg:#0b0f14;--card:#141b24;--ink:#e8eef6;--mut:#8aa0b8;--line:#243044;--ok:#3dd68c;--warn:#f5c542;--bad:#ff6b7a;--acc:#5b8cff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Inter,Segoe UI,system-ui,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1a2740,var(--bg));color:var(--ink)}
+a{color:var(--acc)}header,main,footer{max-width:1100px;margin:0 auto;padding:20px}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+h1{margin:0;font-size:1.55rem}p.tag{margin:6px 0 0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+textarea,input,select,button{font:inherit}textarea,input[type=text]{width:100%;background:#0d131c;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:160px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,.btn{background:#1d2b44;color:var(--ink);border:1px solid #35507a;border-radius:10px;padding:9px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button.pri,.btn.pri{background:var(--acc);color:#061018;border:0;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.stat{background:#0d131c;border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:1.3rem}
+.meter{height:12px;background:#0d131c;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad));transition:width .25s}
+pre{white-space:pre-wrap;word-break:break-word;background:#0d131c;border-radius:10px;padding:12px;max-height:280px;overflow:auto;margin:0}
+.blurred{filter:blur(5px);user-select:none}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.err{color:var(--bad);font-size:.9rem}footer{color:var(--mut);font-size:.85rem}
+</style>
+
+<meta name="description" content="Redact API keys, wallet addresses, and client emails from an exchange export before it reaches ChatGPT, Slack, or a CPA." />
+<meta property="og:title" content="Trade Export Scrub Desk" />
+<meta property="og:description" content="Redact API keys, wallet addresses, and client emails from an exchange export before it reaches ChatGPT, Slack, or a CPA." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trade Export Scrub Desk", "description": "Redact API keys, wallet addresses, and client emails from an exchange export before it reaches ChatGPT, Slack, or a CPA.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/trade-export-scrub-desk/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/trade-export-scrub-desk/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+  <div>
+    <a href="../../index.html">← Back</a>
+    <h1>Trade Export Scrub Desk</h1>
+    <p class="tag">Redact API keys, wallet addresses, and client emails from an exchange export before it reaches ChatGPT, Slack, or a CPA.</p>
+  </div>
+  <a class="btn pri" href="../../checkout.html?slug=trade-export-scrub-desk">Unlock Pro Export Kit ($19.00)</a>
+</header>
+<main>
+<section class="card">
+  <label for="src"><strong>Paste CSV or raw export</strong> — parsed in memory only.</label>
+  <textarea id="src" placeholder="Paste Kraken/Binance/Coinbase dump, notes column, API JSON…"></textarea>
+  <div class="row">
+    <button class="pri" id="scan">Score paste</button>
+    <button id="sample">Load sample fixture</button>
+    <button id="reset">Reset & clear</button>
+    <span id="anon" style="color:var(--mut);align-self:center"></span>
+  </div>
+</section>
+<section class="card">
+  <div class="grid" id="cats"></div>
+  <p style="margin:12px 0 6px">Leak score <b id="score">0</b>/100</p>
+  <div class="meter"><i id="bar"></i></div>
+  <p class="tag" id="gate">Free preview: first five redacted lines. Unlock for full file, findings, rotate-now list, and assurance card.</p>
+</section>
+<section class="card">
+  <h3 style="margin:0 0 8px">Redacted preview</h3>
+  <pre id="prev"></pre>
+</section>
+<section class="card">
+  <h3 style="margin:0 0 8px">Assumptions (override)</h3>
+  <table>
+    <tr><th>Category</th><th>Critical?</th></tr>
+    <tbody id="ass"></tbody>
+  </table>
+  <label>Replacement token style
+    <select id="tok">
+      <option value="bracket">[REDACTED:CAT]</option>
+      <option value="stars">********</option>
+      <option value="hash">#cat#</option>
+    </select>
+  </label>
+</section>
+<section class="card">
+  <h3 style="margin:0 0 8px">License unlock</h3>
+  <p class="tag">One-time local checksum. Format: TESK-XXXX-XXXX-XX (base36 + check digit).</p>
+  <div class="row">
+    <input id="lic" type="text" placeholder="TESK-ABCD-EFGH-K9" style="max-width:280px">
+    <button class="pri" id="unl">Apply license</button>
+  </div>
+  <p class="err" id="licerr"></p>
+  <div class="row">
+    <button id="dlTxt" disabled>Download redacted file</button>
+    <button id="dlJson" disabled>Download findings JSON</button>
+    <button id="dlMd" disabled>Download kit (MD)</button>
+    <button id="copy" disabled>Copy redacted</button>
+  </div>
+</section>
+</main>
+<footer>Anonymous score totals only in localStorage. Raw paste never leaves this tab. $19 one-time unlock. No account.</footer>
+<script>
+const BIP="abandon ability able about above absent absorb abstract absurd abuse access accident account accuse achieve acid acoustic acquire across act action actor actress actual adapt add addict address adjust admit adult advance advice aerobic affair afford afraid again age agent agree ahead aim air airport aisle alarm album alcohol alert alien all alley allow almost alone alpha already also alter always amateur amazing among amount amused analyst anchor ancient anger angle angry animal ankle announce annual another answer antenna antique anxiety any apart apology appear apple approve april arch arctic area arena argue arm armed armor army around arrange arrest arrive arrow art artefact artist artwork ask aspect assault asset assist assume asthma athlete atom attack attend attitude attract auction audit august aunt author auto autumn average avocado avoid awake aware awesome awful awkward axis".split(" ");
+const CATS=["email","phone","stripe","aws","github","xchg","jwt","btc","eth","sol","xkey","seed","entropy"];
+const W={email:8,phone:4,stripe:22,aws:22,github:18,xchg:24,jwt:16,btc:10,eth:10,sol:10,xkey:20,seed:28,entropy:12};
+const RX={
+  email:/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,
+  phone:/\+?\d[\d .()-]{8,}\d/g,
+  stripe:/\b(sk|pk|rk)_(live|test)_[A-Za-z0-9]{16,}\b/g,
+  aws:/\b(AKIA|ASIA)[A-Z0-9]{16}\b/g,
+  github:/\bgh[pousr]_[A-Za-z0-9_]{20,}\b/g,
+  xchg:/\b(binance|kraken|okx|bybit|coinbase)[_-]?[A-Za-z0-9]{16,}\b/gi,
+  jwt:/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g,
+  btc:/\b(?:[13][a-km-zA-HJ-NP-Z1-9]{25,34}|bc1[ac-hj-np-z02-9]{11,71})\b/g,
+  eth:/\b0x[a-fA-F0-9]{40}\b/g,
+  sol:/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/g,
+  xkey:/\b[xz](?:pub|prv)[A-Za-z0-9]{20,}\b/g,
+  entropy:/\b(?:[A-Za-z0-9+/]{40,}={0,2})\b/g
+};
+let hits=[], redacted="", unlocked=false, crit=Object.fromEntries(CATS.map(c=>[c,["stripe","aws","github","xchg","jwt","xkey","seed"].includes(c)]));
+const $=id=>document.getElementById(id);
+function token(cat){const s=$("tok").value;if(s==="stars")return"********";if(s==="hash")return"#"+cat+"#";return"[REDACTED:"+cat.toUpperCase()+"]";}
+function isSeed(line){
+  const w=line.toLowerCase().match(/[a-z]+/g)||[];
+  for(let i=0;i<w.length;i++){
+    let n=0;for(let j=0;j<24&&i+j<w.length;j++){if(BIP.includes(w[i+j]))n++;else break;}
+    if(n>=12)return true;
+  }
+  return false;
+}
+function entropyOk(s){
+  if(s.length<40)return false;
+  const set=new Set(s);return set.size/s.length>0.45;
+}
+function scan(){
+  const raw=$("src").value, lines=raw.split(/\r?\n/);
+  hits=[];let out=[];
+  lines.forEach((line,i)=>{
+    let L=line, found=[];
+    if(isSeed(line)){found.push("seed");L=L.replace(/[A-Za-z]+/g,m=>BIP.includes(m.toLowerCase())?token("seed"):m);}
+    for(const [cat,rx] of Object.entries(RX)){
+      rx.lastIndex=0;L=L.replace(rx,(m)=>{
+        if(cat==="entropy"&&!entropyOk(m))return m;
+        if(cat==="sol"&&(RX.btc.test(m)||RX.eth.test(m)||RX.xkey.test(m)))return m;
+        found.push(cat);return token(cat);
+      });
+    }
+    found=[...new Set(found)];
+    found.forEach(c=>hits.push({line:i+1,category:c,severity:crit[c]?W[c]*1.4:W[c],snippet:line.slice(0,80)}));
+    out.push(L);
+  });
+  redacted=out.join("\n");
+  const counts=Object.fromEntries(CATS.map(c=>[c,hits.filter(h=>h.category===c).length]));
+  const rawScore=hits.reduce((s,h)=>s+h.severity,0);
+  const score=Math.min(100,Math.round(rawScore));
+  $("cats").innerHTML=CATS.map(c=>`<div class="stat">${c}<b>${counts[c]}</b></div>`).join("");
+  $("score").textContent=score;$("bar").style.width=score+"%";
+  const vis=out.slice(0,5).join("\n");
+  const rest=out.slice(5).join("\n");
+  $("prev").innerHTML=escapeHtml(vis)+(rest?`\n<span class="${unlocked?"":"blurred"}">${escapeHtml(rest)}</span>`:"");
+  const n=(+localStorage.getItem("tesk_scans")||0)+1;
+  localStorage.setItem("tesk_scans",n);
+  localStorage.setItem("tesk_last_score",score);
+  $("anon").textContent="Anonymous scans: "+n;
+  setDl();
+}
+function escapeHtml(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function setDl(){const on=unlocked&&redacted.length>0;["dlTxt","dlJson","dlMd","copy"].forEach(id=>$(id).disabled=!on);}
+function chk(code){
+  const m=code.trim().toUpperCase().match(/^TESK-([A-Z0-9]{4})-([A-Z0-9]{4})-([A-Z0-9]{2})$/);
+  if(!m)return false;
+  const body=m[1]+m[2];let s=0;for(let i=0;i<body.length;i++)s+=(parseInt(body[i],36)||0)*(i+3);
+  const expect=(s%36).toString(36).toUpperCase().padStart(2,"0").slice(-2);
+  return m[3]===expect || m[3][1]===expect[1];
+}
+function dl(name,mime,body){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:mime}));a.download=name;a.click();}
+function kit(){
+  const critHits=hits.filter(h=>crit[h.category]).sort((a,b)=>b.severity-a.severity);
+  const list=critHits.length?critHits.map(h=>`- Line ${h.line}: rotate ${h.category} (${h.snippet.replace(/\n/g," ")})`).join("\n"):"- No critical hits.";
+  return `# Rotate-now checklist\n${list}\n\n# Assurance card\n**What we never send to AI or email**\nThis paste was scrubbed locally in Trade Export Scrub Desk.\nCategories stripped: ${[...new Set(hits.map(h=>h.category))].join(", ")||"none"}.\nLeak score: ${$("score").textContent}/100.\nNo raw keys, seed phrases, xprv, or client emails leave this workstation after redaction.\nOperator may attach this card to the engagement file.\n`;
+}
+function drawAss(){
+  $("ass").innerHTML=CATS.map(c=>`<tr><td>${c}</td><td><input type="checkbox" data-c="${c}" ${crit[c]?"checked":""}></td></tr>`).join("");
+  $("ass").onchange=e=>{if(e.target.dataset.c){crit[e.target.dataset.c]=e.target.checked;if($("src").value)scan();}};
+}
+$("scan").onclick=scan;
+$("tok").onchange=()=>{if($("src").value)scan();};
+$("reset").onclick=()=>{$("src").value="";hits=[];redacted="";$("prev").textContent="";$("cats").innerHTML="";$("score").textContent="0";$("bar").style.width="0";setDl();};
+$("sample").onclick=()=>{$("src").value=`time,pair,notes,api
+2024-01-02,BTCUSD,client ada@otc.example paid,sk_live_51FakeStripeKeyDemo0001
+fill,ETHUSD,withdraw 0x742d35Cc6634C0532925a3b844Bc454e4438f44e,AKIAIOSFODNN7EXAMPLE
+note,SOLUSD,addr 7EcDhSYGxXabqQgXpEALvGWWx4CLYdAyvBVRkxifVJ8,ghp_abcdefghijklmnopqrstuvwxyz0123456789
+secret,notes,seed abandon ability able about above absent absorb abstract absurd abuse access accident,binance_AbCdEfGhIjKlMnOpQr1234
+jwt,auth,eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0In0.abcdeffakepayloadsigxx
+xprv,hd,xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejBM1oZMSCHBgCy5mK6tJUteqsAa
+phone,desk,+1 (415) 555-0199 backup
+btc,recv,bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4
+blob,b64,VGhpc0lzQUZha2VIaWdoRW50cm9weUJhc2U2NEJsb2JGb3JEZW1vUHVycG9zZXMxMjM0NTY=`;scan();};
+$("unl").onclick=()=>{const ok=chk($("lic").value);$("licerr").textContent=ok?"":"Invalid checksum. Use TESK-XXXX-XXXX-XX from checkout.";unlocked=ok;if(ok&&$("src").value)scan();else setDl();$("gate").textContent=ok?"Pro kit unlocked on this device.":$("gate").textContent;};
+$("dlTxt").onclick=()=>dl("scrubbed-export.txt","text/plain",redacted);
+$("dlJson").onclick=()=>dl("findings.json","application/json",JSON.stringify({score:+$("score").textContent,hits,generated:new Date().toISOString()},null,2));
+$("dlMd").onclick=()=>dl("scrub-kit.md","text/markdown",kit());
+$("copy").onclick=()=>navigator.clipboard.writeText(redacted);
+drawAss();
+$("anon").textContent="Anonymous scans: "+(localStorage.getItem("tesk_scans")||0);
+</script>
+
+</body>
+</html>

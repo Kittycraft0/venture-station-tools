@@ -1,0 +1,156 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observability Bill Shock Desk</title>
+<style>
+:root{--bg:#0b1018;--card:#141c28;--line:#243044;--txt:#e8eef8;--muted:#8aa0b8;--acc:#3dd6c6;--warn:#f5b942;--bad:#ff6b7a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--txt)}
+header,main,footer{max-width:1100px;margin:auto;padding:20px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:1.45rem}p.tag{margin:4px 0 0;color:var(--muted);max-width:52ch}
+a.back{color:var(--acc);text-decoration:none}nav{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:8px;padding:10px 14px;font-weight:650;cursor:pointer;background:var(--acc);color:#042422;text-decoration:none}
+.btn.ghost{background:#1c2736;color:var(--txt);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;margin:10px 0 4px;color:var(--muted);font-size:.82rem}select,input{width:100%;background:#0d1420;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi{font-size:2rem;font-weight:750;color:var(--acc)}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#0d1420;margin:8px 0 14px}
+.bar>i{display:block;height:100%}.cuts li{margin:8px 0}code{background:#0d1420;padding:1px 5px;border-radius:4px}
+.note{font-size:.8rem;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.kit{display:none}.kit.on{display:block}#printKit{background:#fff;color:#111;padding:24px;border-radius:8px}
+</style>
+
+<meta name="description" content="Paste log, trace, and custom-metric volume. Get a vendor bill forecast and a retention-cut pack before Datadog or Grafana Cloud invoices you." />
+<meta property="og:title" content="Observability Bill Shock Desk" />
+<meta property="og:description" content="Paste log, trace, and custom-metric volume. Get a vendor bill forecast and a retention-cut pack before Datadog or Grafana Cloud invoices you." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Observability Bill Shock Desk", "description": "Paste log, trace, and custom-metric volume. Get a vendor bill forecast and a retention-cut pack before Datadog or Grafana Cloud invoices you.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/obs-bill-shock-desk/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/obs-bill-shock-desk/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+<div>
+<a class="back" href="../../index.html">← Catalog</a>
+<h1>Observability Bill Shock Desk</h1>
+<p class="tag">Paste log, trace, and custom-metric volume. Get a vendor bill forecast and a retention-cut pack before Datadog or Grafana Cloud invoices you.</p>
+</div>
+<nav>
+<a class="btn" href="../../checkout.html?slug=obs-bill-shock-desk">Unlock Pro Export Kit ($19.00)</a>
+<button class="btn ghost" id="unlockDemo" type="button">I already paid — unlock locally</button>
+</nav>
+</header>
+<main class="grid">
+<section class="card">
+<label>Vendor preset</label>
+<select id="vendor"></select>
+<div class="row">
+<div><label>Log volume (GB/day) — or events/s</label><input id="gbDay" type="number" min="0" step="0.1" value="12"></div>
+<div><label>Events / second (optional, fills GB)</label><input id="evps" type="number" min="0" step="1" value="0"></div>
+</div>
+<div class="row">
+<div><label>Trace spans / second</label><input id="spans" type="number" min="0" step="1" value="800"></div>
+<div><label>Unique custom-metric series</label><input id="series" type="number" min="0" step="100" value="25000"></div>
+</div>
+<div class="row">
+<div><label>Retention days</label><input id="ret" type="number" min="1" max="90" value="15"></div>
+<div><label>APM / infra hosts</label><input id="hosts" type="number" min="0" step="1" value="8"></div>
+</div>
+<label><input type="checkbox" id="commit"> Apply 20% list-vs-commit haircut</label>
+<p class="note">Event→GB uses 1.2 KB/event. Prices are published list rates as of late 2025, for planning only.</p>
+</section>
+<section class="card">
+<div class="kpi" id="band">$0 – $0 / mo</div>
+<p class="note" id="splitTxt"></p>
+<div class="bar"><i id="bLogs" style="background:#3dd6c6;width:33%"></i><i id="bTraces" style="background:#f5b942;width:33%"></i><i id="bMetrics" style="background:#ff6b7a;width:34%"></i></div>
+<ol class="cuts" id="cuts"></ol>
+<div>
+<button class="btn ghost" type="button" id="copyJson">Copy JSON</button>
+<button class="btn ghost" type="button" id="dlCsv" disabled>Download CSV (Pro)</button>
+<button class="btn ghost" type="button" id="dlMd" disabled>Download runbook.md (Pro)</button>
+<button class="btn ghost" type="button" id="print" disabled>Print vendor kit (Pro)</button>
+</div>
+<p class="note">Free: live $ band + top 3 cuts. Pro: full lever CSV, cardinality runbook, switch table, talk-track.</p>
+</section>
+</main>
+<section class="card kit" id="kitWrap" style="max-width:1100px;margin:0 auto 24px">
+<div id="printKit"></div>
+</section>
+<footer class="note">$19.00 product. Estimator is free in-browser. No data leaves this page.</footer>
+<script>
+const V={
+dd:{n:"Datadog",log:0.10,span:1.70,series:0.05,host:31,apm:31},
+gc:{n:"Grafana Cloud",log:0.50,span:0.50,series:6.50/1000,host:0,apm:0},
+nr:{n:"New Relic",log:0.30,span:0.25,series:0.30,host:0,apm:0},
+ax:{n:"Axiom",log:0.15,span:0.15,series:0,host:0,apm:0},
+cw:{n:"CloudWatch",log:0.50,span:0.35,series:0.30,host:0,apm:0}
+};
+const sel=document.getElementById("vendor");
+Object.keys(V).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=V[k].n;sel.appendChild(o)});
+const $=id=>document.getElementById(id);
+let pro=location.hash==="#pro";
+function gb(){const e=+$("evps").value||0;if(e>0){const g=e*86400*1200/1e9;$("gbDay").value=(+g.toFixed(2));return g}return +$("gbDay").value||0}
+function calc(){
+ const v=V[sel.value], hair=$("commit").checked?0.8:1, days=+$("ret").value||15, hosts=+$("hosts").value||0;
+ const logs=gb()*30*v.log*hair*(days/15);
+ const spans=($("spans").value||0)*86400*30/1e6*v.span*hair;
+ const mets=($("series").value||0)/1000*30*v.series*hair;
+ const infra=(v.host+v.apm)*hosts*hair;
+ const tot=logs+spans+mets+infra, lo=tot*0.85, hi=tot*1.25;
+ const parts=[{k:"logs",v:logs},{k:"traces",v:spans},{k:"metrics",v:mets},{k:"hosts",v:infra}];
+ const sum=tot||1;
+ return {v,days,hosts,logs,spans,mets,infra,tot,lo,hi,pct:Object.fromEntries(parts.map(p=>[p.k,100*p.v/sum])),hair};
+}
+function cuts(c){
+ const list=[
+  {s:Math.min(55,20+c.logs/50),t:"Sample logs 10–20% at the agent; keep error + auth namespaces at 100%."},
+  {s:Math.min(50,15+c.spans/80),t:"Drop high-cardinality span tags (user_id, raw URL, request UUID) before export."},
+  {s:c.days>7?Math.min(40,(c.days-7)*2.2):8,t:"Cut retention to 7 days hot; dump the rest to S3/GCS ($0.023/GB)."},
+  {s:Math.min(45,c.mets/40),t:"Collapse custom metrics: drop unbounded labels, use histograms, cap series <5k."},
+  {s:c.v.n==="Datadog"?28:12,t:"Move bulk logs to object storage + Axiom/CloudWatch Logs Insights for ad-hoc queries."}
+ ];
+ return list.sort((a,b)=>b.s-a.s);
+}
+function render(){
+ const c=calc(), k=cuts(c), show=pro?k:k.slice(0,3);
+ $("band").textContent=`$${c.lo.toFixed(0)} – $${c.hi.toFixed(0)} / mo`;
+ $("splitTxt").textContent=`${c.v.n} list${c.hair<1?" (−20% commit)":""}: logs ${c.pct.logs.toFixed(0)}% · traces ${c.pct.traces.toFixed(0)}% · metrics ${c.pct.metrics.toFixed(0)}% · hosts ${c.pct.hosts.toFixed(0)}%  |  point $${c.tot.toFixed(0)}`;
+ $("bLogs").style.width=c.pct.logs+"%";$("bTraces").style.width=c.pct.traces+"%";$("bMetrics").style.width=(c.pct.metrics+c.pct.hosts)+"%";
+ $("cuts").innerHTML=show.map((x,i)=>`<li><strong>${x.s.toFixed(0)}% est. save</strong> — ${x.t}</li>`).join("")+(pro?"":"<li class='note'>Unlock Pro for the full ranked pack, CSV recipes, and vendor talk-track.</li>");
+ $("dlCsv").disabled=$("dlMd").disabled=$("print").disabled=!pro;
+ if(pro) paintKit(c,k);
+}
+function csv(c,k){
+ let s="lever,est_save_pct,recipe\n";
+ k.forEach(x=>{s+=`"${x.t.split('.')[0]}",${x.s.toFixed(1)},"${x.t.replace(/"/g,'')}"\n`});
+ s+=`retention_days,${c.days},hot window\nlog_gb_day,${gb().toFixed(2)},ingest\nspans_s,${$("spans").value},apm\nseries,${$("series").value},custom_metrics\n`;
+ return s;
+}
+function md(c,k){
+ return `# Cardinality & retention runbook\nVendor: ${c.v.n}\nForecast: $${c.lo.toFixed(0)}–$${c.hi.toFixed(0)} / month\n\n## Drop cardinality this week\n1. Inventory custom metrics; kill any label with >100 unique values/hour.\n2. Replace \`user_id\` / raw path tags with hashed buckets or route templates.\n3. Convert counters with 20+ tags into a histogram + 3–4 dimensions.\n4. Sample successful HTTP 2xx spans at 5–10%; keep 5xx at 100%.\n5. Ship debug logs to object storage after 24h; keep error/audit hot.\n\n## Ranked levers\n${k.map(x=>`- **${x.s.toFixed(0)}%**: ${x.t}`).join("\n")}\n\n## Vendor switch (1-pager)\n| Vendor | Logs $/GB | Spans $/M | Series | Notes |\n|---|---|---|---|---|\n| Datadog | 0.10 | 1.70 | $0.05/1k/day | Host + APM SKUs stack |\n| Grafana Cloud | 0.50 | 0.50 | ~$6.50/1k/mo | Usage-first |\n| New Relic | 0.30 | 0.25 | usage | User-based plans also exist |\n| Axiom | ~0.15 | ~0.15 | included | Query-compute extra |\n| CloudWatch | 0.50 ingest | X-Ray/traces | $0.30/metric | Cheap if already in AWS |\n\n## Talk to the vendor\nWe forecast **$${c.tot.toFixed(0)}/mo** at list with ${gb().toFixed(1)} GB/day logs, ${$("spans").value} spans/s, ${$("series").value} series, ${c.days}-day retention, ${c.hosts} hosts. We will sample logs, strip high-card tags, and cut hot retention to 7 days. Please quote a commit at −20% or better vs this list, with overage at the same unit rates and a 30-day exit.\n`;
+}
+function paintKit(c,k){
+ $("kitWrap").classList.add("on");
+ $("printKit").innerHTML=`<h2>Observability cut kit — ${c.v.n}</h2><p>Monthly band <b>$${c.lo.toFixed(0)}–$${c.hi.toFixed(0)}</b>. Point estimate $${c.tot.toFixed(0)}.</p>
+<table><tr><th>Slice</th><th>$</th><th>%</th></tr>
+<tr><td>Logs</td><td>${c.logs.toFixed(0)}</td><td>${c.pct.logs.toFixed(0)}</td></tr>
+<tr><td>Traces</td><td>${c.spans.toFixed(0)}</td><td>${c.pct.traces.toFixed(0)}</td></tr>
+<tr><td>Metrics</td><td>${c.mets.toFixed(0)}</td><td>${c.pct.metrics.toFixed(0)}</td></tr>
+<tr><td>Hosts/APM</td><td>${c.infra.toFixed(0)}</td><td>${c.pct.hosts.toFixed(0)}</td></tr></table>
+<pre style="white-space:pre-wrap">${md(c,k)}</pre>`;
+}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+["vendor","gbDay","evps","spans","series","ret","hosts","commit"].forEach(id=>$ (id).addEventListener("input",render));
+$("copyJson").onclick=()=>navigator.clipboard.writeText(JSON.stringify({...calc(),cuts:cuts(calc()).slice(0,pro?99:3)},null,2));
+$("dlCsv").onclick=()=>dl("obs-levers.csv",csv(calc(),cuts(calc())),"text/csv");
+$("dlMd").onclick=()=>dl("obs-runbook.md",md(calc(),cuts(calc())),"text/markdown");
+$("print").onclick=()=>{paintKit(calc(),cuts(calc()));window.print()};
+$("unlockDemo").onclick=()=>{pro=true;location.hash="pro";render()};
+render();
+</script>
+
+</body>
+</html>

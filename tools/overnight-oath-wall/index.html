@@ -1,0 +1,176 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overnight Oath — $1 killswitch wall</title>
+<style>
+:root{--bg:#07080c;--panel:#10131b;--line:#232838;--gold:#e8c36a;--ink:#e8ecf4;--muted:#8b93a7;--ok:#5ee0a8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-sans-serif,system-ui,Segoe UI,sans-serif}
+a{color:var(--gold)}header,main,footer{max-width:980px;margin:0 auto;padding:20px}
+.hero{border:1px solid var(--line);background:linear-gradient(180deg,#161a26,#10131b);padding:28px;border-radius:16px}
+h1{margin:0 0 6px;font-size:clamp(28px,5vw,42px);letter-spacing:-.03em}
+.tag{color:var(--muted)}nav{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#1a1f2c;color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1a1408;border-color:#c9a24a;font-weight:700}
+.bar{height:10px;background:#1c2230;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6ee7b7,var(--gold))}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:18px}
+@media(max-width:840px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;background:#0c0f16;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.presets button{font-size:12px}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:3px;min-height:120px}
+.pix{aspect-ratio:1;border-radius:3px;background:#1b2030;border:1px solid #2a3144}
+.pix.paid{background:#3a2f14;border-color:var(--gold)}
+.pix.gold{background:var(--gold)}
+.pix:hover{outline:1px solid var(--gold)}
+#badge{width:100%;max-width:520px;border:1px solid var(--gold);border-radius:12px;background:#0b0d12;display:block}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+pre{white-space:pre-wrap;background:#0b0d12;border:1px solid var(--line);padding:10px;border-radius:8px;font:12px/1.4 ui-monospace,Consolas,monospace}
+.toast{position:fixed;bottom:16px;right:16px;background:#142018;border:1px solid var(--ok);color:var(--ok);padding:10px 12px;border-radius:10px;display:none}
+</style>
+
+<meta name="description" content="$1 to swear your agents never burn $4,700 while you sleep — join the public killswitch wall." />
+<meta property="og:title" content="Overnight Oath" />
+<meta property="og:description" content="$1 to swear your agents never burn $4,700 while you sleep — join the public killswitch wall." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Overnight Oath", "description": "$1 to swear your agents never burn $4,700 while you sleep — join the public killswitch wall.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/overnight-oath-wall/index.html", "offers": {"@type": "Offer", "price": "1.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/overnight-oath-wall/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header class="hero">
+  <p class="tag">viral_dollar_ask · public killswitch wall</p>
+  <h1>Overnight Oath</h1>
+  <p>$1 to swear your agents never burn $4,700 while you sleep — join the public killswitch wall.</p>
+  <p><strong id="count">0</strong> oaths sworn · milestone <span id="mile">0</span>/10,000 founders</p>
+  <div class="bar"><i id="fill"></i></div>
+  <nav>
+    <a class="btn gold" href="../../checkout.html?slug=overnight-oath-wall">Claim Your $1.00 Spot / Unlock</a>
+    <a class="btn" href="../../index.html">Back to tools</a>
+    <button class="btn" id="copyLink">Copy Share Link</button>
+  </nav>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>60-second oath</h2>
+    <label>Handle</label><input id="name" placeholder="@foundersleeps" maxlength="40">
+    <label>Stack</label>
+    <select id="stack"><option>MCP</option><option>OpenAI</option><option>Anthropic</option><option>Gemini</option><option>self-host</option></select>
+    <label>Overnight cap USD</label><input id="cap" type="number" min="1" value="25">
+    <div class="presets">
+      <button class="btn" data-c="5">$5</button><button class="btn" data-c="25">$25</button>
+      <button class="btn" data-c="50">$50</button><button class="btn" data-c="100">$100</button>
+    </div>
+    <label>Horror / prevention note</label>
+    <textarea id="note" rows="3" maxlength="140" placeholder="429 retry storm burned $4,700 on a hung MCP tool."></textarea>
+    <label>Gold pixel one-line burn cap (optional $3)</label>
+    <input id="goldline" placeholder="Hard stop all tool-calling at $40 UTC night">
+    <div class="share">
+      <button class="btn gold" id="swear">Swear locally + stamp pixel</button>
+      <button class="btn" id="receipt">Download receipt PNG</button>
+      <button class="btn" id="csv">Export CSV</button>
+      <button class="btn" id="json">Export JSON</button>
+      <button class="btn" id="md">Copy Markdown</button>
+    </div>
+    <p class="tag">After Lemon/Stripe success, return with <code>?paid=1&name=handle&gold=1</code>.</p>
+  </section>
+  <section class="card">
+    <h2>Share card</h2>
+    <canvas id="badge" width="1040" height="540"></canvas>
+    <textarea id="challenge" rows="3" readonly></textarea>
+    <div class="share">
+      <button class="btn" id="copyCh">Copy Reels/TikTok/X text</button>
+      <button class="btn" id="copyEmbed">Copy embed snippet</button>
+    </div>
+    <h3>Embed badge</h3>
+    <pre id="embed"></pre>
+  </section>
+</main>
+<section class="card" style="max-width:980px;margin:0 auto 24px">
+  <h2>Public supporter wall</h2>
+  <p class="tag">CSS pixel grid · localStorage + <code>#wall=</code> base64 reconstructs the grid.</p>
+  <div id="wall"></div>
+  <p id="tip" class="tag"></p>
+</section>
+<footer>
+  <p>Overnight Oath is a client-side pledge wall. Payment is off-site. Fulfillment is localStorage + URL hash.</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='ooath-v1', GOAL=10000, BASE=1287;
+const $=id=>document.getElementById(id);
+const challenge='Asking 10M builders for $1 to swear they won’t wake up to a $4,700 agent bill. I capped overnight agent spend — join Overnight Oath.';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(w){localStorage.setItem(KEY,JSON.stringify(w));hash(w)}
+function hash(w){const b=btoa(unescape(encodeURIComponent(JSON.stringify(w))));history.replaceState(null,'','#'+'wall='+b);syncShare()}
+function fromHash(){const h=location.hash.slice(1);if(!h.startsWith('wall='))return null;try{return JSON.parse(decodeURIComponent(escape(atob(h.slice(5)))))}catch(e){return null}}
+function wall(){const h=fromHash();if(h&&h.length){localStorage.setItem(KEY,JSON.stringify(h));return h}return load()}
+function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',1600)}
+function state(){return{name:($('name').value||'anon').replace(/^@/,'').slice(0,40),stack:$('stack').value,cap:Math.max(1,+$('cap').value||25),note:$('note').value.slice(0,140),gold:$('goldline').value.slice(0,80)}}
+function draw(s,n){
+  const c=$('badge'),x=c.getContext('2d');
+  x.fillStyle='#0b0d12';x.fillRect(0,0,1040,540);
+  x.strokeStyle='#e8c36a';x.strokeRect(24,24,992,492);
+  x.fillStyle='#e8c36a';x.font='700 28px ui-sans-serif,system-ui';x.fillText('OVERNIGHT OATH',48,90);
+  x.fillStyle='#e8ecf4';x.font='22px ui-sans-serif,system-ui';
+  x.fillText('I capped overnight agent spend at $'+s.cap+' — join Overnight Oath',48,150);
+  x.fillStyle='#8b93a7';x.font='18px ui-monospace,Consolas,monospace';
+  x.fillText('@'+s.name+' · '+s.stack+' · wall '+n,48,200);
+  x.fillText((s.note||'Circuit-breaker installed before the retry storm.').slice(0,90),48,250);
+  x.beginPath();x.arc(920,120,36,0,6.28);x.stroke();
+  x.moveTo(904,120);x.lineTo(936,120);x.moveTo(920,104);x.lineTo(920,136);x.stroke();
+  x.fillStyle='#e8c36a';x.font='14px ui-monospace,Consolas,monospace';x.fillText('GOLD CIRCUIT',860,190);
+}
+function render(){
+  const w=wall();const n=BASE+w.length;$('count').textContent=n;
+  const pct=Math.min(100,n/GOAL*100);$('mile').textContent=n;$('fill').style.width=pct+'%';
+  const box=$('wall');box.innerHTML='';
+  const cells=Math.max(180,w.length+24);
+  for(let i=0;i<cells;i++){
+    const p=document.createElement('div');p.className='pix';
+    const e=w[i];if(e){p.classList.add(e.gold?'gold':'paid');p.title='@'+e.name+' $'+e.cap+' '+e.stack+(e.goldline?' · '+e.goldline:'')}
+    box.appendChild(p);
+  }
+  const s=state();draw(s,n);
+  $('challenge').value=challenge+'\nMy cap: $'+s.cap+' @'+s.name;
+  $('embed').textContent='<script>(function(){var d=document.currentScript,e=document.createElement("div");e.style.cssText="font:13px system-ui;padding:8px 12px;border:1px solid #e8c36a;background:#10131b;color:#e8ecf4;display:inline-block";e.textContent="Overnight Oath · $'+s.cap+' overnight cap · "+'+n+'+ " founders";d.parentNode.insertBefore(e,d);})();<\/script>';
+  $('tip').textContent=w.length?w.slice(-1)[0].name+' just stamped a pixel.':'Swear to light the first pixels.';
+  syncShare();
+}
+function syncShare(){$('copyLink').onclick=()=>{navigator.clipboard.writeText(location.href);toast('Share link copied')}}
+function add(paid,gold){
+  const s=state();const w=wall();
+  w.push({name:s.name,stack:s.stack,cap:s.cap,note:s.note,gold:!!gold,goldline:s.goldline||s.gold,paid:!!paid,t:Date.now()});
+  save(w);render();toast(paid?'Paid pixel stamped':'Oath pixel stamped');
+}
+function csv(){
+  const w=wall();const rows=[['name','stack','cap','note','gold']].concat(w.map(e=>[e.name,e.stack,e.cap,JSON.stringify(e.note||''),e.gold?1:0]));
+  const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='overnight-oath.csv';a.click();
+}
+function jsondl(){
+  const blob=new Blob([JSON.stringify(wall(),null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='overnight-oath.json';a.click();
+}
+function png(){
+  const a=document.createElement('a');a.href=$('badge').toDataURL('image/png');a.download='overnight-oath-receipt.png';a.click();
+}
+$('swear').onclick=()=>add(false,!!$('goldline').value);
+$('receipt').onclick=png;$('csv').onclick=csv;$('json').onclick=jsondl;
+$('md').onclick=()=>{const s=state();navigator.clipboard.writeText('# Overnight Oath\n- @'+s.name+'\n- cap $'+s.cap+'\n- '+s.stack+'\n- '+s.note);toast('Markdown copied')};
+$('copyCh').onclick=()=>{navigator.clipboard.writeText($('challenge').value);toast('Challenge copied')};
+$('copyEmbed').onclick=()=>{navigator.clipboard.writeText($('embed').textContent);toast('Embed copied')};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{$('cap').value=b.dataset.c;render()});
+['name','stack','cap','note','goldline'].forEach(id=>$(id).addEventListener('input',render));
+const q=new URLSearchParams(location.search);
+if(q.get('paid')==='1'){if(q.get('name'))$('name').value=q.get('name');add(true,q.get('gold')==='1');png()}
+render();
+</script>
+
+</body>
+</html>

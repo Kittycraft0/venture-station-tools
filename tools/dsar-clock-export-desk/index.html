@@ -1,0 +1,185 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSAR Clock &amp; Export Desk</title>
+<style>
+:root{--bg:#0b1018;--card:#121a26;--line:#243044;--tx:#e8eef8;--mut:#8ea0b8;--ok:#3dcc8a;--warn:#e8c15a;--bad:#f07178;--acc:#5b8cff}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:var(--acc)}header,main,footer{max-width:1100px;margin:auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.45rem}p.tag{margin:4px 0 0;color:var(--mut);max-width:62ch}
+.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;border:1px solid var(--line);background:#1a2434;color:var(--tx);padding:8px 12px;border-radius:8px;text-decoration:none;cursor:pointer;font:inherit}
+.btn.pro{background:#1e3a8a;border-color:#3b6dff}.btn.ghost{background:transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 4px}
+input,select,textarea{width:100%;background:#0d1420;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sys{display:grid;grid-template-columns:1fr 90px 1fr;gap:6px;margin:6px 0;align-items:center}
+.sys span{font-size:12px}.meters{display:flex;gap:10px;flex-wrap:wrap}
+.pill{padding:10px 12px;border-radius:10px;border:1px solid var(--line);min-width:140px;flex:1}
+.pill b{display:block;font-size:1.4rem}.g{border-color:#1f6b48;background:#10261c}.y{border-color:#6b5a1f;background:#261f10}.r{border-color:#6b1f2a;background:#261016}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+pre{white-space:pre-wrap;background:#0d1420;padding:10px;border-radius:8px;max-height:280px;overflow:auto}
+.muted{color:var(--mut)}footer{color:var(--mut);font-size:12px}
+</style>
+
+<meta name="description" content="Turn a GDPR/CCPA data request into a 30-day clock, a data-map score, and a lawyer-ready export pack before the SLA burns." />
+<meta property="og:title" content="DSAR Clock &amp; Export Desk" />
+<meta property="og:description" content="Turn a GDPR/CCPA data request into a 30-day clock, a data-map score, and a lawyer-ready export pack before the SLA burns." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DSAR Clock & Export Desk", "description": "Turn a GDPR/CCPA data request into a 30-day clock, a data-map score, and a lawyer-ready export pack before the SLA burns.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/dsar-clock-export-desk/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/dsar-clock-export-desk/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+<div>
+<h1>DSAR Clock &amp; Export Desk</h1>
+<p class="tag">Turn a GDPR/CCPA data request into a 30-day clock, a data-map score, and a lawyer-ready export pack before the SLA burns.</p>
+</div>
+<div class="nav">
+<a class="btn ghost" href="../../index.html">← Catalog</a>
+<a class="btn pro" href="../../checkout.html?slug=dsar-clock-export-desk">Unlock Pro Export Kit ($19.00)</a>
+</div>
+</header>
+<main>
+<section class="grid">
+<div class="card">
+<h2>Request intake</h2>
+<div class="row">
+<div><label>Request type</label>
+<select id="rtype"><option value="access">Access (Art. 15 / CCPA know)</option><option value="delete">Deletion</option><option value="portability">Portability</option><option value="correction">Correction</option></select></div>
+<div><label>Jurisdiction</label>
+<select id="jur"><option value="GDPR">GDPR (30 days)</option><option value="UK">UK GDPR (30 days)</option><option value="CCPA">CCPA (45 days)</option><option value="CPRA">CPRA (45 days)</option></select></div>
+</div>
+<div class="row">
+<div><label>Received date</label><input type="date" id="recv"></div>
+<div><label>Identity verified?</label>
+<select id="idv"><option value="no">No — clock paused</option><option value="yes">Yes</option></select></div>
+</div>
+<label>Subject name / ref</label><input id="subj" placeholder="Jane Doe / ticket #4412">
+<label>Hourly loaded cost ($)</label><input id="rate" type="number" min="20" value="95">
+<div class="row" style="margin-top:8px">
+<button class="btn" id="preset">Preset: SaaS founder</button>
+<button class="btn" id="copyMd">Copy summary</button>
+</div>
+</div>
+<div class="card">
+<h2>Live clock</h2>
+<div class="meters">
+<div class="pill" id="pDays"><span class="muted">Days remaining</span><b>—</b></div>
+<div class="pill" id="pScore"><span class="muted">Completeness</span><b>—</b></div>
+<div class="pill" id="pCost"><span class="muted">Missed-SLA risk</span><b>—</b></div>
+</div>
+<p id="status" class="muted"></p>
+<p>Free: 8-row inventory + score. Pro ($19) unlocks 40-row map, subprocessors, ID script, redaction log, retain matrix, deadline card.</p>
+<label>License key or Gumroad token</label>
+<input id="lic" placeholder="Paste key — stored only in this browser">
+<button class="btn" id="saveLic">Save license</button>
+<span id="licState" class="muted"></span>
+</div>
+</section>
+<section class="card" style="margin-top:16px">
+<h2>System inventory (8 rows free)</h2>
+<p class="muted">Mark presence and owner. Score drops for unknown owners, missing backups, and unverified identity.</p>
+<div id="sys"></div>
+</section>
+<section class="card" style="margin-top:16px">
+<h2>Preview &amp; export</h2>
+<pre id="prev"></pre>
+<div class="row">
+<button class="btn" id="dlJson">Download JSON</button>
+<button class="btn" id="dlCsv">Download CSV (Pro)</button>
+<button class="btn" id="dlHtml">Printable kit (Pro)</button>
+</div>
+</section>
+</main>
+<footer>All processing stays in the browser. Not legal advice. Deadlines follow calendar days from received date; GDPR/UK may extend +60 days for complexity; CCPA/CPRA may extend +45 once with notice.</footer>
+<script>
+const SYS=[["App production DB","ops@"],["Transactional email","support@"],["Stripe / billing","finance@"],["Product analytics","growth@"],["Support desk","cx@"],["Backups / snapshots","ops@"],["Slack / internal chat","it@"],["Contractors / agencies","legal@"]];
+const EXTRA=[["CRM","sales@"],["Marketing ESP","growth@"],["Help-center search","cx@"],["CDN logs","ops@"],["Error tracker","eng@"],["Session replay","eng@"],["CI artifacts","eng@"],["Object storage","ops@"],["Warehouse","data@"],["ML training set","ml@"],["Mobile crash logs","eng@"],["SSO IdP","it@"],["HRIS (staff DSAR)","hr@"],["Accounting","finance@"],["Legal hold vault","legal@"],["Chat transcripts","cx@"],["Call recordings","cx@"],["Survey tools","growth@"],["Affiliate portal","growth@"],["Community forum","cx@"],["Status page","ops@"],["DNS / WHOIS","it@"],["Device MDM","it@"],["Laptop backups","it@"],["Paper files","ops@"],["Subprocessor A","legal@"],["Subprocessor B","legal@"],["Subprocessor C","legal@"],["Payment processor #2","finance@"],["Tax software","finance@"],["Calendar / Meet","it@"],["Screen recordings","eng@"]];
+const KEY="dsar_desk_lic";
+const el=id=>document.getElementById(id);
+const paid=()=>{const k=(localStorage.getItem(KEY)||el("lic").value||"").trim();return k.length>=8;};
+function sysRows(){return [...document.querySelectorAll("#sys .sys")].map(r=>({name:r.querySelector(".n").textContent,present:r.querySelector(".p").value,owner:r.querySelector(".o").value.trim()}));}
+function slaDays(j){return (j==="CCPA"||j==="CPRA")?45:30;}
+function daysLeft(){
+  const d=el("recv").value; if(!d) return null;
+  const start=new Date(d+"T00:00:00");
+  const due=new Date(start); due.setDate(due.getDate()+slaDays(el("jur").value));
+  const today=new Date(); today.setHours(0,0,0,0);
+  return Math.round((due-today)/86400000);
+}
+function score(){
+  const rows=sysRows();
+  let s=40;
+  if(el("idv").value==="yes") s+=18;
+  rows.forEach(r=>{if(r.present==="yes") s+=4; if(r.present==="yes"&&r.owner) s+=3; if(r.present==="unknown") s-=6;});
+  const bk=rows.find(r=>r.name.startsWith("Backups"));
+  if(bk&&bk.present==="yes") s+=8;
+  return Math.max(0,Math.min(100,s));
+}
+function labor(){
+  const rows=sysRows().filter(r=>r.present!=="no");
+  const hours=6+rows.length*1.4+(el("idv").value==="no"?4:0)+(el("rtype").value==="delete"?5:0);
+  const rate=+el("rate").value||95;
+  const left=daysLeft();
+  const miss=(left!==null&&left<0)? hours*rate*2.4+15000 : hours*rate;
+  return {hours:+hours.toFixed(1), miss};
+}
+function tone(n,s){if(n!==null&&n<0||s<45)return"r";if(n!==null&&n<=7||s<70)return"y";return"g";}
+function kit(){
+  const extra=paid()?EXTRA.map(x=>({name:x[0],present:"review",owner:x[1]})):[];
+  return {product:"DSAR Clock & Export Desk",subject:el("subj").value,type:el("rtype").value,jurisdiction:el("jur").value,received:el("recv").value,idVerified:el("idv").value==="yes",slaDays:slaDays(el("jur").value),daysRemaining:daysLeft(),completeness:score(),labor:labor(),systems:sysRows().concat(extra),pro:paid()};
+}
+function renderSys(list){
+  el("sys").innerHTML=list.map(([n,o])=>`<div class="sys"><span class="n">${n}</span><select class="p"><option value="yes">Holds data</option><option value="no">Not used</option><option value="unknown">Unknown</option></select><input class="o" value="${o}" placeholder="Owner"></div>`).join("");
+}
+function paint(){
+  const k=kit(), t=tone(k.daysRemaining,k.completeness);
+  el("pDays").className="pill "+t; el("pDays").querySelector("b").textContent=k.daysRemaining===null?"Set date":k.daysRemaining+" d";
+  el("pScore").className="pill "+t; el("pScore").querySelector("b").textContent=k.completeness+"/100";
+  el("pCost").className="pill "+t; el("pCost").querySelector("b").textContent="$"+Math.round(k.labor.miss).toLocaleString()+" / "+k.labor.hours+"h";
+  const pause=k.idVerified?"":" Identity unverified: statutory clock typically does not run until you confirm the requester.";
+  el("status").textContent=(k.daysRemaining!==null?(k.daysRemaining<0?"OVERDUE. ":"On clock. "):"Pick a received date. ")+"Score "+k.completeness+". "+pause;
+  el("licState").textContent=paid()?"Pro unlocked":"Free mode";
+  const md=`# DSAR desk\n- Subject: ${k.subject||"—"}\n- Type: ${k.type} / ${k.jurisdiction}\n- Received: ${k.received||"—"}\n- Days left: ${k.daysRemaining}\n- Score: ${k.completeness}\n- ID verified: ${k.idVerified}\n- Labor: ${k.labor.hours}h, risk $${Math.round(k.labor.miss)}\n`+k.systems.map(s=>`- ${s.name}: ${s.present} (${s.owner||"unowned"})`).join("\n");
+  el("prev").textContent=md; window._md=md; window._kit=k;
+}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
+function csv(k){
+  const head="section,name,present,owner,notes\n";
+  const sys=k.systems.map(s=>`system,${s.name},${s.present},${s.owner},`).join("\n");
+  const extra=`verify,Identity script,,DPO,Ask government ID + last invoice; match email; log decision
+redaction,Third-party PII,,Legal,Log each redaction with reason and page
+retain,Deletion vs retain,,Legal,Keep legal-hold, tax, and security logs; delete product PII
+subprocessor,Grid,,Legal,Name, DPA date, region, deletion SLA
+card,Regulator deadline,,DPO,${k.jurisdiction} ${k.slaDays} calendar days from ${k.received}; remaining ${k.daysRemaining}`;
+  return head+sys+"\n"+extra;
+}
+function htmlKit(k){
+  return `<!doctype html><meta charset=utf-8><title>DSAR pack</title><body style="font:14px Georgia;max-width:800px;margin:24px auto"><h1>DSAR response pack</h1><p>${k.subject} · ${k.type} · ${k.jurisdiction} · received ${k.received} · ${k.daysRemaining} days left · score ${k.completeness}</p><h2>Identity verification</h2><ol><li>Confirm requester email ownership.</li><li>Match government ID to account name.</li><li>Ask last 4 of payment or recent invoice.</li><li>Record decision, date, reviewer.</li></ol><h2>Systems</h2><table border=1 cellpadding=6>${k.systems.map(s=>`<tr><td>${s.name}</td><td>${s.present}</td><td>${s.owner}</td></tr>`).join("")}</table><h2>Deletion vs retain</h2><p>Delete: app DB, email, analytics identifiers, support tickets, Slack DMs with the subject. Retain: invoices (tax), fraud logs, legal hold, backups until next rotation with suppress-restore flag.</p><h2>Deadline card</h2><p>Statutory window: ${k.slaDays} days. Pause if ID unverified. Notify if a one-time extension is used. This is a working draft, not legal advice.</p>
+</body>`;
+}
+function needPro(){if(paid())return true; alert("Unlock Pro Export Kit ($19.00) to download the full workbook."); return false;}
+el("recv").value=new Date().toISOString().slice(0,10);
+renderSys(SYS);
+["rtype","jur","recv","idv","subj","rate"].forEach(id=>el(id).addEventListener("input",paint));
+el("sys").addEventListener("input",paint);
+el("preset").onclick=()=>{el("rtype").value="access";el("jur").value="GDPR";el("idv").value="yes";el("subj").value="Alex Rivera / #DSAR-19";paint();};
+el("copyMd").onclick=()=>navigator.clipboard.writeText(window._md||"");
+el("saveLic").onclick=()=>{localStorage.setItem(KEY,el("lic").value.trim());paint();};
+el("lic").value=localStorage.getItem(KEY)||"";
+el("dlJson").onclick=()=>dl("dsar-desk.json",JSON.stringify(window._kit,null,2),"application/json");
+el("dlCsv").onclick=()=>{if(needPro())dl("dsar-kit.csv",csv(window._kit),"text/csv");};
+el("dlHtml").onclick=()=>{if(needPro()){const w=open("", "_blank"); w.document.write(htmlKit(window._kit)); w.document.close();}};
+paint();
+</script>
+</body>
+</html>

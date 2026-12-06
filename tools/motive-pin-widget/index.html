@@ -1,0 +1,141 @@
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MotivePin — why this tab exists</title>
+<style>
+:root{--bg:#0b0e14;--panel:#131822;--ink:#e8edf7;--muted:#8b97ad;--line:#243044;--accent:#5ee0a8;--warn:#ffb454;--bad:#ff6b8a;--radius:14px}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:radial-gradient(1200px 500px at 10% -10%,#1a2a22,transparent),var(--bg);color:var(--ink)}
+a{color:var(--accent)}header,main,footer{max-width:1080px;margin:0 auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:.02em}.tag{color:var(--muted);max-width:520px}
+.nav{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#1a2230;color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent);color:#062016;border-color:transparent;font-weight:700}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#0d121b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.score{font-size:42px;font-weight:800;margin:0}.meta{color:var(--muted);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 12px;border:1px solid currentColor;font-size:13px;max-width:100%}
+.chip.full{border-radius:12px;padding:12px 14px;align-items:flex-start;flex-direction:column}
+.chip small{opacity:.75}.preview{min-height:120px;display:flex;align-items:center;justify-content:center;background:#0a0d13;border-radius:12px;padding:16px}
+pre{white-space:pre-wrap;background:#0a0d13;border-radius:8px;padding:10px;font-size:12px;overflow:auto}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toast{position:fixed;bottom:16px;right:16px;background:#123;padding:10px 14px;border-radius:8px;display:none}
+canvas{max-width:100%;border-radius:10px;background:#0a0d13}
+</style>
+
+<meta name="description" content="A themeable ‘why this tab exists’ chip you drop on any page—every free embed is a live backlink back to the studio." />
+<meta property="og:title" content="MotivePin" />
+<meta property="og:description" content="A themeable ‘why this tab exists’ chip you drop on any page—every free embed is a live backlink back to the studio." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MotivePin", "description": "A themeable ‘why this tab exists’ chip you drop on any page—every free embed is a live backlink back to the studio.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/motive-pin-widget/index.html", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}}</script>
+
+<link rel="canonical" href="https://venture-station.pages.dev/projects/motive-pin-widget/index.html" />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">MotivePin</div>
+    <div class="tag">A themeable ‘why this tab exists’ chip you drop on any page—every free embed is a live backlink back to the studio.</div>
+  </div>
+  <nav class="nav">
+    <a class="btn" href="../../index.html">← Studio</a>
+    <a class="btn primary" href="../../checkout.html?slug=motive-pin-widget">Get Full Kit / Access ($19.00)</a>
+  </nav>
+</header>
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2 style="margin:0 0 8px">Intent + hygiene</h2>
+      <label>Why this tab exists</label>
+      <input id="intent" maxlength="140" placeholder="Review PR #412 before standup"/>
+      <label>Optional GitHub issue URL</label>
+      <input id="gh" placeholder="https://github.com/org/repo/issues/12"/>
+      <div class="row">
+        <div><label>Duplicate hosts (count)</label><input id="dups" type="number" min="0" value="2"/></div>
+        <div><label>Unnamed tabs</label><input id="unnamed" type="number" min="0" value="3"/></div>
+      </div>
+      <div class="row">
+        <div><label>Open tabs</label><input id="tabs" type="number" min="1" value="18"/></div>
+        <div><label>Stale hours (from hash ts)</label><input id="stale" type="number" min="0" value="6"/></div>
+      </div>
+      <div class="row">
+        <div><label>Size</label>
+          <select id="size"><option>sm</option><option selected>md</option><option>lg</option></select>
+        </div>
+        <div><label>Accent</label>
+          <select id="accent"><option value="#5ee0a8">Mint</option><option value="#7aa2ff">Blue</option><option value="#ffb454">Amber</option><option value="#ff6b8a">Rose</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label>Theme</label><select id="mode"><option>dark</option><option>light</option></select></div>
+        <div><label>Layout</label><select id="layout"><option>compact</option><option selected>full</option></select></div>
+      </div>
+      <label>License key (white-label)</label>
+      <input id="key" placeholder="MOTIVE-WL-XXXX"/>
+      <div class="share">
+        <button class="btn" id="unlock">Unlock white-label</button>
+        <button class="btn" id="tip">$3 impulse tip</button>
+      </div>
+      <p class="meta" id="gradeNote"></p>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 8px">Live preview</h2>
+      <div class="preview" id="preview"></div>
+      <p class="score" id="grade">C</p>
+      <p class="meta" id="why"></p>
+      <h3>Export</h3>
+      <pre id="snippet"></pre>
+      <div class="share">
+        <button class="btn" id="copyHtml">Copy HTML</button>
+        <button class="btn" id="copyIframe">Copy iframe</button>
+        <button class="btn" id="dlJson">Download JSON</button>
+        <button class="btn" id="dlMd">Download Markdown</button>
+      </div>
+      <h3>Share Bar</h3>
+      <canvas id="card" width="720" height="280"></canvas>
+      <p class="meta" id="blurb"></p>
+      <div class="share">
+        <button class="btn primary" id="copyLink">Copy Share Link</button>
+        <button class="btn" id="copyBlurb">Copy social blurb</button>
+        <button class="btn" id="dlPng">Download PNG card</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="meta">Free live generator + branded iframe/HTML embed (Powered-By backlink). $19 one-time white-label unbranded source. Optional $3 impulse tip after sharing a horror-tab score.</footer>
+<div class="toast" id="toast">Copied</div>
+<script>
+const $=id=>document.getElementById(id);
+const LS='motivepin_wl';
+const state=()=>({intent:$('intent').value.trim()||'Keep this tab on purpose',gh:$('gh').value.trim(),dups:+$('dups').value,unnamed:+$('unnamed').value,tabs:+$('tabs').value,stale:+$('stale').value,size:$('size').value,accent:$('accent').value,mode:$('mode').value,layout:$('layout').value});
+function score(s){let p=100;p-=Math.min(40,s.dups*8);p-=Math.min(30,s.unnamed*6);p-=Math.min(25,Math.max(0,s.tabs-8)*2);p-=Math.min(20,s.stale*2);if(!s.intent)p-=15;const g=p>=90?'A':p>=80?'B':p>=65?'C':p>=50?'D':p>=35?'E':'F';return {p:Math.max(0,p),g};}
+function branded(){return localStorage.getItem(LS)!=='1';}
+function chipHTML(s,sc){const pad=s.size==='sm'?'6px 10px':s.size==='lg'?'14px 16px':'8px 12px';const bg=s.mode==='light'?'#f4f7fb':'#10151e';const fg=s.mode==='light'?'#122':'#e8edf7';const cls=s.layout==='full'?'chip full':'chip';const pb=branded()?`<small>Powered by <a href="https://motivepin.studio" style="color:${s.accent}">MotivePin</a></small>`:'';const gh=s.gh?`<small><a href="${s.gh.replace(/"/g,'')}" style="color:${s.accent}">Issue</a></small>`:'';return `<span class="${cls}" style="color:${s.accent};background:${bg};color:${fg};padding:${pad};border:1px solid ${s.accent}"><strong style="color:${s.accent}">${s.intent}</strong><small>Tab hygiene ${sc.g} · ${sc.p}/100</small>${gh}${pb}</span>`;}
+function iframeSrc(html){return 'data:text/html;charset=utf-8,'+encodeURIComponent(`<!doctype html><html><body style="margin:0">${html}
+</body></html>`);}
+function render(){const s=state();const sc=score(s);$('grade').textContent=sc.g;$('gradeNote').textContent=`Local checks: ${s.dups} duplicate hosts, ${s.unnamed} unnamed tabs, ${s.tabs} open, ${s.stale}h stale.`;$('why').textContent=sc.g<='C'? 'Pin the motive before the thread swallows the why.':'Horror-tab energy. Share the score.';const html=chipHTML(s,sc);$('preview').innerHTML=html;const iframe=`<iframe src="${iframeSrc(html)}" style="border:0;width:100%;height:${s.layout==='full'?90:56}px" title="MotivePin"></iframe>`;$('snippet').textContent=html+'\n\n'+iframe;draw(s,sc);$('blurb').textContent=`My tab hygiene is ${sc.g} (${sc.p}/100). Motive: “${s.intent}”. Pin yours with MotivePin.`;location.hash=btoa(unescape(encodeURIComponent(JSON.stringify(s)))).replace(/=+$/,'');}
+function draw(s,sc){const c=$('card'),x=c.getContext('2d');x.fillStyle='#0b0e14';x.fillRect(0,0,720,280);x.fillStyle=s.accent;x.fillRect(0,0,12,280);x.fillStyle='#e8edf7';x.font='700 28px system-ui';x.fillText('MotivePin',32,56);x.font='16px system-ui';x.fillStyle='#8b97ad';x.fillText('why this tab exists',32,82);x.fillStyle='#e8edf7';x.font='22px system-ui';wrap(x,s.intent,32,130,650,28);x.font='800 64px system-ui';x.fillStyle=s.accent;x.fillText(sc.g,580,200);x.font='14px system-ui';x.fillStyle='#8b97ad';x.fillText(sc.p+'/100 tab hygiene',32,240);}
+function wrap(x,t,x0,y,w,lh){const words=t.split(' ');let line='';for(const w0 of words){const n=line+w0+' ';if(x.measureText(n).width>w){x.fillText(line,x0,y);line=w0+' ';y+=lh;}else line=n;}x.fillText(line,x0,y);}
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1400);}
+function copy(t){navigator.clipboard.writeText(t).then(()=>toast('Copied'));}
+function dl(name,body,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();}
+['intent','gh','dups','unnamed','tabs','stale','size','accent','mode','layout','key'].forEach(id=>$(id).addEventListener('input',render));
+$('copyHtml').onclick=()=>copy($('snippet').textContent.split('\n\n')[0]);
+$('copyIframe').onclick=()=>copy($('snippet').textContent.split('\n\n')[1]||'');
+$('copyLink').onclick=()=>copy(location.href);
+$('copyBlurb').onclick=()=>copy($('blurb').textContent);
+$('dlJson').onclick=()=>{const s=state();dl('motivepin.json',JSON.stringify({...s,score:score(s),branded:branded()},null,2),'application/json');};
+$('dlMd').onclick=()=>{const s=state(),sc=score(s);dl('motivepin.md',`# MotivePin\n\n**${s.intent}**\n\nGrade: ${sc.g} (${sc.p}/100)\n\n${s.gh}\n`,'text/markdown');};
+$('dlPng').onclick=()=>{const a=document.createElement('a');a.href=$('card').toDataURL();a.download='motivepin-card.png';a.click();};
+$('unlock').onclick=()=>{const k=$('key').value.trim().toUpperCase();if(/^MOTIVE-WL-[A-Z0-9]{4,}$/.test(k)){localStorage.setItem(LS,'1');toast('White-label unlocked');render();}else toast('Invalid key');};
+$('tip').onclick=()=>toast('Thanks — $3 tip noted locally. Pay via Get Full Kit.');
+try{if(location.hash.length>2){const s=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));Object.entries(s).forEach(([k,v])=>{if($(k))$ (k).value=v;});}}catch(e){}
+render();
+</script>
+</body>
+</html>
