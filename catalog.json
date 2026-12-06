@@ -1,5 +1,14 @@
 [
   {
+    "slug": "hungpair-winrate-hash",
+    "title": "HungPair",
+    "tagline": "Paste pairwise LLM-judge verdicts, fill the blanks, share a one-click win-rate URL.",
+    "product_type": "freemium_daily_utility",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/hungpair-winrate-hash/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=hungpair-winrate-hash"
+  },
+  {
     "slug": "sievepurse-bounty-board",
     "title": "SievePurse",
     "tagline": "Filter verified OSS bounty boards, grant windows, and hackathon purses—then share the shortlist URL.",

@@ -1,0 +1,225 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HungPair — pairwise eval hung jury calculator</title>
+<meta name="description" content="LLM judge win rate missing verdicts: paste pairwise A/B/tie/missing rows, score drop-missing, redistribute, and conservative-tie, then share a one-click win-rate URL.">
+<style>
+:root{--bg:#0b0f14;--card:#141b24;--ink:#e8eef6;--muted:#8aa0b8;--line:#243244;--acc:#6ee7b7;--warn:#fbbf24;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 ui-sans-serif,system-ui,Segoe UI,sans-serif;background:radial-gradient(1200px 500px at 10% -10%,#163024 0,transparent 50%),var(--bg);color:var(--ink)}
+a{color:var(--acc)}header,main,footer{max-width:980px;margin:0 auto;padding:20px}
+h1{margin:.2em 0 0;font-size:2rem} .tag{color:var(--muted);margin:0 0 1rem}
+.grid{display:grid;gap:12px} @media(min-width:800px){.cols{grid-template-columns:1.2fr .8fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+label{display:block;font-weight:600;margin:8px 0 4px} textarea,input,select{width:100%;background:#0d141c;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:160px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 12px;font-weight:700;background:var(--acc);color:#062016;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:#1c2734;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.chip{display:inline-block;padding:6px 10px;border-radius:999px;background:#10251c;border:1px solid #245c45;font-weight:700}
+.muted{color:var(--muted)} .ok{color:var(--acc)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+pre{white-space:pre-wrap;background:#0d141c;border-radius:10px;padding:10px;overflow:auto}
+.drop{border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;color:var(--muted)}
+.pro{opacity:.55;pointer-events:none} .pro.on{opacity:1;pointer-events:auto}
+</style>
+
+<meta name="description" content="Paste pairwise LLM-judge verdicts, fill the blanks, share a one-click win-rate URL." />
+<meta property="og:title" content="HungPair" />
+<meta property="og:description" content="Paste pairwise LLM-judge verdicts, fill the blanks, share a one-click win-rate URL." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/hungpair-winrate-hash/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HungPair", "description": "Paste pairwise LLM-judge verdicts, fill the blanks, share a one-click win-rate URL.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/hungpair-winrate-hash/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+<p class="muted"><a href="../../index.html">← Back</a></p>
+<h1>HungPair</h1>
+<p class="tag">Paste pairwise LLM-judge verdicts, fill the blanks, share a one-click win-rate URL.</p>
+</header>
+<main class="grid">
+<section class="card">
+<label for="csv">Pairwise CSV (model_a, model_b, verdict = A|B|tie|missing)</label>
+<textarea id="csv" placeholder="model_a,model_b,verdict
+llama,qwen,A
+llama,qwen,missing
+qwen,llama,tie
+qwen,llama,B"></textarea>
+<div class="drop" id="drop">Drop a CSV here, or pick a file <input id="file" type="file" accept=".csv,text/csv"></div>
+<div class="row" style="margin-top:8px">
+<label style="margin:0">Scorer <select id="scorer">
+<option value="drop">Drop missing</option>
+<option value="redist">Redistribute missing</option>
+<option value="cons">Conservative tie</option>
+<option value="bt" disabled>Bradley-Terry-lite (Pro)</option>
+</select></label>
+<label style="margin:0">A label <input id="la" value="Model A" style="width:140px"></label>
+<label style="margin:0">B label <input id="lb" value="Model B" style="width:140px"></label>
+<button type="button" id="score">Score now</button>
+<button type="button" class="ghost" id="sample">Load hung-jury sample</button>
+</div>
+</section>
+<section class="card">
+<div class="row"><span class="chip" id="chip">A 50.0% · n=0</span><span class="muted" id="meta">Awaiting rows</span></div>
+<table id="stats"><thead><tr><th>Metric</th><th>Value</th></tr></thead>
+<tbody></tbody></table>
+<p class="muted">Three transparent scorers: drop missing (denom = decided), redistribute (missing split 50/50), conservative-tie (missing counted as ties). Bradley-Terry-lite is Pro.</p>
+</section>
+<section class="card">
+<h3>Share bar</h3>
+<div class="row">
+<button type="button" id="copyLink">Copy Share Link</button>
+<button type="button" class="ghost" id="copyCard">Copy result card</button>
+<button type="button" class="ghost" id="copySocial">Copy social blurb</button>
+<button type="button" class="ghost" id="dlMd">Download Markdown</button>
+<button type="button" class="ghost" id="dlCsv">Download scored CSV</button>
+</div>
+<pre id="cardOut"></pre>
+<pre id="embedOut"></pre>
+</section>
+<section class="card">
+<h3>Free vs. Pro Kit</h3>
+<p><strong>Free (zero signup, this browser):</strong> formatter/validator, hash-encoded table + method + result card, drop/redistribute/conservative scorers, copyable chip and URL.</p>
+<p><strong>Pro Kit ($7.00):</strong> named scoring preset pack (drop-missing, redistribute, conservative-tie, Bradley-Terry-lite), batch mode for many eval CSVs, downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source, supporter wall credit.</p>
+<p class="row"><a class="btn" href="../../checkout.html?slug=hungpair-winrate-hash">Get Full Kit / Access ($7.00)</a>
+<button type="button" class="ghost" id="unlock">I have the kit — unlock Pro locally</button></p>
+<div id="batch" class="pro">
+<label>Batch CSVs (Pro)</label>
+<input id="files" type="file" accept=".csv,text/csv" multiple>
+<div id="chips"></div>
+</div>
+</section>
+<section class="card">
+<h3>LLM judge win rate missing verdicts</h3>
+<p>Win-rate math silently lies when judges return blanks, ties, or 429-timeouts. HungPair is a pairwise eval hung jury calculator: paste Arena-style sheets, see missing% and ties, then reopen the exact workspace from a bookmark.</p>
+</section>
+</main>
+<footer class="muted">HungPair · client-side only · hash workspace · $7 Pro Kit</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='hungpair_pro';
+const sample=`model_a,model_b,verdict
+alpha,beta,A
+alpha,beta,B
+alpha,beta,tie
+alpha,beta,missing
+alpha,beta,
+alpha,beta,A
+beta,alpha,B
+beta,alpha,429
+beta,alpha,tie
+beta,alpha,A`;
+function parseCSV(t){
+  const lines=t.trim().split(/\r?\n/).filter(Boolean);
+  if(!lines.length)return[];
+  const h=lines[0].toLowerCase().split(',').map(s=>s.trim());
+  const ia=h.indexOf('model_a'),ib=h.indexOf('model_b'),iv=h.indexOf('verdict');
+  const rows=[];
+  for(let i=1;i<lines.length;i++){
+    const c=lines[i].split(',').map(s=>s.trim());
+    const v=(c[iv]||'').toLowerCase();
+    let verd='missing';
+    if(v==='a'||v==='win_a'||v==='model_a')verd='A';
+    else if(v==='b'||v==='win_b'||v==='model_b')verd='B';
+    else if(v==='tie'||v==='draw'||v==='=')verd='tie';
+    else if(!v||v==='missing'||v==='hung'||v==='blank'||v==='429'||v==='timeout'||v==='nan')verd='missing';
+    else verd='missing';
+    rows.push({a:c[ia]||'',b:c[ib]||'',v:verd,raw:v});
+  }
+  return rows;
+}
+function score(rows,method){
+  const n=rows.length;
+  let A=0,B=0,T=0,M=0;
+  rows.forEach(r=>{if(r.v==='A')A++;else if(r.v==='B')B++;else if(r.v==='tie')T++;else M++;});
+  const decided=A+B;
+  let pA=0,pB=0,note='';
+  if(method==='drop'){const d=Math.max(decided,1);pA=A/d;pB=B/d;note='denom=decided (drop missing+ties)';}
+  else if(method==='redist'){const extra=M/2;pA=(A+extra)/Math.max(n,1);pB=(B+extra)/Math.max(n,1);note='missing split 50/50 over all n';}
+  else if(method==='cons'){pA=A/Math.max(n,1);pB=B/Math.max(n,1);note='missing counted as non-wins (ties/hung stay out of wins)';}
+  else if(method==='bt'){const sa=A+0.5*T+0.25*M,sb=B+0.5*T+0.25*M;pA=sa/Math.max(sa+sb,1);pB=sb/Math.max(sa+sb,1);note='BT-lite: ties 0.5, missing 0.25 each';}
+  return{n,A,B,T,M,miss:n?M/n:0,ties:n?T/n:0,raw:decided?A/decided:0,pA,pB,note,method};
+}
+function b64(s){return btoa(unescape(encodeURIComponent(s))).replace(/=+$/,'');}
+function ub64(s){try{return decodeURIComponent(escape(atob(s)));}catch(e){return'';}}
+function saveHash(){
+  const payload={csv:$('csv').value,scorer:$('scorer').value,la:$('la').value,lb:$('lb').value};
+  location.hash=b64(JSON.stringify(payload));
+}
+function loadHash(){
+  if(!location.hash||location.hash.length<4)return;
+  try{
+    const p=JSON.parse(ub64(location.hash.slice(1)));
+    if(p.csv)$('csv').value=p.csv;
+    if(p.scorer)$('scorer').value=p.scorer;
+    if(p.la)$('la').value=p.la;
+    if(p.lb)$('lb').value=p.lb;
+  }catch(e){}
+}
+function render(){
+  const rows=parseCSV($('csv').value);
+  const s=score(rows,$('scorer').value);
+  const la=$('la').value||'A',lb=$('lb').value||'B';
+  $('chip').textContent=`${la} ${(s.pA*100).toFixed(1)}% · n=${s.n}`;
+  $('meta').textContent=`missing ${(s.miss*100).toFixed(1)}% · ties ${(s.ties*100).toFixed(1)}% · ${s.note}`;
+  $('stats').tBodies[0].innerHTML=[
+    ['n',s.n],['A wins',s.A],['B wins',s.B],['ties',s.T],['missing/hung',s.M],
+    ['missing %',(s.miss*100).toFixed(1)+'%'],['tie %',(s.ties*100).toFixed(1)+'%'],
+    ['raw A win (drop ties+missing)',(s.raw*100).toFixed(1)+'%'],
+    ['scored P(A)',(s.pA*100).toFixed(1)+'%'],['scored P(B)',(s.pB*100).toFixed(1)+'%']
+  ].map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  const url=location.origin+location.pathname+'#'+b64(JSON.stringify({csv:$('csv').value,scorer:$('scorer').value,la,lb}));
+  const card=`HungPair result
+${la} vs ${lb}
+Scorer: ${s.method}
+n=${s.n} missing=${s.M} ties=${s.T}
+P(${la})=${(s.pA*100).toFixed(1)}%  P(${lb})=${(s.pB*100).toFixed(1)}%
+${url}`;
+  $('cardOut').textContent=card;
+  $('embedOut').textContent=`<span class="hungpair-chip">${la} ${(s.pA*100).toFixed(1)}% (n=${s.n}, ${s.method})</span>`;
+  saveHash();
+  return{s,url,card,la,lb,rows};
+}
+function download(name,text,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type}));
+  a.download=name;a.click();
+}
+function setPro(on){
+  localStorage.setItem(KEY,on?'1':'0');
+  $('batch').classList.toggle('on',on);
+  $('scorer').querySelector('[value=bt]').disabled=!on;
+}
+$('score').onclick=render;
+$('sample').onclick=()=>{$('csv').value=sample;render();};
+$('csv').oninput=()=>render();
+$('scorer').onchange=$('la').oninput=$('lb').oninput=render;
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('csv').value=t;render();});};
+$('drop').ondragover=e=>e.preventDefault();
+$('drop').ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)f.text().then(t=>{$('csv').value=t;render();});};
+$('copyLink').onclick=()=>{render();navigator.clipboard.writeText(location.href);$('copyLink').textContent='Copied link';setTimeout(()=>$('copyLink').textContent='Copy Share Link',1200);};
+$('copyCard').onclick=()=>{const r=render();navigator.clipboard.writeText(r.card);};
+$('copySocial').onclick=()=>{const r=render();navigator.clipboard.writeText(`HungPair scored a hung LLM-judge sheet: ${r.la} ${(r.s.pA*100).toFixed(1)}% vs ${r.lb} on ${r.s.method} (n=${r.s.n}, missing ${r.s.M}). Pairwise eval hung jury calculator → ${location.href}`);};
+$('dlMd').onclick=()=>{const r=render();download('hungpair.md',`# HungPair\n\n${r.card}\n`,'text/markdown');};
+$('dlCsv').onclick=()=>{const r=render();const body=['model_a,model_b,verdict,normalized'].concat(r.rows.map(x=>`${x.a},${x.b},${x.raw},${x.v}`)).join('\n');download('hungpair-scored.csv',body,'text/csv');};
+$('unlock').onclick=()=>setPro(true);
+$('files').onchange=e=>{
+  const box=$('chips');box.innerHTML='';
+  [...e.target.files].forEach(f=>f.text().then(t=>{
+    const s=score(parseCSV(t),$('scorer').value);
+    const el=document.createElement('div');
+    el.className='chip';el.style.margin='6px';
+    el.textContent=`${f.name}: A ${(s.pA*100).toFixed(1)}% n=${s.n} miss=${s.M}`;
+    box.appendChild(el);
+  }));
+};
+loadHash();
+if(!$('csv').value)$('csv').value=sample;
+setPro(localStorage.getItem(KEY)==='1');
+render();
+</script>
+
+</body>
+</html>
