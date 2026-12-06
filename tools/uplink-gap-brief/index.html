@@ -1,0 +1,216 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UplinkGap — Score your one-ISP office in 90 seconds</title>
+<style>
+:root{--bg:#0b1018;--card:#141c28;--ink:#e8eef6;--muted:#8b9bb0;--line:#243044;--accent:#3ee0b8;--warn:#ff6b6b;--gold:#f5c542}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header,main,footer{max-width:920px;margin:auto;padding:16px}header{padding-top:28px}
+h1{margin:0;font-size:1.7rem;letter-spacing:-.03em} .tag{color:var(--muted);margin:.4rem 0 1rem}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;font-size:.92rem}
+input,select,button,textarea{font:inherit}input[type=number],select{background:#0e1520;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:110px}
+.yn{display:flex;gap:6px} .yn button{flex:1;background:#0e1520;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px;cursor:pointer}
+.yn button.on{background:#16352f;border-color:var(--accent);color:var(--accent)}
+.grade{font-size:3.2rem;font-weight:800;color:var(--accent);line-height:1}
+.chips span{display:inline-block;margin:3px 4px 0 0;padding:3px 8px;border-radius:999px;background:#3a1c22;color:#ffb4b4;font-size:.78rem}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button,.btn{background:var(--accent);color:#06231c;border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:#1b2636;color:var(--ink)}
+.badge{background:linear-gradient(135deg,#0e1a14,#1a2a40);border:1px solid var(--accent);border-radius:14px;padding:16px;margin:10px 0}
+pre,textarea{width:100%;background:#0a1018;color:#cfe8dc;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;min-height:120px}
+.locked{filter:blur(5px);pointer-events:none;user-select:none} .ok{color:var(--accent)} .warn{color:var(--warn)}
+.price{color:var(--gold);font-weight:700} nav a{color:var(--accent)}
+@media print{.no-print{display:none}body{background:#fff;color:#111} .card,.badge{border-color:#ccc;background:#fff} pre{color:#111}}
+</style>
+
+<meta name="description" content="Score your one-ISP office in 90 seconds, then forward a dual-WAN fix brief before the next dropped client call." />
+<meta property="og:title" content="UplinkGap" />
+<meta property="og:description" content="Score your one-ISP office in 90 seconds, then forward a dual-WAN fix brief before the next dropped client call." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/uplink-gap-brief/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "UplinkGap", "description": "Score your one-ISP office in 90 seconds, then forward a dual-WAN fix brief before the next dropped client call.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/uplink-gap-brief/index.html", "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+<nav class="no-print"><a href="../../index.html">← Back</a></nav>
+<h1>UplinkGap</h1>
+<p class="tag">Score your one-ISP office in 90 seconds, then forward a dual-WAN fix brief before the next dropped client call.</p>
+</header>
+<main>
+<section class="card no-print">
+<div class="grid">
+<div>
+<label>ISP count <input id="isp" type="number" min="1" max="4" value="1"></label>
+<label>Mean monthly dropped-call minutes <input id="mins" type="number" min="0" value="90"></label>
+<label>Blended hourly rate ($) <input id="rate" type="number" min="0" value="185"></label>
+<label>Headset vs speakerphone
+<select id="audio"><option value="speaker">Speakerphone</option><option value="headset">Headset</option></select></label>
+<label>Mesh vs wired WAN
+<select id="wan"><option value="mesh">Mesh Wi-Fi WAN hop</option><option value="wired">Wired WAN</option></select></label>
+</div>
+<div>
+<div>Backup LTE / 5G failover <div class="yn" data-k="lte"><button data-v="1">Yes</button><button data-v="0" class="on">No</button></div></div>
+<div>QoS / DSCP on VoIP VLAN <div class="yn" data-k="qos"><button data-v="1">Yes</button><button data-v="0" class="on">No</button></div></div>
+<div>UPS on ONT / router <div class="yn" data-k="ups"><button data-v="1">Yes</button><button data-v="0" class="on">No</button></div></div>
+<div>DNS failover (DoH / second resolver) <div class="yn" data-k="dns"><button data-v="1">Yes</button><button data-v="0" class="on">No</button></div></div>
+<div>Consumer CGNAT on primary <div class="yn" data-k="cgnat"><button data-v="1" class="on">Yes</button><button data-v="0">No</button></div></div>
+<div>After-hours uplink test calendar <div class="yn" data-k="cal"><button data-v="1">Yes</button><button data-v="0" class="on">No</button></div></div>
+<div>Static public IP or port-forward plan <div class="yn" data-k="sip"><button data-v="1">Yes</button><button data-v="0" class="on">No</button></div></div>
+</div>
+</div>
+<p class="no-print"><button type="button" onclick="preset('clinic')">Preset: Telehealth clinic</button>
+<button class="ghost" type="button" onclick="preset('agency')">Preset: Boutique agency</button>
+<button class="ghost" type="button" onclick="preset('msp')">Preset: Solo MSP</button></p>
+</section>
+<section class="grid" style="margin-top:12px">
+<div class="card">
+<div class="grade" id="grade">C</div>
+<p id="gdesc">Live A–F uplink-risk score</p>
+<div class="chips" id="chips"></div>
+<p>72-hour outage estimator: <strong id="roi">$0</strong></p>
+<p>Annual dropped-call drag: <strong id="yr">$0</strong></p>
+</div>
+<div class="card badge" id="card">
+<strong>Uplink grade C — 1 ISP, 0 failover</strong>
+<p style="margin:.4rem 0 0;color:var(--muted);font-size:.9rem">UplinkGap self-audit · share before the next brownout</p>
+</div>
+</div>
+<section class="card share no-print" style="margin-top:12px">
+<button type="button" onclick="copyShare()">Copy Share Link</button>
+<button class="ghost" type="button" onclick="copySocial()">Copy social blurb</button>
+<button class="ghost" type="button" onclick="copyEmbed()">Copy embed snippet</button>
+<button class="ghost" type="button" onclick="exportMd()">Download Markdown</button>
+<button class="ghost" type="button" onclick="exportJson()">Download JSON</button>
+</section>
+<textarea class="no-print" id="social" readonly></textarea>
+<section class="card" style="margin-top:12px">
+<h3>Free vs. Pro Kit</h3>
+<p><strong>Free in this browser:</strong> 12-input A–F scorecard, red-flag chips, 72-hour $ estimator, share hash, social/embed copy, JSON/Markdown export of your answers.</p>
+<p><strong>Pro Kit ($9.00):</strong> printable dual-WAN/QoS project brief, escalation phone-script card, MSP handoff checklist, calibrated JSON presets, operator Markdown playbook, standalone offline source, supporter-wall credit. Optional $3 after sharing a horror-story card.</p>
+<p class="no-print"><a class="btn" href="../../checkout.html?slug=uplink-gap-brief">Get Full Kit / Access ($9.00)</a>
+<button class="ghost" type="button" onclick="unlock()">I already paid — unlock this device</button></p>
+</section>
+<section class="card" style="margin-top:12px">
+<h3>Scoped dual-WAN / QoS brief <span class="price">Pro</span></h3>
+<div id="briefWrap"><pre id="brief"></pre></div>
+<p class="no-print"><button type="button" onclick="copyBrief()">Copy brief</button>
+<button class="ghost" type="button" onclick="window.print()">Print</button>
+<a class="btn ghost" id="mail" href="mailto:tech@example.com">mailto technician</a></p>
+</section>
+</main>
+<footer class="no-print"><small>UplinkGap · client-side only · localStorage · $9 brief is the intake artifact you forward to an MSP.</small></footer>
+<script>
+const S={lte:0,qos:0,ups:0,dns:0,cgnat:1,cal:0,sip:0};
+document.querySelectorAll('.yn').forEach(g=>{
+  g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    S[g.dataset.k]=+b.dataset.v;
+    g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    render();
+  });
+});
+['isp','mins','rate','audio','wan'].forEach(id=>document.getElementById(id).oninput=render);
+function v(){return{
+  isp:+isp.value||1,mins:+mins.value||0,rate:+rate.value||0,audio:audio.value,wan:wan.value,...S
+};}
+function score(d){
+  let p=100;
+  if(d.isp<2)p-=28; if(!d.lte)p-=18; if(!d.qos)p-=12; if(!d.ups)p-=10;
+  if(!d.dns)p-=6; if(d.cgnat)p-=8; if(!d.cal)p-=6; if(!d.sip)p-=4;
+  if(d.audio==='speaker')p-=4; if(d.wan==='mesh')p-=6;
+  p=Math.max(0,Math.min(100,p));
+  const g=p>=90?'A':p>=80?'B':p>=68?'C':p>=52?'D':p>=36?'E':'F';
+  return {p,g};
+}
+function flags(d){
+  const f=[];
+  if(d.isp<2)f.push('single WAN'); if(!d.lte)f.push('no LTE'); if(!d.qos)f.push('no QoS');
+  if(!d.ups)f.push('no UPS'); if(d.cgnat)f.push('consumer CGNAT');
+  if(d.wan==='mesh')f.push('mesh WAN hop'); if(d.audio==='speaker')f.push('speakerphone');
+  return f;
+}
+function roi72(d){return (d.rate*(72/8)*0.55).toFixed(0);}
+function yr(d){return ((d.mins/60)*d.rate*12).toFixed(0);}
+function brief(d,sc){
+  const f=flags(d).join(', ')||'none';
+  return `# UplinkGap dual-WAN / QoS project brief
+Grade: ${sc.g} (${sc.p}/100) · ISPs: ${d.isp} · Failover LTE: ${d.lte?'yes':'no'}
+Red flags: ${f}
+72h outage cost (billable drag): $${roi72(d)} · Annual dropped-call drag: $${yr(d)}
+
+## Work order (scoped, 1 site)
+1. Emergency LTE kit: USB-C/eSIM router or phone tether SOP; 20GB prepaid; labeled in the comms closet.
+2. Dual-WAN router (policy-based): primary fiber/cable + LTE; health-check 5s; failback 60s; sticky VoIP sessions.
+3. DSCP/QoS: EF for RTP/Zoom/Meet/Teams; AF41 for screenshare; cap bulk cloud sync; dedicated VLAN if switch supports it.
+4. UPS on ONT + router + PoE switch (15–30 min) so brownouts do not reboot SIP.
+5. DNS: primary + DoH secondary; disable ISP hijack; document CGNAT vs public IP with the carrier.
+6. After-hours test calendar: monthly 10-min failover drill; log MOS / packet loss; keep a horror-story card for clients.
+
+## MSP handoff checklist
+- [ ] Photo of current ONT/router/mesh
+- [ ] ISP account + CGNAT confirmation
+- [ ] Number of concurrent Zoom/Meet/VoIP seats
+- [ ] Accept dual-WAN hardware quote + QoS change window
+Phone script: "We are a single-WAN office. Grade ${sc.g}. We need dual-WAN + EF QoS this week. Brief attached."`;
+}
+function encode(d){return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/=+$/,'');}
+function decode(h){try{return JSON.parse(decodeURIComponent(escape(atob(h))));}catch(e){return null;}}
+function apply(d){
+  isp.value=d.isp; mins.value=d.mins; rate.value=d.rate; audio.value=d.audio; wan.value=d.wan;
+  Object.keys(S).forEach(k=>{if(k in d){S[k]=+d[k];
+    document.querySelectorAll('.yn[data-k="'+k+'"] button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S[k]));}});
+}
+function render(){
+  const d=v(), sc=score(d), f=flags(d);
+  grade.textContent=sc.g; gdesc.textContent=`${sc.p}/100 uplink resilience · ${d.isp} ISP · LTE ${d.lte?'on':'off'}`;
+  chips.innerHTML=f.map(x=>'<span>'+x+'</span>').join('');
+  roi.textContent='$'+roi72(d); yr.textContent='$'+yr(d);
+  const line=`Uplink grade ${sc.g} — ${d.isp} ISP, ${d.lte?1:0} failover`;
+  card.querySelector('strong').textContent=line;
+  const md=brief(d,sc);
+  brief.textContent=md;
+  social.value=`Our office just scored ${sc.g} on UplinkGap. ${d.isp} ISP, ${d.lte?'LTE standby':'zero failover'}. 72h brownout ≈ $${roi72(d)}. Audit yours: `;
+  const url=location.href.split('#')[0]+'#'+encode(d);
+  social.value+=url;
+  location.hash=encode(d);
+  localStorage.setItem('uplinkgap',JSON.stringify(d));
+  mail.href='mailto:?subject='+encodeURIComponent('UplinkGap dual-WAN brief — grade '+sc.g)+'&body='+encodeURIComponent(md.slice(0,1800));
+  document.getElementById('embedCode')||0;
+  window._share=url; window._embed=`<iframe src="${url}" width="360" height="220" style="border:0;border-radius:12px" title="UplinkGap grade"></iframe>`;
+  window._md=md; window._json=JSON.stringify({product:'UplinkGap',grade:sc.g,...d},null,2);
+}
+function copyShare(){navigator.clipboard.writeText(window._share); toast('Share link copied');}
+function copySocial(){navigator.clipboard.writeText(social.value); toast('Social blurb copied');}
+function copyEmbed(){navigator.clipboard.writeText(window._embed); toast('Embed snippet copied');}
+function copyBrief(){navigator.clipboard.writeText(window._md); toast('Brief copied');}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();}
+function exportMd(){dl('uplinkgap-brief.md',window._md,'text/markdown');}
+function exportJson(){dl('uplinkgap.json',window._json,'application/json');}
+function toast(t){gdesc.textContent=t;}
+function preset(k){
+  const P={
+    clinic:{isp:1,mins:140,rate:210,audio:'headset',wan:'wired',lte:0,qos:0,ups:0,dns:0,cgnat:1,cal:0,sip:0},
+    agency:{isp:1,mins:75,rate:165,audio:'speaker',wan:'mesh',lte:0,qos:0,ups:0,dns:1,cgnat:1,cal:0,sip:0},
+    msp:{isp:1,mins:40,rate:150,audio:'headset',wan:'wired',lte:1,qos:0,ups:1,dns:1,cgnat:0,cal:0,sip:1}
+  };
+  apply(P[k]); render();
+}
+function unlock(){
+  localStorage.setItem('uplinkgap_pro','1');
+  briefWrap.classList.remove('locked');
+  toast('Pro Kit unlocked on this device');
+}
+(function boot(){
+  const fromHash=location.hash.slice(1);
+  const d=fromHash?decode(fromHash):JSON.parse(localStorage.getItem('uplinkgap')||'null');
+  if(d)apply(d);
+  if(!localStorage.getItem('uplinkgap_pro')) briefWrap.classList.add('locked');
+  render();
+})();
+</script>
+
+</body>
+</html>

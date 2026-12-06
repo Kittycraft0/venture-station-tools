@@ -1,5 +1,14 @@
 [
   {
+    "slug": "uplink-gap-brief",
+    "title": "UplinkGap",
+    "tagline": "Score your one-ISP office in 90 seconds, then forward a dual-WAN fix brief before the next dropped client call.",
+    "product_type": "self-audit lead-gen funnel (client-side diagnostic + copyable implementation brief)",
+    "price_usd": 9.0,
+    "tool_url": "https://venture-station.pages.dev/projects/uplink-gap-brief/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=uplink-gap-brief"
+  },
+  {
     "slug": "runway-fuse-score",
     "title": "RunwayFuse",
     "tagline": "Score your AI agent stack A–F before an overnight loop burns a week of runway.",
