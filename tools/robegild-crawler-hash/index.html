@@ -1,0 +1,217 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RobeGild — robots.txt + llms.txt policy in the URL hash</title>
+<style>
+:root{--bg:#0c1118;--card:#151c27;--line:#243044;--tx:#e8eef8;--mut:#8b9bb3;--acc:#6ee7b7;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:var(--acc)}header,main,footer{max-width:1100px;margin:0 auto;padding:20px}
+h1{margin:0;font-size:1.7rem} .tag{color:var(--mut);margin:.3rem 0 1rem}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,.btn{background:#1e2a3c;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button.pri,.btn.pri{background:#0f3d32;border-color:#2a6b58;color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:block;font-size:.8rem;color:var(--mut);margin:8px 0 4px}
+input[type=text],textarea,select{width:100%;background:#0b1017;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.ua{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;font-size:.85rem}
+.ua label{display:flex;gap:6px;align-items:center;color:var(--tx);margin:0}
+pre{background:#080c12;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:280px;font:12px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.warn{color:var(--warn);font-size:.85rem}.err{color:var(--bad)}.ok{color:var(--acc)}
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid #2a6b58;background:#0f3d32;border-radius:999px;padding:6px 12px;font-size:.85rem}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px} table{width:100%;border-collapse:collapse;font-size:.85rem} td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+.prolock{opacity:.55;pointer-events:none} footer{color:var(--mut);font-size:.85rem}
+</style>
+
+<meta name="description" content="Paste a domain, tick which AI crawlers may read you, get a shareable robots.txt + llms.txt pair in the URL hash." />
+<meta property="og:title" content="RobeGild" />
+<meta property="og:description" content="Paste a domain, tick which AI crawlers may read you, get a shareable robots.txt + llms.txt pair in the URL hash." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/robegild-crawler-hash/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RobeGild", "description": "Paste a domain, tick which AI crawlers may read you, get a shareable robots.txt + llms.txt pair in the URL hash.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/robegild-crawler-hash/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html">← Back</a>
+  <h1>RobeGild</h1>
+  <p class="tag">Paste a domain, tick which AI crawlers may read you, get a shareable robots.txt + llms.txt pair in the URL hash.</p>
+  <div class="bar">
+    <a class="btn pri" href="../../checkout.html?slug=robegild-crawler-hash">Get Full Kit / Access ($7.00)</a>
+    <button id="copyUrl" class="pri" type="button">Copy Share Link</button>
+    <button id="copyBlurb" type="button">Copy Slack/HN blurb</button>
+    <button id="dlRobots" type="button">Download robots.txt</button>
+    <button id="dlLlms" type="button">Download llms.txt</button>
+    <button id="copyEmbed" type="button">Copy policy chip</button>
+  </div>
+  <div class="share card">
+    <span class="chip" id="chip">RobeGild · 0 allow · 0 block</span>
+    <span class="mut" id="shareHint">Bookmark this page — the full policy lives in the hash.</span>
+  </div>
+</header>
+<main>
+<div class="grid">
+  <section class="card">
+    <label>Domain</label>
+    <input id="domain" type="text" placeholder="docs.example.com" value="docs.example.com">
+    <label>Known crawlers (last-reviewed dates in catalog)</label>
+    <div class="ua" id="uas"></div>
+    <label>Path rules (one per line: Allow:/docs or Disallow:/admin)</label>
+    <textarea id="paths" rows="5">Allow: /
+Disallow: /admin
+Allow: /docs
+Disallow: /internal</textarea>
+    <label>Crawl-delay (seconds, 0 = omit)</label>
+    <input id="delay" type="text" value="0">
+    <label>Sitemap URL</label>
+    <input id="sitemap" type="text" value="https://docs.example.com/sitemap.xml">
+    <label>llms.txt markdown</label>
+    <textarea id="llms" rows="7"># docs.example.com
+> Public docs for humans and citation-friendly crawlers.
+
+## Allow
+- /docs
+- /blog
+
+## Contact
+- seo@example.com
+</textarea>
+  </section>
+  <section class="card">
+    <h3>Live preview</h3>
+    <label>robots.txt</label>
+    <pre id="robotsOut"></pre>
+    <label>llms.txt</label>
+    <pre id="llmsOut"></pre>
+    <div id="val" class="warn"></div>
+    <h3>Presets</h3>
+    <select id="preset">
+      <option value="">Free: start from catalog defaults</option>
+      <option value="citation">Pro: citation-only</option>
+      <option value="blockall">Pro: block-all-AI</option>
+      <option value="eunews">Pro: EU-news-publishers</option>
+      <option value="docs">Pro: docs-allow-search</option>
+    </select>
+    <p class="warn" id="presetNote"></p>
+    <h3>Batch (Pro)</h3>
+    <textarea id="batch" rows="4" placeholder="one hostname per line or CSV"></textarea>
+    <button id="runBatch" type="button">Render hash-links</button>
+    <pre id="batchOut"></pre>
+  </section>
+</div>
+<section class="card vs" style="margin-top:14px">
+  <div>
+    <h3>Free vs. Pro Kit</h3>
+    <p><strong>Free (zero signup, this browser):</strong> domain + crawler matrix, path rows, llms.txt editor, live dual preview, conflict validator, URL-hash round-trip, Copy Share Link, Slack/HN blurb, .txt downloads, and the RobeGild policy chip.</p>
+    <p><strong>Pro Kit ($7.00):</strong> calibrated JSON preset packs (citation-only, block-all-AI, EU-news-publishers, docs-allow-search), batch renderer for 50 hostnames, operator Markdown playbook, standalone offline source, and a supporter-wall credit on the chip.</p>
+    <a class="btn pri" href="../../checkout.html?slug=robegild-crawler-hash">Get Full Kit / Access ($7.00)</a>
+  </div>
+  <div>
+    <h3>Crawler catalog</h3>
+    <table id="cat"></table>
+  </div>
+</section>
+</main>
+<footer>RobeGild packs policy into <code>location.hash</code> as base64url JSON. Entirely client-side. $7.00 Pro unlocks packs + batch.</footer>
+<script>
+const CATALOG=[
+  {id:"GPTBot",kind:"ai",reviewed:"2026-11-20",def:false,note:"OpenAI training/browse"},
+  {id:"ChatGPT-User",kind:"ai",reviewed:"2026-11-20",def:true,note:"on-demand ChatGPT fetches"},
+  {id:"ClaudeBot",kind:"ai",reviewed:"2026-11-18",def:false,note:"Anthropic crawl"},
+  {id:"anthropic-ai",kind:"ai",reviewed:"2026-11-18",def:false,note:"Anthropic fetch"},
+  {id:"PerplexityBot",kind:"ai",reviewed:"2026-11-12",def:false,note:"Perplexity index"},
+  {id:"Google-Extended",kind:"ai",reviewed:"2026-11-22",def:false,note:"Gemini training opt-out"},
+  {id:"Googlebot",kind:"search",reviewed:"2026-11-22",def:true,note:"organic search"},
+  {id:"Bingbot",kind:"search",reviewed:"2026-10-30",def:true,note:"Bing/Copilot search"},
+  {id:"Applebot-Extended",kind:"ai",reviewed:"2026-10-15",def:false,note:"Apple Intelligence"},
+  {id:"CCBot",kind:"ai",reviewed:"2026-09-01",def:false,note:"Common Crawl"},
+  {id:"Bytespider",kind:"ai",reviewed:"2026-08-20",def:false,note:"ByteDance"},
+  {id:"meta-externalagent",kind:"ai",reviewed:"2026-10-02",def:false,note:"Meta AI"}
+];
+const PRESETS={
+  citation:{agents:{"ChatGPT-User":true,"Googlebot":true,"Bingbot":true},paths:"Allow: /docs\nAllow: /blog\nDisallow: /\n",llms:"# Citation-only\n> Quote public docs. Do not train.\n## Allow\n- /docs\n- /blog\n"},
+  blockall:{agents:Object.fromEntries(CATALOG.filter(c=>c.kind==="ai").map(c=>[c.id,false])),paths:"Disallow: /\n",llms:"# Block all AI\n> Training and answer engines: stay out.\n"},
+  eunews:{agents:{"Googlebot":true,"Bingbot":true,"GPTBot":false,"Google-Extended":false,"PerplexityBot":false},paths:"Allow: /\nDisallow: /paywall\n",llms:"# EU news\n> Search OK. Generative reuse denied.\n"},
+  docs:{agents:{"Googlebot":true,"Bingbot":true,"ChatGPT-User":true,"ClaudeBot":true},paths:"Allow: /docs\nAllow: /api\nDisallow: /admin\n",llms:"# Docs allow search\n> Index and cite /docs.\n"}
+};
+const $=id=>document.getElementById(id);
+const b64u={enc:s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),
+dec:s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}};
+function isPro(){return localStorage.getItem("robegild_pro")==="1"}
+function state(){
+  const agents={};
+  CATALOG.forEach(c=>agents[c.id]=!!$("ua_"+c.id.replace(/\W/g,"_")).checked);
+  return {d:$("domain").value.trim(),agents,paths:$("paths").value,delay:$("delay").value,sitemap:$("sitemap").value,llms:$("llms").value};
+}
+function apply(st){
+  if(!st)return;
+  if(st.d)$("domain").value=st.d;
+  if(st.paths!=null)$("paths").value=st.paths;
+  if(st.delay!=null)$("delay").value=st.delay;
+  if(st.sitemap!=null)$("sitemap").value=st.sitemap;
+  if(st.llms!=null)$("llms").value=st.llms;
+  CATALOG.forEach(c=>{const el=$("ua_"+c.id.replace(/\W/g,"_"));if(el&&st.agents)el.checked=!!st.agents[c.id]});
+}
+function parsePaths(t){return t.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(Allow|Disallow)\s*:\s*(.*)$/i);return m?{k:m[1][0].toUpperCase()+m[1].slice(1).toLowerCase(),p:m[2]||"/"}:null}).filter(Boolean)}
+function robotsTxt(st){
+  const delay=parseInt(st.delay,10)||0, rows=parsePaths(st.paths);
+  let out="";
+  CATALOG.forEach(c=>{
+    const on=!!st.agents[c.id];
+    out+="User-agent: "+c.id+"\n";
+    if(on){rows.filter(r=>r.k==="Allow").forEach(r=>out+="Allow: "+r.p+"\n"); if(!rows.some(r=>r.k==="Allow"))out+="Allow: /\n"}
+    else {const d=rows.filter(r=>r.k==="Disallow"); (d.length?d:[{p:"/"}]).forEach(r=>out+="Disallow: "+r.p+"\n")}
+    if(delay>0)out+="Crawl-delay: "+delay+"\n";
+    out+="\n";
+  });
+  if(st.sitemap)out+="Sitemap: "+st.sitemap+"\n";
+  return out.trim()+"\n";
+}
+function validate(st){
+  const issues=[], rows=parsePaths(st.paths);
+  if(!st.sitemap)issues.push("Missing Sitemap");
+  const groups=CATALOG.filter(c=>st.agents[c.id]===undefined);
+  if(groups.length)issues.push("Empty User-agent groups");
+  const map={};
+  rows.forEach(r=>{map[r.p]=map[r.p]||new Set();map[r.p].add(r.k)});
+  Object.keys(map).forEach(p=>{if(map[p].has("Allow")&&map[p].has("Disallow"))issues.push("Overlapping Allow/Disallow on "+p)});
+  if(!rows.length)issues.push("No path rules");
+  return issues;
+}
+function counts(st){let a=0,b=0;CATALOG.forEach(c=>st.agents[c.id]?a++:b++);return {a,b}}
+function blurb(st){const {a,b}=counts(st);return "RobeGild policy for "+st.d+": "+a+" crawlers allowed, "+b+" blocked. robots.txt + llms.txt encoded in the URL hash so the reviewed policy reopens exactly. "+location.href.split("#")[0]+location.hash}
+function chipSvg(st){const {a,b}=counts(st);return '<svg xmlns="http://www.w3.org/2000/svg" width="260" height="36"><rect rx="18" width="260" height="36" fill="#0f3d32" stroke="#2a6b58"/><text x="18" y="23" fill="#6ee7b7" font-family="system-ui" font-size="13">RobeGild · '+a+' allow · '+b+' block</text></svg>'}
+function render(){
+  const st=state(), r=robotsTxt(st), issues=validate(st), {a,b}=counts(st);
+  $("robotsOut").textContent=r; $("llmsOut").textContent=st.llms;
+  $("val").innerHTML=issues.length?issues.map(i=>'<span class="err">• '+i+"</span>").join("<br>"):'<span class="ok">Policy looks consistent.</span>';
+  $("chip").textContent="RobeGild · "+a+" allow · "+b+" block";
+  const hash="#"+b64u.enc(JSON.stringify(st));
+  if(location.hash!==hash)history.replaceState(null,"",hash);
+  $("presetNote").textContent=isPro()?"":"Preset packs and batch mode unlock with Pro ($7). Free formatter still writes the full hash.";
+  $("batch").parentElement.classList.toggle("prolock",!isPro());
+  $("preset").classList.toggle("prolock",false);
+}
+function loadHash(){try{if(location.hash.length>1)apply(JSON.parse(b64u.dec(location.hash.slice(1))))}catch(e){}}
+$("uas").innerHTML=CATALOG.map(c=>{const id="ua_"+c.id.replace(/\W/g,"_");return '<label><input type="checkbox" id="'+id+'" '+(c.def?"checked":"")+'> '+c.id+' <span style="color:#8b9bb3">('+c.kind+')</span></label>'}).join("");
+$("cat").innerHTML="<tr><th>UA</th><th>Kind</th><th>Reviewed</th></tr>"+CATALOG.map(c=>"<tr><td>"+c.id+"</td><td>"+c.kind+"</td><td>"+c.reviewed+"</td></tr>").join("");
+loadHash();render();
+["domain","paths","delay","sitemap","llms"].forEach(id=>$ (id).addEventListener("input",render));
+CATALOG.forEach(c=>$("ua_"+c.id.replace(/\W/g,"_")).addEventListener("change",render));
+$("copyUrl").onclick=()=>{render();navigator.clipboard.writeText(location.href)};
+$("copyBlurb").onclick=()=>navigator.clipboard.writeText(blurb(state()));
+$("dlRobots").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([robotsTxt(state())],{type:"text/plain"}));a.download="robots.txt";a.click()};
+$("dlLlms").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([state().llms],{type:"text/markdown"}));a.download="llms.txt";a.click()};
+$("copyEmbed").onclick=()=>navigator.clipboard.writeText(chipSvg(state())+"\n<!-- "+blurb(state())+" -->");
+$("preset").onchange=()=>{const k=$("preset").value;if(!k)return;if(!isPro()){$("presetNote").textContent="Pro required for calibrated packs. Unlock via Get Full Kit ($7.00).";$("preset").value="";return}const p=PRESETS[k];apply({d:state().d,agents:{...Object.fromEntries(CATALOG.map(c=>[c.id,false])),...p.agents},paths:p.paths,delay:"0",sitemap:"https://"+state().d+"/sitemap.xml",llms:p.llms});render()};
+$("runBatch").onclick=()=>{if(!isPro()){$("batchOut").textContent="Pro unlocks batch for 50 hostnames.";return}const hosts=$("batch").value.split(/[\s,]+/).map(s=>s.trim()).filter(Boolean).slice(0,50);const base=state();$("batchOut").textContent=hosts.map(h=>{const st={...base,d:h,sitemap:"https://"+h+"/sitemap.xml"};return h+"  "+location.href.split("#")[0]+"#"+b64u.enc(JSON.stringify(st))}).join("\n")};
+window.addEventListener("hashchange",()=>{loadHash();render()});
+</script>
+
+<section id="vs-pro-footer" style="max-width:960px;margin:28px auto 32px;padding:18px;background:#131a26;border:1px solid #233044;border-radius:12px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px"><div style="max-width:600px"><div style="font-size:12px;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Offline Pro Kit &middot; robegild-crawler-hash-pro-kit.zip ($7.00)</div><h3 style="margin:4px 0 6px;font-size:18px">Take RobeGild Offline + Automate Your Team Workflow</h3><ul style="margin:0;padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.55"><li><code>robegild-crawler-hash-offline.html</code> &mdash; standalone single-file white-label bundle (runs air-gapped)</li><li><code>presets.json</code> &mdash; 3 calibrated JSON presets mapped to interactive controls</li><li><code>automate.mjs</code> &mdash; zero-dependency Node CLI script for repeatable runs</li><li><code>playbook.md</code> &mdash; operator runbook &amp; internal team reuse license</li></ul></div><div style="display:flex;flex-direction:column;gap:8px;min-width:210px"><a href="../../checkout.html?slug=robegild-crawler-hash" data-vs-track="click" style="display:inline-block;text-align:center;padding:10px 14px;border-radius:8px;background:#38bdf8;color:#04121d;font-weight:700;text-decoration:none;font-size:13px">Unlock Pro Kit .zip ($7.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" data-vs-track="click" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600">Support on Ko-fi</a></div></div><div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">More Free Browser Tools</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a href="../../projects/skeinlatch-retry-hash/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">SkeinLatch</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Encode retry, jitter, and dead-letter policy into a one-click URL your teammate can open pre-fi</div></a><a href="../../projects/hungpair-winrate-hash/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">HungPair</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Paste pairwise LLM-judge verdicts, fill the blanks, share a one-click win-rate URL.</div></a><a href="../../projects/apple-account-holder-escape-hatch/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">Apple Account Holder Escape Hatch</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Score your App Store Connect succession risk and export a printable Account Holder break-glass </div></a></div></div></section><!-- /vs-pro-footer -->
+
+</body>
+</html>

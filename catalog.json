@@ -1,5 +1,14 @@
 [
   {
+    "slug": "robegild-crawler-hash",
+    "title": "RobeGild",
+    "tagline": "Paste a domain, tick which AI crawlers may read you, get a shareable robots.txt + llms.txt pair in the URL hash.",
+    "product_type": "freemium_daily_utility",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/robegild-crawler-hash/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=robegild-crawler-hash"
+  },
+  {
     "slug": "wicketsalt-ssh-grade",
     "title": "WicketSalt",
     "tagline": "60-second A–F SSH hygiene grade for your lonely VPS — screenshot the badge, dare a peer to beat it.",
