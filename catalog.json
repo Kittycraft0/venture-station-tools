@@ -1,5 +1,14 @@
 [
   {
+    "slug": "honor-headers-chip",
+    "title": "HonorHeaders",
+    "tagline": "A live A–F security-header chip you drop on any indie site—every embed is a powered-by referral back to the studio.",
+    "product_type": "embeddable_growth_widget",
+    "price_usd": 19.0,
+    "tool_url": "https://venture-station.pages.dev/projects/honor-headers-chip/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=honor-headers-chip"
+  },
+  {
     "slug": "burner-dollar-wall",
     "title": "BurnerDollar",
     "tagline": "$1 to keep your real inbox off the next trial form—get a shareable burner badge and a tile on the public mask wall.",
