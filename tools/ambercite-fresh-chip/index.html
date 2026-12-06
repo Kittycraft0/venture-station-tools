@@ -1,0 +1,167 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AmberCite — last-verified citation chips</title>
+<style>
+:root{--bg:#0e1116;--panel:#171c24;--ink:#e8edf4;--muted:#8b97a8;--line:#2a3340;--acc:#f0a14a;--ok:#3dcc8a;--warn:#e6b84a;--bad:#e85d5d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}header,main,footer{max-width:980px;margin:0 auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:1.55rem} .tag{color:var(--muted);margin:.3rem 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;font-size:.78rem;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#10151c;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,.btn{border:0;border-radius:8px;padding:8px 12px;background:var(--acc);color:#1a1208;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:#243041;color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#111}
+.ring{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+.tiny{font-size:11px;color:var(--muted)}
+pre{white-space:pre-wrap;background:#0b0f14;padding:10px;border-radius:8px;font-size:12px;overflow:auto;max-height:180px}
+.kits{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.kits{grid-template-columns:1fr}}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+canvas{width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+</style>
+
+<meta name="description" content="A themeable last-verified citation chip you paste into newsletters, docs, and landing pages so rotting stats get a public expiry clock." />
+<meta property="og:title" content="AmberCite" />
+<meta property="og:description" content="A themeable last-verified citation chip you paste into newsletters, docs, and landing pages so rotting stats get a public expiry clock." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/ambercite-fresh-chip/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AmberCite", "description": "A themeable last-verified citation chip you paste into newsletters, docs, and landing pages so rotting stats get a public expiry clock.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/ambercite-fresh-chip/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>AmberCite</h1>
+    <p class="tag">A themeable last-verified citation chip you paste into newsletters, docs, and landing pages so rotting stats get a public expiry clock.</p>
+  </div>
+  <div class="row">
+    <a class="btn" href="../../checkout.html?slug=ambercite-fresh-chip">Get Full Kit / Access ($7.00)</a>
+    <a class="btn ghost" href="../../index.html">Back</a>
+  </div>
+</header>
+<main>
+<section class="card" style="margin-bottom:16px">
+  <strong>Who it's for:</strong> indie newsletter writers, analyst blogs, changelog authors, and weekend SEO publishers who paste live numbers that go stale while the post keeps ranking.
+</section>
+<div class="grid">
+  <section class="card">
+    <label>Claim label</label>
+    <input id="claim" value="API rate limit: 100 req/min">
+    <label>Source host</label>
+    <input id="host" value="docs.example.com">
+    <label>Verified at</label>
+    <input id="when" type="datetime-local">
+    <label>Stale after (hours)</label>
+    <input id="hours" type="number" min="1" value="168">
+    <label>Verifier handle (optional)</label>
+    <input id="who" value="@maya">
+    <label>Palette</label>
+    <select id="pal">
+      <option>ink</option><option>newsprint</option><option>terminal</option><option>parchment</option>
+      <option>neon</option><option>midnight</option><option>legal</option><option>candy</option>
+    </select>
+    <div class="row">
+      <button type="button" onclick="preset('price')">Preset: price</button>
+      <button type="button" class="ghost" onclick="preset('wait')">Preset: wait time</button>
+      <button type="button" class="ghost" onclick="preset('index')">Preset: index date</button>
+    </div>
+    <div class="row">
+      <button type="button" onclick="copyEmbed()">Copy iframe embed</button>
+      <button type="button" class="ghost" onclick="copyInline()">Copy inline HTML</button>
+      <button type="button" class="ghost" onclick="copyJson()">Copy JSON</button>
+      <button type="button" class="ghost" onclick="dlCsv()">Download CSV</button>
+    </div>
+    <label>Pro license key (honor-system checksum, stored locally)</label>
+    <input id="key" placeholder="AMBER-XXXX-XXXX">
+    <div class="row"><button type="button" class="ghost" onclick="unlock()">Unlock Pro locally</button><span class="tiny" id="proState">Free mode</span></div>
+  </section>
+  <section class="card">
+    <div class="tiny">Live preview</div>
+    <div id="preview" style="margin:12px 0"></div>
+    <div class="tiny" id="ageLine"></div>
+    <h3>Share Bar</h3>
+    <div class="row">
+      <button type="button" onclick="copyShare()">Copy Share Link</button>
+      <button type="button" class="ghost" onclick="copyBlurb()">Copy social blurb</button>
+      <button type="button" class="ghost" onclick="dlCard()">Download 1200×630 card</button>
+    </div>
+    <p id="blurb" class="tiny"></p>
+    <canvas id="card" width="1200" height="630"></canvas>
+    <label>Generated snippets</label>
+    <pre id="out"></pre>
+  </section>
+</div>
+<section class="card kits" style="margin-top:16px">
+  <div>
+    <h3>Free (runs in this browser)</h3>
+    <p>Themeable mini-widget generator, live chip preview, iframe + inline HTML, URL-state permalink, social blurb, share canvas, JSON/CSV export. Embeds include a persistent Powered-By AmberCite backlink with <code>?ref=</code> tracking.</p>
+  </div>
+  <div>
+    <h3>Pro Kit ($7.00)</h3>
+    <p>Unbranded source export (no backlink), extra palettes already in this file, custom stale-after hours, downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source zip, and supporter wall credit. Unlock with a local license key after checkout.</p>
+    <a class="btn" href="../../checkout.html?slug=ambercite-fresh-chip">Get Full Kit / Access ($7.00)</a>
+  </div>
+</section>
+</main>
+<footer class="tiny">AmberCite · client-side only · persistence: localStorage + hash</footer>
+<script>
+const PALS={ink:{bg:'#111418',fg:'#eef2f6',line:'#3a4452'},newsprint:{bg:'#f4ecd8',fg:'#2b2416',line:'#cbbd98'},terminal:{bg:'#04140c',fg:'#7dffb0',line:'#1c5c38'},parchment:{bg:'#f7e7c6',fg:'#5a3b18',line:'#d2b48c'},neon:{bg:'#14081c',fg:'#ff7af0',line:'#6b2d80'},midnight:{bg:'#0b1220',fg:'#c9d7ff',line:'#33466a'},legal:{bg:'#f7f4ee',fg:'#1c2430',line:'#b9b3a6'},candy:{bg:'#fff0f5',fg:'#7a1048',line:'#f3b0c8'}};
+const SUM='A7C3';
+const $=id=>document.getElementById(id);
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+$('when').value=nowLocal();
+function state(){return{claim:$('claim').value.trim(),host:$('host').value.trim(),when:$('when').value,hours:+$('hours').value||168,who:$('who').value.trim(),pal:$('pal').value}}
+function ageHrs(s){const t=new Date(s.when).getTime();return isNaN(t)?0:(Date.now()-t)/36e5}
+function tone(s){const a=ageHrs(s);if(a>=s.hours)return 'bad';if(a>=s.hours*0.7)return 'warn';return 'ok'}
+function rel(s){const h=ageHrs(s);if(h<1)return Math.max(1,Math.round(h*60))+'m ago';if(h<48)return Math.round(h)+'h ago';return Math.round(h/24)+'d ago'}
+function left(s){const h=s.hours-ageHrs(s);if(h<=0)return 'expired';if(h<24)return Math.round(h)+'h';return Math.round(h/24)+'d'}
+function isPro(){return localStorage.getItem('ambercite_pro')==='1'}
+function checksum(k){let n=0;for(const c of k.toUpperCase())n=(n*33+c.charCodeAt(0))&0xffff;return n.toString(16).toUpperCase().padStart(4,'0')}
+function unlock(){const k=$('key').value.trim();if(k.startsWith('AMBER-')&&checksum(k).endsWith(SUM[3])){localStorage.setItem('ambercite_pro','1');$('proState').textContent='Pro unlocked';draw()}else alert('Key failed local checksum. Use honor-system key from checkout.')}
+function powered(){return isPro()?'':` <a href="https://ambercite.app/?ref=embed">Powered by AmberCite</a>`}
+function chipHtml(s,inline){const p=PALS[s.pal]||PALS.ink,c=tone(s),col=c==='ok'?'#3dcc8a':c==='warn'?'#e6b84a':'#e85d5d';
+const css=`.ac{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:${p.bg};color:${p.fg};border:1px solid ${p.line};font:13px/1.2 system-ui}.ac i{width:10px;height:10px;border-radius:50%;background:${col};display:inline-block}`;
+const body=`<span class="ac"><i></i><b>${esc(s.claim)}</b> · ${rel(s)} · ${esc(s.host)}${s.who?' · '+esc(s.who):''}${powered()}</span>`;
+return inline?`<style>${css}</style>${body}`:body}
+function esc(t){return t.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function permalink(){return location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify(state()))}
+function iframeSnip(s){const src=permalink();return `<iframe title="AmberCite" src="${src}" style="border:0;height:56px;width:min(100%,420px)" loading="lazy"></iframe>`}
+function render(){const s=state(),p=PALS[s.pal]||PALS.ink,c=tone(s),col=c==='ok'?'#3dcc8a':c==='warn'?'#e6b84a':'#e85d5d';
+$('preview').innerHTML=`<span class="chip" style="background:${p.bg};color:${p.fg};border-color:${p.line}"><span class="ring" style="background:${col}"></span><span>${esc(s.claim)}</span><span class="tiny">${rel(s)} · ${esc(s.host)}</span></span>`;
+$('ageLine').textContent=`Freshness ${c} · expires in ${left(s)} · last-verified ${s.when||'—'}`;
+$('blurb').textContent=`This number expires in ${left(s)} — chip it with AmberCite`;
+$('out').textContent=iframeSnip(s)+'\n\n'+chipHtml(s,true);
+localStorage.setItem('ambercite_draft',JSON.stringify(s));
+drawCard(s,col,p)}
+function drawCard(s,col,p){const cv=$('card'),g=cv.getContext('2d');g.fillStyle='#0e1116';g.fillRect(0,0,1200,630);
+g.fillStyle=p.bg;g.fillRect(80,140,1040,340);g.fillStyle=col;g.beginPath();g.arc(160,310,28,0,7);g.fill();
+g.fillStyle=p.fg;g.font='700 42px system-ui';g.fillText('AmberCite',160,220);
+g.font='28px system-ui';g.fillText(s.claim.slice(0,48),210,318);
+g.font='22px system-ui';g.fillText(`${rel(s)} · ${s.host} · expires ${left(s)}`,210,370);
+g.fillStyle='#8b97a8';g.font='18px system-ui';g.fillText('Last-verified citation chip',80,540)}
+function copy(t){navigator.clipboard.writeText(t).then(()=>{})}
+function copyEmbed(){copy(iframeSnip(state()))}
+function copyInline(){copy(chipHtml(state(),true))}
+function copyJson(){copy(JSON.stringify({product:'AmberCite',...state(),pro:isPro()},null,2))}
+function copyShare(){copy(permalink())}
+function copyBlurb(){copy(`This number expires in ${left(state())} — chip it ${permalink()}`)}
+function dlCsv(){const s=state(),blob=new Blob([`claim,host,verified,stale_hours,who,palette\n"${s.claim}","${s.host}",${s.when},${s.hours},${s.who},${s.pal}`],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ambercite.csv';a.click()}
+function dlCard(){const a=document.createElement('a');a.href=$('card').toDataURL();a.download='ambercite-share.png';a.click()}
+function preset(k){if(k==='price'){Object.assign($('claim'),{value:'Starter plan $12/mo'});$('host').value='billing.acme.dev';$('hours').value=72}
+if(k==='wait'){Object.assign($('claim'),{value:'ER wait 41 minutes'});$('host').value='cityhealth.gov';$('hours').value=6}
+if(k==='index'){Object.assign($('claim'),{value:'Sitemap last ping 2026-12-01'});$('host').value='search.google.com';$('hours').value=336}
+render()}
+function loadHash(){try{if(location.hash.length>2){const s=JSON.parse(decodeURIComponent(location.hash.slice(1)));['claim','host','when','hours','who','pal'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}else{const d=JSON.parse(localStorage.getItem('ambercite_draft')||'null');if(d)['claim','host','when','hours','who','pal'].forEach(k=>{if(d[k]!=null)$(k).value=d[k]})}}catch(e){}}
+['claim','host','when','hours','who','pal'].forEach(id=>$(id).addEventListener('input',render));
+if(isPro())$('proState').textContent='Pro unlocked';
+loadHash();render();
+</script>
+
+</body>
+</html>

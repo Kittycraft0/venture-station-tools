@@ -1,5 +1,14 @@
 [
   {
+    "slug": "ambercite-fresh-chip",
+    "title": "AmberCite",
+    "tagline": "A themeable last-verified citation chip you paste into newsletters, docs, and landing pages so rotting stats get a public expiry clock.",
+    "product_type": "embeddable_growth_widget",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/ambercite-fresh-chip/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=ambercite-fresh-chip"
+  },
+  {
     "slug": "splitshore-hosting-brief",
     "title": "SplitShore",
     "tagline": "Score your multi-model stack for EU-vs-US AI hosting leakage and print a one-page Article 28 dollar-risk brief.",
