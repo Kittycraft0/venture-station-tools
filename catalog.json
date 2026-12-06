@@ -1,5 +1,14 @@
 [
   {
+    "slug": "oddstoll-hundo-wall",
+    "title": "OddsToll",
+    "tagline": "Pin your hunt on a live $1 encounter wall and walk away with a shareable IV/shiny receipt card.",
+    "product_type": "viral_dollar_ask",
+    "price_usd": 1.0,
+    "tool_url": "https://venture-station.pages.dev/projects/oddstoll-hundo-wall/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=oddstoll-hundo-wall"
+  },
+  {
     "slug": "offerrung-loop-brief",
     "title": "OfferRung",
     "tagline": "Grade your first-engineer hiring loop in 90 seconds—then ship a scoped fixer brief.",

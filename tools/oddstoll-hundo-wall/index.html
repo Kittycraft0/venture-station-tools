@@ -1,0 +1,233 @@
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>OddsToll — Pin your hunt on a live $1 encounter wall</title>
+<style>
+:root{--bg:#07060e;--ink:#e8f6ff;--muted:#8aa3b8;--neon:#39ffc6;--gold:#ffd36a;--pink:#ff4fd8;--card:#12101c;--line:#2a2740}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,sans-serif}
+a{color:var(--neon)}header{padding:28px 20px 12px;text-align:center}
+h1{margin:0;letter-spacing:.08em;font-size:2.1rem;text-shadow:0 0 18px #39ffc688}
+.tag{color:var(--muted);max-width:640px;margin:8px auto 0}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.grid2{display:grid;gap:16px;grid-template-columns:1.2fr .8fr}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#161326,#0e0c16);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 0 0 1px #39ffc622,0 12px 40px #0008}
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b0914;padding:8px 0;color:var(--gold)}
+.ticker span{display:inline-block;padding-left:100%;animation:t 22s linear infinite}
+@keyframes t{to{transform:translateX(-100%)}}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.stat{flex:1;min-width:140px;background:#10101a;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.4rem;color:var(--neon)}
+label{display:block;margin:8px 0 4px;color:var(--muted);font-size:12px}
+input,select,button,textarea{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#0c0b14;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{width:auto;background:#19162a;cursor:pointer}
+.chips button.on{background:#1d3a32;border-color:var(--neon);color:var(--neon)}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.wall{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;aspect-ratio:24/16}
+.cell{background:#1a1830;border-radius:2px;aspect-ratio:1;cursor:pointer}
+.cell.paid{background:var(--neon);box-shadow:0 0 8px #39ffc6}
+.cell.gold{background:var(--gold);box-shadow:0 0 8px #ffd36a}
+.tip{position:absolute;background:#111;border:1px solid var(--gold);padding:8px;border-radius:8px;font-size:12px;pointer-events:none;display:none;z-index:5}
+canvas{width:100%;background:#fff;border-radius:8px}
+.ticket{background:repeating-linear-gradient(90deg,#1a1528 0 12px,#221c36 12px 24px);border:2px dashed #ffd36a66;padding:12px;border-radius:8px}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.share button,.cta{width:auto;cursor:pointer;background:var(--neon);color:#04140f;font-weight:700;border:0}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);width:auto;cursor:pointer}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.kit{grid-template-columns:1fr}}
+.kit div{background:#0d0c16;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kit h3{margin:0 0 6px}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px}
+.verified{font-size:12px;color:var(--gold)}
+pre{white-space:pre-wrap;background:#0a0912;padding:8px;border-radius:8px;font-size:12px}
+</style>
+
+<meta name="description" content="Pin your hunt on a live $1 encounter wall and walk away with a shareable IV/shiny receipt card." />
+<meta property="og:title" content="OddsToll" />
+<meta property="og:description" content="Pin your hunt on a live $1 encounter wall and walk away with a shareable IV/shiny receipt card." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/oddstoll-hundo-wall/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OddsToll", "description": "Pin your hunt on a live $1 encounter wall and walk away with a shareable IV/shiny receipt card.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/oddstoll-hundo-wall/index.html", "offers": {"@type": "Offer", "price": "1.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+<h1>ODDSTOLL</h1>
+<p class="tag">Pin your hunt on a live $1 encounter wall and walk away with a shareable IV/shiny receipt card.</p>
+<nav>
+<a class="cta" href="../../checkout.html?slug=oddstoll-hundo-wall">Claim Your $1.00 Spot / Unlock</a>
+<a class="ghost" href="../../index.html">← Back</a>
+</nav>
+</header>
+<div class="ticker"><span id="ticker">Latest mints load here · OddsToll $1 impulse mint · night-raid neon wall</span></div>
+<div class="wrap">
+<div class="stats">
+<div class="stat"><b id="usd">$0</b>encounters paid for ($)</div>
+<div class="stat"><b id="enc">0</b>total encounters pledged</div>
+<div class="stat"><b id="slots">0/384</b>wall pixels claimed</div>
+</div>
+<div class="grid2">
+<section class="card">
+<h2>24×16 public encounter wall</h2>
+<p class="verified" id="verified">Verified badges: offline seed</p>
+<div style="position:relative">
+<div class="wall" id="wall"></div>
+<div class="tip" id="tip"></div>
+</div>
+</section>
+<section class="card">
+<h2>$1 impulse mint</h2>
+<label>Trainer handle</label>
+<input id="handle" placeholder="@shinyhunter" value="@raidposter"/>
+<label>Species search</label>
+<input id="species" list="dex" placeholder="Type a species" value="Rayquaza"/>
+<datalist id="dex"></datalist>
+<label>Hunt method</label>
+<div class="chips" id="methods"></div>
+<label>Encounter count</label>
+<div class="row"><button class="ghost" id="minus" type="button">−</button><input id="encounters" type="number" min="1" value="4096"/><button class="ghost" id="plus" type="button">+</button></div>
+<label>IV% <span id="ivl">31</span></label>
+<input id="iv" type="range" min="0" max="100" value="31"/>
+<label>Slot</label>
+<select id="slot"><option value="std">$1 standard pixel</option><option value="gold">$3 gold 100%/shiny highlight</option></select>
+<button class="cta" id="mint" type="button">Mint local unlock + drop pixel</button>
+</section>
+</div>
+<div class="grid2" style="margin-top:16px">
+<section class="card ticket">
+<h2>Receipt card</h2>
+<canvas id="cv" width="720" height="420"></canvas>
+<div class="share">
+<button type="button" id="copyLink">Copy Share Link</button>
+<button class="ghost" type="button" id="copyBlurb">Copy Reel/TikTok/X blurb</button>
+<button class="ghost" type="button" id="exportJson">Download JSON</button>
+<button class="ghost" type="button" id="exportMd">Download Markdown</button>
+<button class="ghost" type="button" id="exportCsv">Download CSV</button>
+</div>
+<textarea id="blurb" rows="3"></textarea>
+<label>Embed snippet (stream overlay)</label>
+<pre id="embed"></pre>
+</section>
+<section class="card">
+<h2>Free vs. Pro Kit</h2>
+<div class="kit">
+<div>
+<h3>Free in the browser</h3>
+<p>Pixel wall, mint form, live $ and encounter totals, canvas receipt, hash-state share links, overlay snippet, JSON/MD/CSV export of local pledges. Payment is stubbed as a local unlock.</p>
+</div>
+<div>
+<h3>Paid Pro Kit unlocks</h3>
+<p>Downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source, and supporter wall credit on the verified $1 encounter grid.</p>
+<p><a class="cta" href="../../checkout.html?slug=oddstoll-hundo-wall">Claim Your $1.00 Spot / Unlock</a></p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+const SPECIES=["Rayquaza","Mewtwo","Giratina","Palkia","Dialga","Lugia","Ho-Oh","Groudon","Kyogre","Charizard","Gengar","Dragonite","Lucario","Garchomp","Tyranitar","Metagross","Salamence","Eevee","Pikachu","Snorlax","Absol","Beldum","Riolu","Larvitar","Dratini"];
+const METHODS=["eggs","outbreaks","raids","Masuda","GO research"];
+const KEY="oddstoll-pledges";
+const W=24,H=16;
+const $=id=>document.getElementById(id);
+const dex=$("dex"); SPECIES.forEach(s=>{const o=document.createElement("option");o.value=s;dex.appendChild(o);});
+const chips=$("methods"); let method="raids";
+METHODS.forEach(m=>{const b=document.createElement("button");b.type="button";b.textContent=m;b.onclick=()=>{method=m; [...chips.children].forEach(x=>x.classList.toggle("on",x.textContent===m)); draw();}; if(m==="raids")b.classList.add("on"); chips.appendChild(b);});
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+function save(p){localStorage.setItem(KEY,JSON.stringify(p))}
+function seed(){if(load().length)return; const s=[{handle:"@lumi",species:"Rayquaza",method:"raids",encounters:812,iv:98,slot:"gold",ts:Date.now()-864e5},{handle:"@dexbot",species:"Beldum",method:"Masuda",encounters:1240,iv:31,slot:"std",ts:Date.now()-4e6},{handle:"@go",species:"Gengar",method:"GO research",encounters:4096,iv:100,slot:"gold",ts:Date.now()-9e5}]; save(s)}
+function rid(p){return "OT-"+Math.abs(hash(p.handle+p.species+p.ts)).toString(16).slice(0,8).toUpperCase()}
+function hash(str){let h=2166136261; for(let i=0;i<str.length;i++){h^=str.charCodeAt(i); h=Math.imul(h,16777619)} return h>>>0}
+function odds(m){return m==="Masuda"?"~1/683":m==="outbreaks"?"boosted":m==="GO research"?"research":m==="eggs"?"hatch":"raid ~1/20"}
+function current(){return {handle:$("handle").value.trim()||"@hunter",species:$("species").value.trim()||"Mewtwo",method,encounters:+$("encounters").value||1,iv:+$("iv").value,slot:$("slot").value,ts:Date.now()}}
+function renderWall(list){
+  const wall=$("wall"); wall.innerHTML="";
+  for(let i=0;i<W*H;i++){
+    const c=document.createElement("div"); c.className="cell";
+    const p=list[i];
+    if(p){c.classList.add(p.slot==="gold"?"gold":"paid"); c.onmouseenter=e=>{const t=$("tip"); t.style.display="block"; t.style.left=e.pageX-wall.getBoundingClientRect().left-window.scrollX+12+"px"; t.style.top="8px"; t.textContent=`${p.handle} · ${p.species} · ${p.encounters} enc · IV ${p.iv}% · ${rid(p)}`;}; c.onmouseleave=()=>$("tip").style.display="none";}
+    wall.appendChild(c);
+  }
+}
+function totals(list){
+  const usd=list.reduce((a,p)=>a+(p.slot==="gold"?3:1),0);
+  const enc=list.reduce((a,p)=>a+(+p.encounters||0),0);
+  $("usd").textContent="$"+usd; $("enc").textContent=enc.toLocaleString(); $("slots").textContent=list.length+"/"+ (W*H);
+  $("ticker").textContent=list.slice().reverse().map(p=>`${p.handle} minted ${p.species} ×${p.encounters} (${p.method})`).join("  ·  ")||"Be the first mint on OddsToll";
+}
+function qr(ctx,x,y,s,text){
+  const n=21, cell=s/n; let h=hash(text);
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++){
+    const on=((h>>>((r*n+c)%31))&1)|| r<3||c<3||r>n-4||c>n-4|| (r<8&&c<8);
+    ctx.fillStyle=on?"#111":"#fff"; ctx.fillRect(x+c*cell,y+r*cell,cell,cell);
+  }
+  ctx.strokeStyle="#111"; ctx.strokeRect(x,y,s,s);
+}
+function draw(p){
+  p=p||current();
+  $("ivl").textContent=p.iv;
+  const c=$("cv"), ctx=c.getContext("2d");
+  ctx.fillStyle="#f7f1e3"; ctx.fillRect(0,0,720,420);
+  ctx.fillStyle="#1a1030"; ctx.fillRect(0,0,18,420); ctx.fillRect(702,0,18,420);
+  ctx.setLineDash([8,6]); ctx.strokeStyle="#c9a227"; ctx.strokeRect(32,24,656,372);
+  ctx.setLineDash([]); ctx.fillStyle="#1a1030"; ctx.font="700 28px system-ui"; ctx.fillText("ODDSTOLL RECEIPT",48,70);
+  ctx.font="14px system-ui"; ctx.fillText("night-raid neon · $1 encounter wall",48,94);
+  ctx.font="700 42px system-ui"; ctx.fillText(p.species,48,150);
+  ctx.font="20px system-ui"; ctx.fillText(p.handle+" · "+p.method+" · "+odds(p.method),48,186);
+  ctx.fillText(p.encounters.toLocaleString()+" encounters · IV "+p.iv+"%",48,220);
+  ctx.fillText("Receipt "+rid(p),48,254);
+  ctx.fillText(p.slot==="gold"?"GOLD SLOT · 100%/shiny highlight":"$1 STANDARD PIXEL",48,288);
+  ctx.fillText(new Date(p.ts).toISOString(),48,322);
+  glyph(ctx,560,90,p.species); qr(ctx,540,250,120,location.href.split("#")[0]+"#"+encodeURIComponent(JSON.stringify({h:p.handle,s:p.species,m:p.method,e:p.encounters,i:p.iv,k:p.slot,t:p.ts})));
+  $("blurb").value=`asking 10M hunters for $1 so this living dex finishes — I just pinned ${p.species} at ${p.encounters} ${p.method} encounters (IV ${p.iv}%) on OddsToll. Receipt ${rid(p)}. Copy the grind.`;
+  $("embed").textContent=`<iframe src="${location.href.split('#')[0]}#${encodeURIComponent(JSON.stringify({h:p.handle,s:p.species,m:p.method,e:p.encounters,i:p.iv,k:p.slot,t:p.ts}))}" width="360" height="220" style="border:0;background:#07060e"></iframe>`;
+}
+function glyph(ctx,x,y,name){
+  ctx.save(); ctx.translate(x,y);
+  ctx.fillStyle="#39ffc6"; ctx.beginPath(); ctx.arc(50,50,46,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#1a1030"; ctx.font="700 18px system-ui"; ctx.textAlign="center"; ctx.fillText(name.slice(0,3).toUpperCase(),50,58);
+  ctx.restore();
+}
+function refresh(){const list=load(); renderWall(list); totals(list); draw();}
+$("iv").oninput=()=>draw(); $("encounters").oninput=()=>draw(); $("species").oninput=()=>draw(); $("handle").oninput=()=>draw(); $("slot").onchange=()=>draw();
+$("minus").onclick=()=>{$("encounters").value=Math.max(1,(+$("encounters").value||1)-64); draw();};
+$("plus").onclick=()=>{$("encounters").value=(+$("encounters").value||1)+64; draw();};
+$("mint").onclick=()=>{const p=current(); const list=load(); if(list.length>=W*H){alert("Wall full — Pro Kit waitlist via checkout."); return;} list.push(p); save(list); location.hash=encodeURIComponent(JSON.stringify({h:p.handle,s:p.species,m:p.method,e:p.encounters,i:p.iv,k:p.slot,t:p.ts})); refresh();};
+function shareURL(){const p=current(); return location.href.split("#")[0]+"#"+encodeURIComponent(JSON.stringify({h:p.handle,s:p.species,m:p.method,e:p.encounters,i:p.iv,k:p.slot,t:p.ts}))}
+$("copyLink").onclick=()=>navigator.clipboard.writeText(shareURL());
+$("copyBlurb").onclick=()=>navigator.clipboard.writeText($("blurb").value+" "+shareURL());
+function dl(name,text,type){const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click();}
+$("exportJson").onclick=()=>dl("oddstoll-pledges.json",JSON.stringify(load(),null,2),"application/json");
+$("exportMd").onclick=()=>dl("oddstoll-playbook.md","# OddsToll pledges\n\n"+load().map(p=>`- ${p.handle} ${p.species} ${p.encounters} ${p.method} IV${p.iv}% ${rid(p)}`).join("\n"),"text/markdown");
+$("exportCsv").onclick=()=>dl("oddstoll.csv","handle,species,method,encounters,iv,slot,ts,id\n"+load().map(p=>[p.handle,p.species,p.method,p.encounters,p.iv,p.slot,p.ts,rid(p)].join(",")).join("\n"),"text/csv");
+function hydrate(){
+  if(!location.hash.slice(1))return;
+  try{
+    const o=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    $("handle").value=o.h||""; $("species").value=o.s||""; method=o.m||"raids";
+    [...chips.children].forEach(x=>x.classList.toggle("on",x.textContent===method));
+    $("encounters").value=o.e||1; $("iv").value=o.i||0; $("slot").value=o.k||"std";
+    draw({handle:o.h,species:o.s,method,encounters:+o.e,iv:+o.i,slot:o.k,ts:o.t||Date.now()});
+  }catch(e){}
+}
+async function fetchWall(){
+  if(location.protocol==="file:") return;
+  try{
+    const r=await fetch("/api/wall?slug=oddstoll-hundo-wall");
+    if(!r.ok) throw 0;
+    const data=await r.json();
+    const remote=(data.pledges||data||[]).map(p=>({handle:p.handle,species:p.species,method:p.method,encounters:p.encounters,iv:p.iv,slot:p.slot||"std",ts:p.ts||Date.now()}));
+    if(remote.length){ const local=load(); const merged=[...remote,...local.filter(l=>!remote.some(x=>x.handle===l.handle&&x.ts===l.ts))]; save(merged); $("verified").textContent="Verified badges: live /api/wall"; refresh(); }
+  }catch(e){ $("verified").textContent="Verified badges: offline fallback"; }
+}
+seed(); refresh(); hydrate(); fetchWall();
+</script>
+
+<section id="vs-pro-footer" style="max-width:960px;margin:28px auto 32px;padding:18px;background:#131a26;border:1px solid #233044;border-radius:12px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px"><div style="max-width:600px"><div style="font-size:12px;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Offline Pro Kit &middot; oddstoll-hundo-wall-pro-kit.zip ($1.00)</div><h3 style="margin:4px 0 6px;font-size:18px">Take OddsToll Offline + Automate Your Team Workflow</h3><ul style="margin:0;padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.55"><li><code>oddstoll-hundo-wall-offline.html</code> &mdash; standalone single-file white-label bundle (runs air-gapped)</li><li><code>presets.json</code> &mdash; 3 calibrated JSON presets mapped to interactive controls</li><li><code>automate.mjs</code> &mdash; zero-dependency Node CLI script for repeatable runs</li><li><code>playbook.md</code> &mdash; operator runbook &amp; internal team reuse license</li></ul></div><div style="display:flex;flex-direction:column;gap:8px;min-width:210px"><a href="../../checkout.html?slug=oddstoll-hundo-wall" data-vs-track="click" style="display:inline-block;text-align:center;padding:10px 14px;border-radius:8px;background:#38bdf8;color:#04121d;font-weight:700;text-decoration:none;font-size:13px">Unlock Pro Kit .zip ($1.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" data-vs-track="click" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600">Support on Ko-fi</a></div></div><div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">More Free Browser Tools</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a href="../../projects/camelot-pact-wall/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">CamelotPact</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Pin a $2 harmonic-honesty badge: you will never send a track without key, BPM, and loudness.</div></a><a href="../../projects/flavor-bumper-wall/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">FlavorBumper</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">A $2 OSS bumper sticker on a live public wall—pick a climate, brag the repo, share the receipt.</div></a><a href="../../projects/burner-dollar-wall/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">BurnerDollar</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">$1 to keep your real inbox off the next trial form—get a shareable burner badge and a tile on t</div></a></div></div></section><!-- /vs-pro-footer -->
+
+</body>
+</html>
