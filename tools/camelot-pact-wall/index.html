@@ -1,0 +1,368 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CamelotPact — Pin a $2 harmonic-honesty badge</title>
+<style>
+:root{--bg:#0b0d12;--card:#141821;--ink:#eef2ff;--mute:#93a0b8;--gold:#f4c95d;--cyan:#5eead4;--line:#243044}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#1b2438,var(--bg));color:var(--ink)}
+a{color:var(--cyan)}header,main,footer{max-width:1080px;margin:auto;padding:20px}
+.hero{display:grid;gap:18px;grid-template-columns:1.1fr .9fr}
+h1{margin:0 0 6px;font-size:clamp(28px,4vw,42px)}
+.tag{color:var(--gold);margin:0 0 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 4px}
+input,select,button,textarea{font:inherit;border-radius:10px;border:1px solid var(--line);background:#0f1420;color:var(--ink);padding:9px 10px}
+button{cursor:pointer}button.gold{background:var(--gold);color:#1a1404;font-weight:700;border:0}
+button.ghost{background:transparent;color:var(--ink)}
+.wheel{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.wedge{padding:8px 0;text-align:center;border-radius:9px;border:1px solid #2c3a55;background:#101623}
+.wedge.on{background:#1e3a2f;border-color:var(--cyan);color:var(--cyan);font-weight:700}
+.meter{height:10px;background:#0c111b;border-radius:99px;overflow:hidden}
+.meter>i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,var(--gold),#ef4444);width:62%}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.tile{background:#101623;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+.tile.feat{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price{font-size:28px;color:var(--gold);margin:6px 0}
+canvas{width:100%;max-width:420px;background:#0c111b;border-radius:12px;border:1px solid var(--line)}
+.counter{font-size:22px;color:var(--cyan)}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:800px){.hero,.kit{grid-template-columns:1fr}}
+</style>
+<meta name="description" content="Pin a $2 harmonic-honesty badge: you will never send a track without key, BPM, and loudness." />
+<meta property="og:title" content="CamelotPact" />
+<meta property="og:description" content="Pin a $2 harmonic-honesty badge: you will never send a track without key, BPM, and loudness." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/camelot-pact-wall/index.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CamelotPact","description":"Pin a $2 harmonic-honesty badge: you will never send a track without key, BPM, and loudness.","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://venture-station.pages.dev/projects/camelot-pact-wall/index.html","offers":{"@type":"Offer","price":"2.00","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<div id="vs-studio-bar" style="position:sticky;top:0;z-index:9999;background:#0b1220;border-bottom:1px solid #1e293b;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;align-items:center;gap:10px;font-size:13px"><a href="../../index.html" style="color:#38bdf8;font-weight:700;text-decoration:none">&larr; VentureStation</a><span style="color:#94a3b8">Free client-side tool &middot; Zero login</span></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a href="../../checkout.html?slug=camelot-pact-wall" style="color:#04121d;background:#38bdf8;padding:4px 11px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:700">Offline Pro Kit .zip ($2.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" style="color:#e2e8f0;background:#1e293b;border:1px solid #334155;padding:4px 10px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:600">Support on Ko-fi</a></div></div>
+
+<header>
+  <a href="../../index.html">← Back to catalog</a>
+  <h1>CamelotPact</h1>
+  <p class="tag">Pin a $2 harmonic-honesty badge: you will never send a track without key, BPM, and loudness.</p>
+  <p class="counter" id="count">0 DJs refuse untagged drops</p>
+</header>
+<main>
+<section class="hero">
+  <div class="panel">
+    <label>DJ name</label>
+    <input id="name" value="Nightshift Nora" maxlength="32">
+    <label>Camelot wheel</label>
+    <div class="wheel" id="wheel"></div>
+    <label>BPM <span id="bpmv">128</span></label>
+    <input id="bpm" type="range" min="70" max="180" value="128">
+    <label>LUFS (mock meter) <span id="lufsv">-9.0</span></label>
+    <input id="lufs" type="range" min="-18" max="-6" step="0.1" value="-9">
+    <div class="meter"><i id="bar"></i></div>
+    <label>Presets</label>
+    <div class="row">
+      <button class="ghost" data-p="8A,128,-9">House 8A 128</button>
+      <button class="ghost" data-p="5A,174,-8">DNB 5A 174</button>
+      <button class="ghost" data-p="11B,140,-10">Techno 11B 140</button>
+    </div>
+    <label>Pact ID</label>
+    <input id="pid" readonly>
+  </div>
+  <div class="panel">
+    <p>Live brag card</p>
+    <canvas id="card" width="840" height="480"></canvas>
+    <div class="share">
+      <button class="gold" id="copyLink">Copy Share Link</button>
+      <button class="ghost" id="copyBlurb">Copy Reels/TikTok/X blurb</button>
+      <button class="ghost" id="dlPng">Download card PNG</button>
+      <button class="ghost" id="expJson">Export JSON</button>
+      <button class="ghost" id="expMd">Export Markdown</button>
+      <button class="ghost" id="expCsv">Export CSV</button>
+    </div>
+    <textarea id="blurb" rows="3" readonly></textarea>
+    <p>Embed badge</p>
+    <textarea id="embed" rows="2" readonly></textarea>
+    <p class="price">$2.00</p>
+    <a href="../../checkout.html?slug=camelot-pact-wall"><button class="gold">Claim Your $2.00 Spot / Unlock</button></a>
+    <p style="color:var(--mute);font-size:12px;margin:8px 0 0">Optional $3 next-set challenge bumps you to the featured row (same Stripe Payment Link overlay).</p>
+  </div>
+</section>
+<section class="panel" style="margin-top:16px">
+  <h3>Free vs. Pro Kit</h3>
+  <div class="kit">
+    <div>
+      <strong>Free in the browser</strong>
+      <p>Camelot wheel, BPM slider, LUFS mock meter, live canvas card, hash-encoded share URL, localStorage masonry wall, paste-JSON import, JSON/Markdown/CSV copy-export, embed snippet.</p>
+    </div>
+    <div>
+      <strong>Pro Kit</strong>
+      <p>Offline HTML, printable badge sheet, Ableton/Serato key-tag checklist, CSV of 24 Camelot neighbors, and a next-set challenge card.</p>
+    </div>
+  </div>
+</section>
+<section class="panel" style="margin-top:16px">
+  <h3>Honesty wall</h3>
+  <div class="row">
+    <button class="gold" id="pin">Pin this pact</button>
+    <button class="ghost" id="imp">Import JSON</button>
+  </div>
+  <textarea id="importBox" rows="2" placeholder='{"name":"DJ","key":"8A","bpm":128,"lufs":-9}'></textarea>
+  <div class="wall" id="wall"></div>
+</section>
+</main>
+<footer>CamelotPact — client-side only. Key, BPM, and loudness stay in this browser unless you copy a share link.</footer>
+<script>
+(function () {
+  var KEYS = [];
+  var i;
+  for (i = 1; i <= 12; i++) {
+    KEYS.push(i + "A");
+    KEYS.push(i + "B");
+  }
+  var state = { name: "Nightshift Nora", key: "8A", bpm: 128, lufs: -9, featured: false };
+  var STORE = "camelot-pact-wall-v1";
+
+  function $(id) { return document.getElementById(id); }
+
+  function hashId(s) {
+    var h = 2166136261;
+    var j;
+    for (j = 0; j < s.length; j++) {
+      h ^= s.charCodeAt(j);
+      h = Math.imul(h, 16777619);
+    }
+    return ("00000000" + (h >>> 0).toString(16)).slice(-8);
+  }
+
+  function pact() {
+    return {
+      name: state.name.trim() || "Anonymous DJ",
+      key: state.key,
+      bpm: Number(state.bpm),
+      lufs: Number(state.lufs),
+      featured: !!state.featured
+    };
+  }
+
+  function pidOf(p) {
+    return "CP-" + hashId([p.name, p.key, p.bpm, p.lufs].join("|")).toUpperCase();
+  }
+
+  function encodeShare(p) {
+    try {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function decodeShare(raw) {
+    try {
+      var b64 = String(raw).replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      return JSON.parse(decodeURIComponent(escape(atob(b64))));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function loadWall() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveWall(list) {
+    localStorage.setItem(STORE, JSON.stringify(list));
+  }
+
+  function renderWheel() {
+    var el = $("wheel");
+    el.innerHTML = "";
+    KEYS.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "wedge" + (k === state.key ? " on" : "");
+      b.textContent = k;
+      b.addEventListener("click", function () {
+        state.key = k;
+        sync();
+      });
+      el.appendChild(b);
+    });
+  }
+
+  function drawCard() {
+    var c = $("card");
+    var ctx = c.getContext("2d");
+    var p = pact();
+    ctx.fillStyle = "#0c111b";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = "#f4c95d";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(16, 16, c.width - 32, c.height - 32);
+    ctx.fillStyle = "#f4c95d";
+    ctx.font = "bold 36px Segoe UI, sans-serif";
+    ctx.fillText("CamelotPact", 40, 80);
+    ctx.fillStyle = "#eef2ff";
+    ctx.font = "28px Segoe UI, sans-serif";
+    ctx.fillText(p.name, 40, 140);
+    ctx.fillStyle = "#5eead4";
+    ctx.font = "bold 64px Segoe UI, sans-serif";
+    ctx.fillText(p.key + "  ·  " + p.bpm + " BPM", 40, 240);
+    ctx.fillStyle = "#93a0b8";
+    ctx.font = "28px Segoe UI, sans-serif";
+    ctx.fillText("LUFS  " + Number(p.lufs).toFixed(1), 40, 310);
+    ctx.fillStyle = "#f4c95d";
+    ctx.font = "20px Segoe UI, sans-serif";
+    ctx.fillText(pidOf(p), 40, 420);
+    ctx.fillText("never send untagged", 500, 420);
+  }
+
+  function shareUrl() {
+    var p = pact();
+    return location.href.split("#")[0] + "#p=" + encodeShare(p);
+  }
+
+  function blurbText() {
+    var p = pact();
+    return p.name + " pins Camelot " + p.key + " @ " + p.bpm + " BPM / " + Number(p.lufs).toFixed(1) + " LUFS. Harmonic honesty. " + shareUrl();
+  }
+
+  function embedText() {
+    var p = pact();
+    return '<a href="' + shareUrl() + '">' + p.name + " · " + p.key + " · " + p.bpm + " BPM</a>";
+  }
+
+  function renderWall() {
+    var list = loadWall();
+    var wall = $("wall");
+    wall.innerHTML = "";
+    list.slice().reverse().forEach(function (item) {
+      var d = document.createElement("div");
+      d.className = "tile" + (item.featured ? " feat" : "");
+      d.textContent = item.name + " · " + item.key + " · " + item.bpm + " · " + Number(item.lufs).toFixed(1) + " LUFS";
+      wall.appendChild(d);
+    });
+    $("count").textContent = list.length + " DJs refuse untagged drops";
+  }
+
+  function sync() {
+    $("name").value = state.name;
+    $("bpm").value = String(state.bpm);
+    $("bpmv").textContent = String(state.bpm);
+    $("lufs").value = String(state.lufs);
+    $("lufsv").textContent = Number(state.lufs).toFixed(1);
+    var pct = ((Number(state.lufs) + 18) / 12) * 100;
+    $("bar").style.width = Math.max(4, Math.min(100, pct)) + "%";
+    $("pid").value = pidOf(pact());
+    $("blurb").value = blurbText();
+    $("embed").value = embedText();
+    renderWheel();
+    drawCard();
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+    } else {
+      var t = document.createElement("textarea");
+      t.value = text;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      document.body.removeChild(t);
+    }
+  }
+
+  $("name").addEventListener("input", function () {
+    state.name = $("name").value;
+    sync();
+  });
+  $("bpm").addEventListener("input", function () {
+    state.bpm = Number($("bpm").value);
+    sync();
+  });
+  $("lufs").addEventListener("input", function () {
+    state.lufs = Number($("lufs").value);
+    sync();
+  });
+
+  document.querySelectorAll("[data-p]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var parts = btn.getAttribute("data-p").split(",");
+      state.key = parts[0];
+      state.bpm = Number(parts[1]);
+      state.lufs = Number(parts[2]);
+      sync();
+    });
+  });
+
+  $("copyLink").addEventListener("click", function () { copy(shareUrl()); });
+  $("copyBlurb").addEventListener("click", function () { copy(blurbText()); });
+  $("dlPng").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = $("card").toDataURL("image/png");
+    a.download = "camelot-pact.png";
+    a.click();
+  });
+  $("expJson").addEventListener("click", function () { copy(JSON.stringify(pact(), null, 2)); });
+  $("expMd").addEventListener("click", function () {
+    var p = pact();
+    copy("# CamelotPact\n\n- Name: " + p.name + "\n- Key: " + p.key + "\n- BPM: " + p.bpm + "\n- LUFS: " + Number(p.lufs).toFixed(1) + "\n- ID: " + pidOf(p) + "\n");
+  });
+  $("expCsv").addEventListener("click", function () {
+    var p = pact();
+    copy("name,key,bpm,lufs,id\n" + [p.name, p.key, p.bpm, p.lufs, pidOf(p)].join(",") + "\n");
+  });
+
+  $("pin").addEventListener("click", function () {
+    var list = loadWall();
+    var p = pact();
+    p.id = pidOf(p);
+    list.push(p);
+    saveWall(list);
+    renderWall();
+  });
+
+  $("imp").addEventListener("click", function () {
+    try {
+      var obj = JSON.parse($("importBox").value);
+      if (obj.name) state.name = String(obj.name);
+      if (obj.key) state.key = String(obj.key);
+      if (obj.bpm != null) state.bpm = Number(obj.bpm);
+      if (obj.lufs != null) state.lufs = Number(obj.lufs);
+      sync();
+      var list = loadWall();
+      obj.id = pidOf(pact());
+      list.push(obj);
+      saveWall(list);
+      renderWall();
+    } catch (e) {
+      $("importBox").value = "Invalid JSON";
+    }
+  });
+
+  var hash = location.hash.replace(/^#/, "");
+  if (hash.indexOf("p=") === 0) {
+    var decoded = decodeShare(hash.slice(2));
+    if (decoded) {
+      if (decoded.name) state.name = String(decoded.name);
+      if (decoded.key) state.key = String(decoded.key);
+      if (decoded.bpm != null) state.bpm = Number(decoded.bpm);
+      if (decoded.lufs != null) state.lufs = Number(decoded.lufs);
+    }
+  }
+
+  sync();
+  renderWall();
+})();
+</script>
+
+</body>
+</html>

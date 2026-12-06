@@ -1,5 +1,14 @@
 [
   {
+    "slug": "camelot-pact-wall",
+    "title": "CamelotPact",
+    "tagline": "Pin a $2 harmonic-honesty badge: you will never send a track without key, BPM, and loudness.",
+    "product_type": "viral_dollar_ask",
+    "price_usd": 2.0,
+    "tool_url": "https://venture-station.pages.dev/projects/camelot-pact-wall/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=camelot-pact-wall"
+  },
+  {
     "slug": "quayrows-csv-landings",
     "title": "QuayRows",
     "tagline": "Filter which nightly CSV landings still import clean — then share the shortlist URL.",
