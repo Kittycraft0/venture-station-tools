@@ -1,5 +1,14 @@
 [
   {
+    "slug": "splitshore-hosting-brief",
+    "title": "SplitShore",
+    "tagline": "Score your multi-model stack for EU-vs-US AI hosting leakage and print a one-page Article 28 dollar-risk brief.",
+    "product_type": "b2b_roi_audit_kit",
+    "price_usd": 12.0,
+    "tool_url": "https://venture-station.pages.dev/projects/splitshore-hosting-brief/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=splitshore-hosting-brief"
+  },
+  {
     "slug": "skeinlatch-retry-hash",
     "title": "SkeinLatch",
     "tagline": "Encode retry, jitter, and dead-letter policy into a one-click URL your teammate can open pre-filled.",
