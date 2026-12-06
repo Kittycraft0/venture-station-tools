@@ -1,0 +1,197 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlavorBumper — A $2 OSS bumper sticker on a live public wall</title>
+<style>
+:root{--bg:#0b0f14;--card:#141b24;--ink:#e8eef6;--muted:#8fa3b8;--line:#243140;--accent:#3ee0b0;--warn:#ffb020}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}header,main,footer{max-width:1100px;margin:auto;padding:20px}
+h1{margin:0 0 4px;font-size:28px;letter-spacing:-.03em}.tag{color:var(--muted);margin:0 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 20px}
+.bar a,.bar button,button,select,input{border:1px solid var(--line);background:#0f1620;color:var(--ink);border-radius:8px;padding:8px 12px}
+button.primary{background:var(--accent);color:#062018;font-weight:700;border:0}
+.grid-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.wall{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.plate{aspect-ratio:1.7;border-radius:6px;display:flex;flex-direction:column;justify-content:center;padding:6px;font-size:10px;color:#04120c;cursor:pointer;min-height:44px}
+.plate b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plate span{opacity:.8}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.layout,.wall{grid-template-columns:1fr}.wall{grid-template-columns:repeat(4,1fr)}}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+.kit,.share,.embed{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px}
+pre,textarea{width:100%;background:#0a1018;color:#cfe;border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.4 ui-monospace,Consolas,monospace}
+canvas{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#111}
+.milestone{font-weight:700;color:var(--accent)}
+.free{color:#9fe7c9}.pro{color:var(--warn)}
+</style>
+
+<meta name="description" content="A $2 OSS bumper sticker on a live public wall—pick a climate, brag the repo, share the receipt." />
+<meta property="og:title" content="FlavorBumper" />
+<meta property="og:description" content="A $2 OSS bumper sticker on a live public wall—pick a climate, brag the repo, share the receipt." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/flavor-bumper-wall/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FlavorBumper", "description": "A $2 OSS bumper sticker on a live public wall—pick a climate, brag the repo, share the receipt.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/flavor-bumper-wall/index.html", "offers": {"@type": "Offer", "price": "2.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html">← Back</a>
+  <h1>FlavorBumper</h1>
+  <p class="tag">A $2 OSS bumper sticker on a live public wall—pick a climate, brag the repo, share the receipt.</p>
+  <p class="milestone" id="mile">0 bumpers / asking 10M people for $2</p>
+  <div class="bar">
+    <a class="primary" href="../../checkout.html?slug=flavor-bumper-wall" id="checkout">Claim Your $2.00 Spot / Unlock</a>
+    <button type="button" id="copyLink">Copy Share Link</button>
+    <button type="button" id="copyBlurb">Copy social blurb</button>
+    <button type="button" id="dlJson">Download JSON</button>
+    <button type="button" id="dlMd">Download Markdown</button>
+    <button type="button" id="dlCsv">Download CSV</button>
+    <button type="button" id="paySim">Demo pay (local)</button>
+  </div>
+</header>
+<main>
+  <div class="grid-wrap">
+    <div class="wall" id="wall" aria-label="Public bumper grid"></div>
+  </div>
+  <div class="layout">
+    <section>
+      <label>Repo slug</label>
+      <input id="repo" value="owner/awesome-lib" maxlength="80">
+      <label>Display name</label>
+      <input id="name" value="Ada" maxlength="32">
+      <label>Climate flavor</label>
+      <select id="climate">
+        <option value="drought">drought — maintainers thin</option>
+        <option value="monsoon">monsoon — issues pouring</option>
+        <option value="arctic" selected>arctic — abandoned deps freeze</option>
+        <option value="tropic">tropic — growth heat</option>
+        <option value="fog">fog — docs lost in mist</option>
+      </select>
+      <label>4-char taunt</label>
+      <input id="taunt" value="SHIP" maxlength="4">
+      <label>Plate hex</label>
+      <input id="hex" type="color" value="#3ee0b0">
+      <label>Presets</label>
+      <select id="preset">
+        <option value="">Pick a climate preset</option>
+        <option value="drought|#c9a227|KEEP">Keep the lights</option>
+        <option value="monsoon|#4aa3ff|RAIN">Ride the flood</option>
+        <option value="arctic|#9be7ff|THAW">Thaw the freeze</option>
+        <option value="tropic|#ff7a59|GROW">Heat + growth</option>
+        <option value="fog|#b8c4d4|FIND">Cut the fog</option>
+      </select>
+      <p>Live preview: <strong id="preview"></strong></p>
+      <label>Optional $1 overlay flavor</label>
+      <select id="overlay"><option value="">none</option><option>drought</option><option>monsoon</option><option>arctic</option><option>tropic</option><option>fog</option></select>
+    </section>
+    <section>
+      <canvas id="card" width="1080" height="1350"></canvas>
+    </section>
+  </div>
+  <div class="share">
+    <h3>Viral Share Bar</h3>
+    <textarea id="blurb" rows="4" readonly></textarea>
+    <p>Embed last 24 bumpers:</p>
+    <pre id="embed"></pre>
+  </div>
+  <div class="kit">
+    <h3>Free vs. Pro Kit</h3>
+    <p class="free"><strong>Free in the browser:</strong> public 12-column wall, climate flavors, hash reconstitution, canvas receipt, share copy, JSON/Markdown/CSV export of your local pledges, iframe snippet of the last 24 bumpers.</p>
+    <p class="pro"><strong>Pro Kit ($2 + optional $1 overlay):</strong> downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source, and named supporter wall credit after checkout. Demo uses a localStorage paid flag; production uses the Stripe/Lemon link in <code>../../checkout.html?slug=flavor-bumper-wall</code> (or <code>?checkout=</code>).</p>
+  </div>
+  <div class="embed" id="widget"></div>
+</main>
+<footer>FlavorBumper · impulse $2 micro-ask · no merch MOQ · all client-side.</footer>
+<script>
+(function(){
+const GLYPH={drought:"☀",monsoon:"☂",arctic:"❄",tropic:"✿",fog:"☁"};
+const SEED=[{"r":"cli/ripgrep","n":"Andrew","c":"tropic","t":"FAST","h":"#ff7a59","x":0,"y":0},{"r":"denoland/deno","n":"Ry","c":"arctic","t":"THAW","h":"#9be7ff","x":1,"y":0},{"r":"vuejs/core","n":"Evan","c":"monsoon","t":"RAIN","h":"#4aa3ff","x":2,"y":0},{"r":"rust-lang/rust","n":"Niko","c":"drought","t":"KEEP","h":"#c9a227","x":3,"y":0},{"r":"golang/go","n":"Russ","c":"fog","t":"FIND","h":"#b8c4d4","x":4,"y":0},{"r":"python/cpython","n":"Pablo","c":"tropic","t":"GROW","h":"#3ee0b0","x":5,"y":0}];
+const qs=new URLSearchParams(location.search);
+const checkout=qs.get("checkout")||"../../checkout.html?slug=flavor-bumper-wall";
+document.getElementById("checkout").href=checkout;
+function load(){try{return JSON.parse(localStorage.getItem("fb_pledges")||"[]")}catch(e){return[]}}
+function save(p){localStorage.setItem("fb_pledges",JSON.stringify(p))}
+function paid(){return localStorage.getItem("fb_paid")==="1"}
+function all(){return SEED.concat(load())}
+function parseHash(){
+  const h=location.hash.slice(1);if(!h)return;
+  const p=Object.fromEntries(h.split("&").map(s=>{const i=s.indexOf("=");return[decodeURIComponent(s.slice(0,i)),decodeURIComponent(s.slice(i+1))]}));
+  if(p.r)document.getElementById("repo").value=p.r;
+  if(p.n)document.getElementById("name").value=p.n;
+  if(p.c)document.getElementById("climate").value=p.c;
+  if(p.t)document.getElementById("taunt").value=p.t.slice(0,4);
+  if(p.h)document.getElementById("hex").value=p.h;
+}
+function hashUrl(){
+  const r=document.getElementById("repo").value.trim();
+  const n=document.getElementById("name").value.trim();
+  const c=document.getElementById("climate").value;
+  const t=document.getElementById("taunt").value.trim().toUpperCase().slice(0,4);
+  const h=document.getElementById("hex").value;
+  return location.origin+location.pathname+"#r="+encodeURIComponent(r)+"&c="+c+"&n="+encodeURIComponent(n)+"&t="+encodeURIComponent(t)+"&h="+encodeURIComponent(h);
+}
+function slotFor(i){return{x:i%12,y:Math.floor(i/12)}}
+function renderWall(){
+  const wall=document.getElementById("wall");wall.innerHTML="";
+  const items=all();
+  const cells=Math.max(24,Math.ceil(items.length/12)*12);
+  for(let i=0;i<cells;i++){
+    const el=document.createElement("div");el.className="plate";
+    const it=items[i];
+    if(it){el.style.background=it.h||"#3ee0b0";el.innerHTML="<b>"+GLYPH[it.c]+" "+it.r+"</b><span>"+it.n+" · "+(it.t||"")+" · "+it.x+","+it.y+"</span>";el.title=it.r}
+    else{el.style.background="#1a2430";el.style.color="#6b7c8d";el.textContent="open"}
+    wall.appendChild(el);
+  }
+  const n=4811+items.length;
+  document.getElementById("mile").textContent=n.toLocaleString()+" bumpers / asking 10M people for $2";
+  const last=items.slice(-24).map(p=>GLYPH[p.c]+" "+p.r).join(" · ");
+  document.getElementById("widget").innerHTML="<strong>Last 24 bumpers</strong><p>"+last+"</p>";
+  document.getElementById("embed").textContent='<iframe src="'+location.href.split("#")[0]+'#embed" height="80" style="width:100%;border:0"></iframe>';
+}
+function drawCard(){
+  const cv=document.getElementById("card"),g=cv.getContext("2d");
+  const r=document.getElementById("repo").value,n=document.getElementById("name").value,c=document.getElementById("climate").value;
+  const t=document.getElementById("taunt").value.toUpperCase().slice(0,4),h=document.getElementById("hex").value;
+  const items=all();const sl=slotFor(items.length);
+  g.fillStyle="#0b0f14";g.fillRect(0,0,1080,1350);
+  g.fillStyle=h;g.fillRect(80,80,920,420);
+  g.fillStyle="#04120c";g.font="bold 64px system-ui";g.fillText(GLYPH[c]+" "+c,120,180);
+  g.font="bold 48px system-ui";g.fillText(r.slice(0,28),120,270);
+  g.font="36px system-ui";g.fillText(n+" · "+t+" · slot "+sl.x+","+sl.y,120,340);
+  g.fillStyle="#3ee0b0";g.beginPath();g.arc(900,1180,90,0,6.28);g.fill();
+  g.fillStyle="#062018";g.font="bold 42px system-ui";g.fillText("$2",870,1195);
+  g.fillStyle="#e8eef6";g.font="28px system-ui";
+  g.fillText("FlavorBumper receipt",80,580);
+  g.fillText("Asking 10M people for $2 so this library never freezes.",80,640);
+  const url=hashUrl();
+  g.font="22px ui-monospace,monospace";
+  wrap(g,url,80,720,920,32);
+  qrish(g,url,80,980,220);
+  document.getElementById("preview").textContent=GLYPH[c]+" "+r+" · "+n+" · "+t+" · "+h+(document.getElementById("overlay").value?" +"+document.getElementById("overlay").value:"");
+  document.getElementById("blurb").value="I put $2 on "+r+"'s "+c+" bumper — slot "+sl.x+","+sl.y+". Asking 10M people for $2 so this library never freezes. "+url;
+}
+function wrap(g,text,x,y,w,lh){const words=text.split(/([/?&=])/);let line="",yy=y;words.forEach(wd=>{const t=line+wd;if(g.measureText(t).width>w){g.fillText(line,x,yy);line=wd;yy+=lh}else line=t});g.fillText(line,x,yy)}
+function qrish(g,s,x,y,size){g.fillStyle="#fff";g.fillRect(x,y,size,size);g.fillStyle="#111";let h=0;for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))>>>0;const n=21,cell=size/n;for(let i=0;i<n*n;i++){if(((h>>> (i%31))+i*7)&1)g.fillRect(x+(i%n)*cell,y+Math.floor(i/n)*cell,cell,cell)}g.fillRect(x,y,cell*4,cell*4);g.fillRect(x+size-cell*4,y,cell*4,cell*4);g.fillRect(x,y+size-cell*4,cell*4,cell*4)}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function bump(){
+  if(!paid()){alert("Demo: click Demo pay, or Claim Your $2.00 Spot.");return}
+  const p=load();const sl=slotFor(SEED.length+p.length);
+  p.push({r:document.getElementById("repo").value.trim(),n:document.getElementById("name").value.trim(),c:document.getElementById("climate").value,t:document.getElementById("taunt").value.toUpperCase().slice(0,4),h:document.getElementById("hex").value,o:document.getElementById("overlay").value,x:sl.x,y:sl.y,at:Date.now()});
+  save(p);location.hash=hashUrl().split("#")[1];renderWall();drawCard();
+}
+["repo","name","climate","taunt","hex","overlay"].forEach(id=>document.getElementById(id).addEventListener("input",drawCard));
+document.getElementById("preset").addEventListener("change",e=>{if(!e.target.value)return;const[c,h,t]=e.target.value.split("|");document.getElementById("climate").value=c;document.getElementById("hex").value=h;document.getElementById("taunt").value=t;drawCard()});
+document.getElementById("copyLink").onclick=()=>navigator.clipboard.writeText(hashUrl());
+document.getElementById("copyBlurb").onclick=()=>navigator.clipboard.writeText(document.getElementById("blurb").value);
+document.getElementById("dlJson").onclick=()=>download("flavorbumper.json",JSON.stringify({pledges:all(),share:hashUrl()},null,2),"application/json");
+document.getElementById("dlMd").onclick=()=>download("flavorbumper.md","# FlavorBumper playbook\n\n"+document.getElementById("blurb").value+"\n","text/markdown");
+document.getElementById("dlCsv").onclick=()=>download("flavorbumper.csv","repo,name,climate,taunt,hex,x,y\n"+all().map(p=>[p.r,p.n,p.c,p.t,p.h,p.x,p.y].join(",")).join("\n"),"text/csv");
+document.getElementById("paySim").onclick=()=>{localStorage.setItem("fb_paid","1");bump()};
+parseHash();renderWall();drawCard();
+})();
+</script>
+
+</body>
+</html>

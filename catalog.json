@@ -1,5 +1,14 @@
 [
   {
+    "slug": "flavor-bumper-wall",
+    "title": "FlavorBumper",
+    "tagline": "A $2 OSS bumper sticker on a live public wall—pick a climate, brag the repo, share the receipt.",
+    "product_type": "viral_dollar_ask",
+    "price_usd": 2.0,
+    "tool_url": "https://venture-station.pages.dev/projects/flavor-bumper-wall/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=flavor-bumper-wall"
+  },
+  {
     "slug": "stamplane-gift-air-board",
     "title": "StampLane",
     "tagline": "Filter airline gift-card tenders vs live fare windows and share the spread shortlist.",
