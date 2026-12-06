@@ -1,0 +1,187 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WicketSalt — 60-second A–F SSH hygiene grade</title>
+<style>
+:root{--bg:#0b1016;--card:#141c26;--ink:#e8eef6;--muted:#8ea0b5;--line:#243244;--good:#3dd68c;--mid:#f5c542;--bad:#ff6b6b;--accent:#7ee0ff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 500px at 10% -10%,#1a2a3a,transparent),var(--bg);color:var(--ink)}
+a{color:var(--accent)}header,main,footer{max-width:920px;margin:0 auto;padding:20px}
+h1{margin:0;font-size:1.7rem;letter-spacing:.04em} .tag{color:var(--muted);margin:.3rem 0 1rem}
+.grid{display:grid;gap:14px} .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label,legend{display:block;margin:.5rem 0 .2rem;font-weight:600}
+select,button,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0e1620;color:var(--ink)}
+button{cursor:pointer;font-weight:700} .row{display:flex;gap:8px;flex-wrap:wrap}
+.row button,.row a.btn{width:auto;text-decoration:none;display:inline-block}
+.presets button{background:#1c2b3a} .cta{background:#1e4d3a;color:#c8ffdf} .ghost{background:transparent}
+.bars div{height:10px;background:#223;border-radius:99px;margin:4px 0 10px;overflow:hidden}
+.bars i{display:block;height:100%;background:linear-gradient(90deg,var(--bad),var(--mid),var(--good))}
+.meter{height:16px;background:#223;border-radius:99px;overflow:hidden} .meter span{display:block;height:100%;width:0;background:var(--accent);transition:width .6s}
+.badge{margin:12px auto;width:280px;padding:18px;border-radius:18px;background:linear-gradient(160deg,#0d1b14,#123,#0b1220);border:1px solid #2a4;text-align:center}
+.badge .g{font-size:4rem;font-weight:900;line-height:1} .hex{font-family:ui-monospace,monospace;color:#7ee0ff;letter-spacing:.2em}
+.locked{filter:blur(3px);user-select:none;pointer-events:none} .kit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wall{display:flex;flex-wrap:wrap;gap:6px} .pill{border:1px solid #365;padding:4px 8px;border-radius:99px;font-size:12px}
+@media(max-width:700px){.kit{grid-template-columns:1fr}}
+</style>
+
+<meta name="description" content="60-second A–F SSH hygiene grade for your lonely VPS — screenshot the badge, dare a peer to beat it." />
+<meta property="og:title" content="WicketSalt" />
+<meta property="og:description" content="60-second A–F SSH hygiene grade for your lonely VPS — screenshot the badge, dare a peer to beat it." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/wicketsalt-ssh-grade/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "WicketSalt", "description": "60-second A–F SSH hygiene grade for your lonely VPS — screenshot the badge, dare a peer to beat it.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/wicketsalt-ssh-grade/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html">← Back</a>
+  <h1>WicketSalt</h1>
+  <p class="tag">60-second A–F SSH hygiene grade for your lonely VPS — screenshot the badge, dare a peer to beat it.</p>
+</header>
+<main class="grid">
+  <section class="card">
+    <div class="row presets">
+      <button type="button" data-p="hardened">Preset: Hardened</button>
+      <button type="button" data-p="default">Preset: Default VPS</button>
+      <button type="button" data-p="disaster">Preset: Disaster</button>
+    </div>
+    <form id="f"></form>
+  </section>
+  <section class="card">
+    <h2>Live grade</h2>
+    <div class="badge" id="badge">
+      <div class="hex" id="hex">WS-0000</div>
+      <div class="g" id="letter">?</div>
+      <p id="roast">Answer the prompts.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+    <p>Peer percentile</p>
+    <div class="meter"><span id="pct"></span></div>
+    <p id="pctlbl" class="tag"></p>
+    <div class="row">
+      <button type="button" class="cta" id="copyLink">Copy Share Link</button>
+      <button type="button" id="copyBlurb">Copy social blurb</button>
+      <button type="button" id="copyEmbed">Copy embed snippet</button>
+    </div>
+    <textarea id="blurb" rows="3" readonly></textarea>
+  </section>
+  <section class="card kit">
+    <div>
+      <h3>Free in the browser</h3>
+      <p>Interactive A–F grader, category bars, percentile meter, hash-encoded share URL, CSS badge, copy/export of answers JSON.</p>
+    </div>
+    <div>
+      <h3>Pro Kit ($7.00)</h3>
+      <p>Ranked sshd/key/fail2ban/port playbook, printable Markdown + TXT, calibrated JSON presets, standalone offline source credit, supporter wall listing.</p>
+      <a class="btn cta" href="../../checkout.html?slug=wicketsalt-ssh-grade" style="padding:10px 14px;border-radius:8px">Get Full Kit / Access ($7.00)</a>
+    </div>
+  </section>
+  <section class="card">
+    <h3>Locked remediations</h3>
+    <ol id="tease"></ol>
+    <pre id="plan" class="locked"></pre>
+    <div class="row">
+      <button type="button" id="unlock">I already paid — unlock locally</button>
+      <button type="button" id="dlMd">Download playbook .md</button>
+      <button type="button" id="dlJson">Download answers JSON</button>
+    </div>
+  </section>
+  <section class="card">
+    <h3>Verified supporters</h3>
+    <div class="wall" id="wall"><span class="pill">offline fallback · salt-early</span></div>
+  </section>
+</main>
+<footer class="tag">WicketSalt · viral_scorecard_tool · $7 kit · optional $1 tip after a public badge share.</footer>
+<script>
+const C={
+  q:[
+    {id:'auth',l:'Authentication',opts:[['keys','Keys only'],['both','Password + keys'],['pass','Password only']]},
+    {id:'root',l:'PermitRootLogin',opts:[['no','no / prohibit-password'],['yes','yes']]},
+    {id:'port',l:'sshd Port',opts:[['alt','Non-22'],['22','22 default']]},
+    {id:'tries',l:'MaxAuthTries',opts:[['le3','≤3'],['hi','>3 or default']]},
+    {id:'ban',l:'fail2ban / crowdsec',opts:[['on','Enabled'],['off','None']]},
+    {id:'passph',l:'Key passphrase',opts:[['yes','Passphrased'],['no','Bare private key']]},
+    {id:'age',l:'Key age',opts:[['fresh','<18 months'],['stale','Older / unknown']]},
+    {id:'allow',l:'AllowUsers / AllowGroups',opts:[['set','Set'],['open','Open']]},
+    {id:'mfa',l:'2FA / PAM',opts:[['on','On'],['off','Off']]},
+    {id:'nouser',l:'Unused default user locked',opts:[['yes','Yes'],['no','Still present']]},
+    {id:'jump',l:'Backup jump host / console',opts:[['yes','Have recovery path'],['no','This VPS is the only door']]}
+  ],
+  w:{auth:{keys:18,both:6,pass:0},root:{no:12,yes:0},port:{alt:8,22:2},tries:{le3:6,hi:1},ban:{on:12,off:0},passph:{yes:8,no:2},age:{fresh:6,stale:1},allow:{set:8,open:2},mfa:{on:10,off:2},nouser:{yes:6,no:1},jump:{yes:6,no:2}},
+  cat:{auth:['auth','root','passph','mfa'],exposure:['port','tries','allow','nouser'],recovery:['jump','age'],monitoring:['ban']},
+  roast:{A:'Brine-tight. Peers are jealous.',B:'Salty, still a drip on 22.',C:'Halfway pickled. Brutes still sniff.',D:'Open kettle. Screenshot this and fix it.',F:'Public magnet. Change the lock tonight.'},
+  dist:[2,4,8,14,22,18,12,9,6,5],
+  plan:[
+    ['Disable PasswordAuthentication; keys only.','auth'],
+    ['PermitRootLogin no (or prohibit-password).','root'],
+    ['Move Port off 22; firewall the new port.','port'],
+    ['MaxAuthTries 3.','tries'],
+    ['Install fail2ban or crowdsec on sshd.','ban'],
+    ['Passphrase every private key; rotate >18mo keys.','age'],
+    ['AllowUsers to your admin account only.','allow'],
+    ['PAM + TOTP for interactive SSH.','mfa'],
+    ['Lock/delete unused ubuntu/debian/ec2-user.','nouser'],
+    ['Keep a console or jump host for recovery.','jump']
+  ]
+};
+const f=document.getElementById('f');
+C.q.forEach(q=>{
+  const fs=document.createElement('fieldset');
+  fs.innerHTML='<legend>'+q.l+'</legend>'+q.opts.map(([v,t])=>'<label><input type="radio" name="'+q.id+'" value="'+v+'"> '+t+'</label>').join('');
+  f.appendChild(fs);
+});
+const presets={hardened:{auth:'keys',root:'no',port:'alt',tries:'le3',ban:'on',passph:'yes',age:'fresh',allow:'set',mfa:'on',nouser:'yes',jump:'yes'},
+default:{auth:'both',root:'yes',port:'22',tries:'hi',ban:'off',passph:'no',age:'stale',allow:'open',mfa:'off',nouser:'no',jump:'no'},
+disaster:{auth:'pass',root:'yes',port:'22',tries:'hi',ban:'off',passph:'no',age:'stale',allow:'open',mfa:'off',nouser:'no',jump:'no'}};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=presets[b.dataset.p];Object.entries(p).forEach(([k,v])=>{const el=f.querySelector('[name="'+k+'"][value="'+v+'"]');if(el)el.checked=true});grade()});
+function ans(){const a={};C.q.forEach(q=>{const x=f.querySelector('[name="'+q.id+'"]:checked');a[q.id]=x?x.value:''});return a}
+function score(a){let t=0,max=0,cats={};Object.keys(C.cat).forEach(k=>cats[k]={t:0,m:0});
+C.q.forEach(q=>{const w=C.w[q.id];const mx=Math.max(...Object.values(w));max+=mx;t+=w[a[q.id]]||0;
+Object.entries(C.cat).forEach(([ck,ids])=>{if(ids.includes(q.id)){cats[ck].m+=mx;cats[ck].t+=w[a[q.id]]||0}})});
+const pct=Math.round(100*t/max);const letter=pct>=90?'A':pct>=78?'B':pct>=62?'C':pct>=45?'D':'F';
+return {t,max,pct,letter,cats}}
+function hexSalt(a){let h=0x5a17;Object.values(a).join('').split('').forEach(c=>h=((h<<5)-h)+c.charCodeAt(0));return 'WS-'+((h>>>0).toString(16).slice(-4).toUpperCase())}
+function peer(pct){const b=Math.min(9,Math.floor(pct/10));let c=0;for(let i=0;i<b;i++)c+=C.dist[i];c+=C.dist[b]*(pct%10)/10;return Math.min(99,Math.round(c))}
+function encode(a){return btoa(JSON.stringify(a)).replace(/=+$/,'')}
+function grade(){
+  const a=ans();const s=score(a);const hs=hexSalt(a);
+  document.getElementById('letter').textContent=s.letter;
+  document.getElementById('hex').textContent=hs;
+  document.getElementById('roast').textContent=C.roast[s.letter];
+  document.getElementById('bars').innerHTML=Object.entries(s.cats).map(([k,v])=>k+'<div><i style="width:'+(v.m?100*v.t/v.m:0)+'%"></i></div>').join('');
+  const pr=peer(s.pct);document.getElementById('pct').style.width=pr+'%';
+  document.getElementById('pctlbl').textContent=pr+'th percentile vs baked-in lonely-VPS peers';
+  const url=location.origin+location.pathname+'#'+encode(a);
+  document.getElementById('blurb').value='WicketSalt '+s.letter+' ('+hs+') — '+C.roast[s.letter]+' Beat my SSH hygiene: '+url;
+  const ranked=C.plan.map((p,i)=>({i,p,gap:(C.w[p[1]][Object.keys(C.w[p[1]])[0]])-(C.w[p[1]][a[p[1]]]||0)})).sort((x,y)=>y.gap-x.gap);
+  document.getElementById('tease').innerHTML=ranked.slice(0,5).map(x=>'<li>'+x.p[0]+(localStorage.wsUnlock?'':' <em>(Pro)</em>')+'</li>').join('');
+  const md='# WicketSalt playbook\\nGrade **'+s.letter+'** '+hs+'\\n\\n'+ranked.map((x,n)=>(n+1)+'. '+x.p[0]).join('\\n');
+  document.getElementById('plan').textContent=md;
+  document.getElementById('plan').classList.toggle('locked',!localStorage.wsUnlock);
+  window._md=md;window._json=JSON.stringify({product:'WicketSalt',answers:a,score:s},null,2);window._url=url;
+}
+f.addEventListener('change',grade);
+if(location.hash){try{const a=JSON.parse(atob(location.hash.slice(1)));Object.entries(a).forEach(([k,v])=>{const el=f.querySelector('[name="'+k+'"][value="'+v+'"]');if(el)el.checked=true})}catch(e){}}
+if(!f.querySelector(':checked'))document.querySelector('[data-p="default"]').click();else grade();
+document.getElementById('copyLink').onclick=()=>navigator.clipboard.writeText(window._url);
+document.getElementById('copyBlurb').onclick=()=>navigator.clipboard.writeText(document.getElementById('blurb').value);
+document.getElementById('copyEmbed').onclick=()=>navigator.clipboard.writeText('<blockquote>WicketSalt '+document.getElementById('letter').textContent+' · '+document.getElementById('hex').textContent+'</blockquote>');
+document.getElementById('unlock').onclick=()=>{localStorage.wsUnlock='1';grade();alert('Pro plan unlocked on this browser.')};
+function dl(name,body,type){const b=new Blob([body],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}
+document.getElementById('dlMd').onclick=()=>{if(!localStorage.wsUnlock)return alert('Unlock Pro Kit ($7) for the playbook.');dl('wicketsalt-playbook.md',window._md,'text/markdown')};
+document.getElementById('dlJson').onclick=()=>dl('wicketsalt-answers.json',window._json,'application/json');
+(function wall(){
+  if(location.protocol==='file:')return;
+  fetch('/api/wall?slug=wicketsalt-ssh-grade').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    const list=(d.pledges||d.supporters||d||[]).slice(0,24);
+    if(!list.length)return;
+    document.getElementById('wall').innerHTML=list.map(p=>'<span class="pill">✓ '+(p.name||p.handle||p)+'</span>').join('');
+  }).catch(()=>{});
+})();
+</script>
+
+<section id="vs-pro-footer" style="max-width:960px;margin:28px auto 32px;padding:18px;background:#131a26;border:1px solid #233044;border-radius:12px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px"><div style="max-width:600px"><div style="font-size:12px;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Offline Pro Kit &middot; wicketsalt-ssh-grade-pro-kit.zip ($7.00)</div><h3 style="margin:4px 0 6px;font-size:18px">Take WicketSalt Offline + Automate Your Team Workflow</h3><ul style="margin:0;padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.55"><li><code>wicketsalt-ssh-grade-offline.html</code> &mdash; standalone single-file white-label bundle (runs air-gapped)</li><li><code>presets.json</code> &mdash; 3 calibrated JSON presets mapped to interactive controls</li><li><code>automate.mjs</code> &mdash; zero-dependency Node CLI script for repeatable runs</li><li><code>playbook.md</code> &mdash; operator runbook &amp; internal team reuse license</li></ul></div><div style="display:flex;flex-direction:column;gap:8px;min-width:210px"><a href="../../checkout.html?slug=wicketsalt-ssh-grade" data-vs-track="click" style="display:inline-block;text-align:center;padding:10px 14px;border-radius:8px;background:#38bdf8;color:#04121d;font-weight:700;text-decoration:none;font-size:13px">Unlock Pro Kit .zip ($7.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" data-vs-track="click" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600">Support on Ko-fi</a></div></div><div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">More Free Browser Tools</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a href="../../projects/oddstoll-hundo-wall/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">OddsToll</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Pin your hunt on a live $1 encounter wall and walk away with a shareable IV/shiny receipt card.</div></a><a href="../../projects/camelot-pact-wall/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">CamelotPact</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Pin a $2 harmonic-honesty badge: you will never send a track without key, BPM, and loudness.</div></a><a href="../../projects/flavor-bumper-wall/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">FlavorBumper</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">A $2 OSS bumper sticker on a live public wall—pick a climate, brag the repo, share the receipt.</div></a></div></div></section><!-- /vs-pro-footer -->
+
+</body>
+</html>

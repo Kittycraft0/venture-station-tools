@@ -1,5 +1,14 @@
 [
   {
+    "slug": "wicketsalt-ssh-grade",
+    "title": "WicketSalt",
+    "tagline": "60-second A–F SSH hygiene grade for your lonely VPS — screenshot the badge, dare a peer to beat it.",
+    "product_type": "viral_scorecard_tool",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/wicketsalt-ssh-grade/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=wicketsalt-ssh-grade"
+  },
+  {
     "slug": "oddstoll-hundo-wall",
     "title": "OddsToll",
     "tagline": "Pin your hunt on a live $1 encounter wall and walk away with a shareable IV/shiny receipt card.",
