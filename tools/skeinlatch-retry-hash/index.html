@@ -1,0 +1,145 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkeinLatch — retry policy in one URL</title>
+<style>
+:root{--bg:#0b1018;--card:#121a26;--ink:#e8eef8;--muted:#8aa0bc;--line:#243044;--acc:#5eead4;--warn:#fbbf24;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:radial-gradient(1200px 500px at 10% -10%,#163044,transparent),var(--bg);color:var(--ink)}
+a{color:var(--acc)}header,main,footer{max-width:980px;margin:auto;padding:20px}
+h1{margin:0;font-size:1.7rem;letter-spacing:-.03em}.tag{color:var(--muted);margin:.3rem 0 1rem}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+label{display:block;font-size:.78rem;color:var(--muted);margin:.5rem 0 .2rem}
+input,select,textarea,button{width:100%;padding:.55rem .65rem;border-radius:8px;border:1px solid var(--line);background:#0d141e;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+button{cursor:pointer;background:#1a2a3c}button.pri{background:var(--acc);color:#04231e;font-weight:700}
+.ok{color:var(--acc)}.fail{color:var(--bad)}pre{white-space:pre-wrap;font:12px/1.4 ui-monospace,Consolas,monospace;background:#0a1018;padding:10px;border-radius:8px;max-height:220px;overflow:auto}
+.bar{display:flex;gap:6px;height:28px;margin:8px 0}.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#334155,var(--acc))}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#0d141e}
+.share{display:flex;gap:8px;flex-wrap:wrap}.share button,.share a{width:auto}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.badge{font-size:.72rem;border:1px solid var(--line);padding:2px 8px;border-radius:999px;color:var(--muted)}
+nav a{margin-right:12px}
+</style>
+
+<meta name="description" content="Encode retry, jitter, and dead-letter policy into a one-click URL your teammate can open pre-filled." />
+<meta property="og:title" content="SkeinLatch" />
+<meta property="og:description" content="Encode retry, jitter, and dead-letter policy into a one-click URL your teammate can open pre-filled." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/skeinlatch-retry-hash/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SkeinLatch", "description": "Encode retry, jitter, and dead-letter policy into a one-click URL your teammate can open pre-filled.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/skeinlatch-retry-hash/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+<nav><a href="../../index.html">← Back</a></nav>
+<h1>SkeinLatch</h1>
+<p class="tag">Encode retry, jitter, and dead-letter policy into a one-click URL your teammate can open pre-filled.</p>
+</header>
+<main>
+<section class="card">
+<div class="row">
+<select id="preset" title="Vendor presets (Pro for extra cards)">
+<option value="custom">Custom</option>
+<option value="generic">Generic 429/5xx</option>
+<option value="stripe">Stripe (Pro)</option>
+<option value="github">GitHub (Pro)</option>
+<option value="slack">Slack (Pro)</option>
+<option value="twilio">Twilio (Pro)</option>
+</select>
+<label style="margin:0;align-self:center"><input type="checkbox" id="pro" style="width:auto"> Pro unlocked</label>
+</div>
+<div class="row">
+<div><label>Max attempts</label><input id="attempts" type="number" min="1" max="20" value="5"></div>
+<div><label>Base delay (ms)</label><input id="base" type="number" min="0" value="250"></div>
+<div><label>Cap delay (ms)</label><input id="cap" type="number" min="0" value="8000"></div>
+</div>
+<div class="row">
+<div><label>Jitter</label><select id="jitter"><option value="none">none</option><option value="equal">equal</option><option value="full" selected>full</option></select></div>
+<div><label>Retryable statuses</label><input id="status" value="408,429,5xx"></div>
+<div><label>DLQ after (s)</label><input id="dlq" type="number" min="0" value="30"></div>
+</div>
+<div class="row">
+<label><input type="checkbox" id="retryAfter" checked style="width:auto"> Honor Retry-After</label>
+<label><input type="checkbox" id="idem" checked style="width:auto"> Idempotent / safe to replay</label>
+</div>
+<label>Batch paths (Pro) — one per line or OpenAPI path</label>
+<textarea id="batch" rows="3" placeholder="/webhooks/stripe&#10;/hooks/github"></textarea>
+<p id="val" class="ok">Policy valid.</p>
+<div class="bar" id="bar"></div>
+<p id="clock"></p>
+</section>
+<section class="grid">
+<div class="card">
+<h3>Live outputs</h3>
+<div class="row">
+<button onclick="tab('json')">JSON</button>
+<button onclick="tab('md')">Markdown</button>
+<button onclick="tab('curl')">curl</button>
+<button onclick="tab('pseudo')">Pseudocode</button>
+</div>
+<pre id="out"></pre>
+<div class="row">
+<button class="pri" onclick="copy(out.textContent)">Copy output</button>
+<button onclick="dl()">Download</button>
+</div>
+</div>
+<div class="card">
+<h3>Share Bar</h3>
+<div class="chip" id="chip"><strong>SkeinLatch</strong><span id="chipTxt">5× full-jitter · 30s DLQ</span></div>
+<div class="share" style="margin-top:10px">
+<button class="pri" onclick="copy(location.href)">Copy Share Link</button>
+<button onclick="copy(social())">Copy social text</button>
+<button onclick="copy(chip.outerHTML)">Copy embed chip</button>
+</div>
+<pre id="social"></pre>
+</div>
+</section>
+<section class="card vs">
+<div>
+<h3>Free vs. Pro Kit</h3>
+<p><strong>Free (this page, zero signup):</strong> one-route policy formatter, validator, attempt clock, URL-hash restore, JSON/Markdown/curl/pseudocode, copy + download, share link + chip.</p>
+<p><strong>Pro Kit ($7.00):</strong> calibrated vendor JSON presets (Stripe/GitHub/Slack/Twilio), batch paste for many OpenAPI paths, branded share card, operator Markdown playbook, standalone offline source, supporter wall credit.</p>
+</div>
+<div>
+<a class="pri" style="display:block;text-align:center;text-decoration:none;padding:12px;border-radius:10px" href="../../checkout.html?slug=skeinlatch-retry-hash">Get Full Kit / Access ($7.00)</a>
+<p class="badge">Unlock stores in localStorage as skeinlatch-pro</p>
+</div>
+</section>
+</main>
+<footer><a href="../../index.html">← Catalog</a> · Client-side only. Fully offline after first load.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const PRESETS={generic:{attempts:5,base:200,cap:5000,jitter:"full",status:"429,5xx",dlq:20,retryAfter:true,idem:true},
+stripe:{attempts:6,base:500,cap:16000,jitter:"full",status:"409,429,5xx",dlq:45,retryAfter:true,idem:true},
+github:{attempts:5,base:1000,cap:60000,jitter:"equal",status:"403,429,5xx",dlq:90,retryAfter:true,idem:true},
+slack:{attempts:4,base:1000,cap:30000,jitter:"full",status:"429,5xx",dlq:60,retryAfter:true,idem:true},
+twilio:{attempts:5,base:100,cap:10000,jitter:"full",status:"429,5xx",dlq:25,retryAfter:true,idem:true}};
+let mode="json";
+function b64url(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}
+function state(){return{a:+$("attempts").value,b:+$("base").value,c:+$("cap").value,j:$("jitter").value,s:$("status").value,d:+$("dlq").value,r:$("retryAfter").checked,i:$("idem").checked,p:$("preset").value}}
+function apply(o){if(!o)return;$("attempts").value=o.a??5;$("base").value=o.b??250;$("cap").value=o.c??8000;$("jitter").value=o.j||"full";$("status").value=o.s||"408,429,5xx";$("dlq").value=o.d??30;$("retryAfter").checked=!!o.r;$("idem").checked=!!o.i;if(o.p)$("preset").value=o.p}
+function delays(st){const n=st.a,base=st.b,cap=st.c,j=st.j,out=[];for(let k=0;k<n-1;k++){let d=Math.min(cap,base*Math.pow(2,k));if(j==="full")d=d*0.5;else if(j==="equal")d=d*0.75;out.push(Math.round(d))}return out}
+function validate(st){const waits=delays(st),sum=waits.reduce((a,b)=>a+b,0);const issues=[];if(st.c<st.b)issues.push("cap < base");if(st.d*1000<waits[0])issues.push("DLQ shorter than first retry");if(st.d*1000<sum)issues.push("DLQ shorter than worst-case wait");return{ok:!issues.length,issues,waits,sum}}
+function policy(st){return{maxAttempts:st.a,baseDelayMs:st.b,capDelayMs:st.c,jitter:st.j,honorRetryAfter:st.r,retryable:st.s.split(",").map(x=>x.trim()),dlqAfterSeconds:st.d,idempotent:st.i,worstCaseWaitMs:validate(st).sum}}
+function md(st){const v=validate(st);return `| field | value |\n|---|---|\n| attempts | ${st.a} |\n| base/cap ms | ${st.b}/${st.c} |\n| jitter | ${st.j} |\n| statuses | ${st.s} |\n| Retry-After | ${st.r} |\n| DLQ s | ${st.d} |\n| worst wait ms | ${v.sum} |`}
+function curl(st){return `# SkeinLatch retry\n# attempts=${st.a} base=${st.b} cap=${st.c} jitter=${st.j} statuses=${st.s} dlq=${st.d}s retry-after=${st.r}\ncurl -sS --retry ${st.a} --retry-delay ${Math.round(st.b/1000)} --retry-all-errors "$URL"`}
+function pseudo(st){return `for attempt in 1..${st.a}:\n  try request (idempotent=${st.i})\n  if status matches ${st.s}: sleep min(cap=${st.c}, base=${st.b}*2^(attempt-1)) with ${st.j} jitter\n  if Retry-After and honor=${st.r}: sleep that instead\n  if elapsed > ${st.d}s: send to DLQ`}
+function social(){const st=state();return `SkeinLatch policy: ${st.a} attempts, ${st.j} jitter, cap ${st.c}ms, DLQ ${st.d}s. Open pre-filled: ${location.href}`}
+function tab(t){mode=t;render()}
+function copy(t){navigator.clipboard.writeText(t)}
+function dl(){const st=state(),blob=new Blob([mode==="md"?md(st):JSON.stringify(policy(st),null,2)],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=mode==="md"?"skeinlatch.md":"skeinlatch.json";a.click()}
+function isPro(){return $("pro").checked||localStorage.getItem("skeinlatch-pro")==="1"}
+function render(){const st=state();const v=validate(st);$("val").className=v.ok?"ok":"fail";$("val").textContent=v.ok?"Policy valid. Worst-case wait "+v.sum+"ms.":"Impossible: "+v.issues.join("; ");$("bar").innerHTML=v.waits.map(w=>`<i style="flex:${Math.max(w,40)}" title="${w}ms"></i>`).join("");$("clock").textContent="Attempt clock: "+v.waits.join(" → ")+" ms · wall "+v.sum+"ms";$("chipTxt").textContent=`${st.a}× ${st.j}-jitter · ${st.d}s DLQ`;const paths=isPro()?$("batch").value.split(/\n/).map(s=>s.trim()).filter(Boolean):[];const body=mode==="json"?JSON.stringify(paths.length?{routes:paths,policy:policy(st)}:policy(st),null,2):mode==="md"?md(st):mode==="curl"?curl(st):pseudo(st);$("out").textContent=body;$("social").textContent=social();location.hash=b64url(JSON.stringify(st));if($("pro").checked)localStorage.setItem("skeinlatch-pro","1")}
+$("preset").onchange=()=>{const k=$("preset").value;if(k!=="custom"&&PRESETS[k]){if(["stripe","github","slack","twilio"].includes(k)&&!isPro()){alert("Vendor cards are Pro. Check Pro unlocked or buy the kit.");$("preset").value="generic";return}const p=PRESETS[k];apply({a:p.attempts,b:p.base,c:p.cap,j:p.jitter,s:p.status,d:p.dlq,r:p.retryAfter,i:p.idem,p:k})}render()};
+["attempts","base","cap","jitter","status","dlq","retryAfter","idem","batch","pro"].forEach(id=>$(id).oninput=render);
+if(localStorage.getItem("skeinlatch-pro")==="1")$("pro").checked=true;
+try{if(location.hash.length>1)apply(JSON.parse(unb64(location.hash.slice(1))))}catch(e){}
+render();
+</script>
+
+</body>
+</html>
