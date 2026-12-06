@@ -1,5 +1,14 @@
 [
   {
+    "slug": "burner-dollar-wall",
+    "title": "BurnerDollar",
+    "tagline": "$1 to keep your real inbox off the next trial form—get a shareable burner badge and a tile on the public mask wall.",
+    "product_type": "viral_dollar_ask",
+    "price_usd": 1.0,
+    "tool_url": "https://venture-station.pages.dev/projects/burner-dollar-wall/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=burner-dollar-wall"
+  },
+  {
     "slug": "ringtrue-pickup-badge",
     "title": "RingTrue",
     "tagline": "Drop a live, themeable ‘a human answers here’ pickup widget on any site—with a Powered-By backlink that sells the next embed.",
