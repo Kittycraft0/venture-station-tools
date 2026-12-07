@@ -1,5 +1,14 @@
 [
   {
+    "slug": "bat-theme-contrast-scorecard",
+    "title": "Bat Theme Contrast & Config Scorecard",
+    "tagline": "Grade your bat(1) theme, paging, and Git mapping in 60 seconds — share the A–F badge, unlock the fix list.",
+    "product_type": "viral_scorecard_tool",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/bat-theme-contrast-scorecard/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=bat-theme-contrast-scorecard"
+  },
+  {
     "slug": "same-chart-regression-lesson-pack",
     "title": "Same-Chart Regression Lesson Pack",
     "tagline": "Live overlay of 9 regression methods on one chart plus a downloadable teaching SOP, CSV rows, and outreach scripts.",

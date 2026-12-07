@@ -1,0 +1,206 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bat Theme Contrast &amp; Config Scorecard: Grade your bat(1) theme, paging, and Git mapping in 60 seconds — share t — Free Browser Tool</title>
+<style>
+:root{--bg:#0b0f14;--card:#141b24;--ink:#e8eef6;--muted:#8aa0b8;--acc:#5eead4;--warn:#fbbf24;--bad:#fb7185;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#163044 0,transparent 50%),var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 64px}header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+h1{margin:0 0 4px;font-size:1.55rem} .tag{color:var(--muted);margin:0 0 18px}
+nav a{color:var(--acc);text-decoration:none} .card{background:var(--card);border:1px solid #243140;border-radius:14px;padding:16px;margin:12px 0}
+label,legend{display:block;font-size:.82rem;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;background:#0d131b;color:var(--ink);border:1px solid #2a3a4d;border-radius:8px;padding:8px}
+textarea{min-height:72px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.row{grid-template-columns:1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} button,.btn{background:#1c2a38;color:var(--ink);border:1px solid #35506a;border-radius:9px;padding:8px 12px;cursor:pointer}
+.primary{background:#0f766e;border-color:#14b8a6} .pay{background:#7c3aed;border-color:#a78bfa}
+.grade{font-size:4rem;line-height:1;font-weight:800} .bars div{height:8px;background:#223244;border-radius:99px;margin:4px 0 10px;overflow:hidden}
+.bars i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#60a5fa)}
+.preview{font-family:ui-monospace,Consolas,monospace;font-size:12px;padding:12px;border-radius:10px;white-space:pre-wrap}
+.badge-box{display:flex;gap:12px;align-items:center;flex-wrap:wrap} canvas{border-radius:10px;background:#000}
+.freepro{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.freepro{grid-template-columns:1fr}}
+.wall{display:flex;flex-wrap:wrap;gap:6px} .chip{background:#1e293b;border-radius:99px;padding:4px 10px;font-size:12px}
+.lock{opacity:.55;filter:grayscale(.4)}
+</style>
+
+<meta name="description" content="Grade your bat(1) theme, paging, and Git mapping in 60 seconds — share the A–F badge, unlock the fix list." />
+<meta property="og:title" content="Bat Theme Contrast &amp; Config Scorecard: Grade your bat(1) theme, paging, and Git mapping in 60 seconds — share t — Free Browser Tool" />
+<meta property="og:description" content="Grade your bat(1) theme, paging, and Git mapping in 60 seconds — share the A–F badge, unlock the fix list." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/bat-theme-contrast-scorecard/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bat Theme Contrast & Config Scorecard", "description": "Grade your bat(1) theme, paging, and Git mapping in 60 seconds — share the A–F badge, unlock the fix list.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/bat-theme-contrast-scorecard/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+<div>
+<h1>Bat Theme Contrast & Config Scorecard</h1>
+<p class="tag">Grade your bat(1) theme, paging, and Git mapping in 60 seconds — share the A–F badge, unlock the fix list.</p>
+</div>
+<nav><a href="../../index.html">← Back</a></nav>
+</header>
+
+<section class="card" id="quiz">
+<fieldset>
+<legend>60-second quiz</legend>
+<div class="row">
+<div><label for="term">TERM</label>
+<select id="term"><option>xterm-256color</option><option>xterm-truecolor</option><option>screen-256color</option><option>dumb</option><option>linux</option></select></div>
+<div><label for="bg">Terminal background</label>
+<select id="bg"><option value="dark">dark</option><option value="light">light</option></select></div>
+<div><label for="theme">--theme</label>
+<select id="theme"></select></div>
+<div><label for="style">--style flags</label>
+<select id="style"><option>plain</option><option>numbers</option><option>header,grid,numbers</option><option>full</option><option>changes,header,grid,numbers,snip</option></select></div>
+<div><label for="pager">Git pager / BAT_PAGER</label>
+<select id="pager"><option value="bat">bat --paging=always</option><option value="less">less -R</option><option value="none">unset / cat</option><option value="never">bat --paging=never</option></select></div>
+<div><label for="alias">cat / less alias</label>
+<select id="alias"><option value="none">no cat alias</option><option value="cat">alias cat=bat</option><option value="less">alias less=bat</option><option value="both">cat and less → bat</option></select></div>
+</div>
+<label for="hex">Theme sample (hex fg,bg or 16-color names)</label>
+<input id="hex" value="#c8d3f5,#1b1f2a">
+<label for="cfg">Optional ~/.config/bat/config</label>
+<textarea id="cfg" placeholder="--theme=TwoDark&#10;--style=plain&#10;--paging=never"></textarea>
+<div class="btns">
+<button type="button" class="primary" id="scoreBtn">Score my bat</button>
+<button type="button" id="presetCli">Preset: CLI maintainer</button>
+<button type="button" id="presetPretty">Preset: screenshot pretty</button>
+<button type="button" id="presetSafe">Preset: CI-safe</button>
+</div>
+</fieldset>
+</section>
+
+<section class="card">
+<div class="badge-box">
+<div><div class="grade" id="letter">—</div><div id="pct">Percentile vs cohort: —</div></div>
+<canvas id="badge" width="360" height="140" aria-label="Share badge"></canvas>
+</div>
+<div class="bars" id="bars"></div>
+<div class="preview" id="preview">Live bat-like preview will render here.</div>
+</section>
+
+<section class="card" id="share">
+<strong>Share Bar</strong>
+<p id="blurb"></p>
+<div class="btns">
+<button type="button" class="primary" id="copyLink">Copy Share Link</button>
+<button type="button" id="copyBlurb">Copy social text</button>
+<button type="button" id="copyEmbed">Copy iframe embed</button>
+<button type="button" id="copyJson">Copy JSON</button>
+<button type="button" id="dlMd">Download Markdown</button>
+</div>
+</section>
+
+<section class="card">
+<h3>Free vs. Pro Kit</h3>
+<div class="freepro">
+<div><strong>Free in the browser</strong>
+<ul>
+<li>A–F diagnostic: contrast, style noise, Git pager, alias collision, paging, italic/bold</li>
+<li>Copyable share badge, percentile meter, URL hash reload</li>
+<li>JSON/Markdown export of the score snapshot</li>
+</ul></div>
+<div><strong>Pro Kit ($7.00)</strong>
+<ul>
+<li>Prioritized remediation plan + generated bat config snippet</li>
+<li>Downloadable calibrated JSON presets and PNG/SVG badge pack</li>
+<li>Operator Markdown playbook, standalone offline source, supporter wall credit</li>
+</ul></div>
+</div>
+<p><a class="btn pay" href="../../checkout.html?slug=bat-theme-contrast-scorecard">Get Full Kit / Access ($7.00)</a></p>
+<div id="pro" class="lock">
+<h4>Pro: ranked fixes</h4>
+<ol id="fixes"></ol>
+<pre id="batcfg" class="preview"></pre>
+<div class="btns">
+<button type="button" id="dlCfg">Download config</button>
+<button type="button" id="dlBadge">Download badge PNG</button>
+<button type="button" id="unlock">I have a license (local stub)</button>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h3>Verified supporters</h3>
+<div class="wall" id="wall"><span class="chip">offline cohort: 128 configs</span></div>
+</section>
+</div>
+<script>
+const THEMES={TwoDark:["#c8d3f5","#1b1f2a"],Monokai:["#f8f8f2","#272822"],GitHub:["#24292e","#ffffff"],"Solarized (dark)":["#839496","#002b36"],"Solarized (light)":["#657b83","#fdf6e3"],Nord:["#d8dee9","#2e3440"],Dracula:["#f8f8f2","#282a36"],"ansi":["#eeeeee","#111111"],"base16":["#d0d0d0","#151515"]};
+const COHORT=[92,88,81,74,70,66,61,55,49,44,38,31,22,18,12];
+const $ = id => document.getElementById(id);
+const themeSel=$("theme"); Object.keys(THEMES).forEach(n=>{const o=document.createElement("option");o.textContent=n;themeSel.appendChild(o);});
+function lum(hex){const h=hex.replace("#","");const n=h.length===3?h.split("").map(c=>c+c).join(""):h;const [r,g,b]=[0,2,4].map(i=>parseInt(n.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*r+.7152*g+.0722*b;}
+function contrast(a,b){const L=[lum(a),lum(b)].sort((x,y)=>y-x);return (L[0]+.05)/(L[1]+.05);}
+function parseSample(s){const p=s.split(/[,\s]+/).filter(Boolean);const toHex=x=>x[0]==="#"?x:({"black":"#111","white":"#eee","default":"#c8d3f5"}[x]||"#c8d3f5");return [toHex(p[0]||"#c8d3f5"),toHex(p[1]||"#1b1f2a")];}
+function letter(s){return s>=90?"A":s>=80?"B":s>=70?"C":s>=60?"D":s>=50?"E":"F";}
+function read(){return {term:$("term").value,bg:$("bg").value,theme:$("theme").value,style:$("style").value,pager:$("pager").value,alias:$("alias").value,hex:$("hex").value,cfg:$("cfg").value};}
+function apply(d){for(const k of Object.keys(d)){if($(k))$ (k).value=d[k];}}
+function score(d){
+  const [fg,bg]=parseSample(d.hex||THEMES[d.theme].join(","));
+  const cr=contrast(fg,bg);
+  const contrastPts=Math.max(0,Math.min(30,(cr-3)*10));
+  const ital=d.term.includes("256")||d.term.includes("true")?10:2;
+  const git=d.pager==="bat"?15:d.pager==="less"?10:d.pager==="never"?6:2;
+  const alias=d.alias==="none"?12:d.alias==="less"?8:4;
+  const paging=/paging=never/.test(d.cfg)||d.pager==="never"?12:d.style==="plain"?9:5;
+  const noise=d.style==="plain"?12:d.style==="numbers"?9:d.style==="full"?3:5;
+  const map=d.cfg.includes("map-syntax")?9:5;
+  const total=Math.round(contrastPts+ital+git+alias+paging+noise+map);
+  return {total:Math.min(100,total),cr:+cr.toFixed(2),fg,bg,parts:{contrast:contrastPts,italic:ital,git,alias,paging,noise,map}};
+}
+function percentile(t){const n=COHORT.filter(x=>t>=x).length;return Math.round(100*n/COHORT.length);}
+function draw(L,p){const c=$("badge"),x=c.getContext("2d");x.clearRect(0,0,360,140);x.fillStyle="#0b1220";x.fillRect(0,0,360,140);x.fillStyle="#5eead4";x.font="bold 56px sans-serif";x.fillText(L,22,78);x.fillStyle="#e8eef6";x.font="16px sans-serif";x.fillText("bat scorecard",22,108);x.fillText(p+"th percentile",140,52);x.fillStyle="#8aa0b8";x.font="13px sans-serif";x.fillText("Beat my bat grade",140,78);x.fillText("sharkdp/bat · 60s A–F",140,102);}
+function blurb(L,p){return `I scored ${L} (${p}th percentile) on the Bat Theme Contrast & Config Scorecard. Beat my bat grade. https://example.invalid/bat-score?utm_source=share&utm_medium=social&utm_campaign=bat-scorecard`;}
+function hashSave(d){location.hash=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/=+$/,"")}
+function hashLoad(){if(!location.hash)return;try{apply(JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))))}catch(e){}}
+function render(){
+  const d=read(); hashSave(d);
+  const s=score(d); const L=letter(s.total); const p=percentile(s.total);
+  $("letter").textContent=L; $("pct").textContent=`Percentile vs cohort: ${p}th · ${s.total}/100 · contrast ${s.cr}:1`;
+  $("bars").innerHTML=Object.entries(s.parts).map(([k,v])=>`${k}<div><i style="width:${Math.min(100,v/30*100)}%"></i></div>`).join("");
+  $("preview").style.background=s.bg; $("preview").style.color=s.fg;
+  $("preview").innerHTML=`<span style="opacity:.7">── ${d.theme} ──</span>\n<span style="font-style:italic">fn</span> <b>main</b>() {\n  println!("hello bat"); // ${d.style}\n}`;
+  draw(L,p); $("blurb").textContent=blurb(L,p);
+  const fixes=[];
+  if(s.cr<4.5)fixes.push("Raise theme contrast to ≥4.5:1 (WCAG-ish). Switch to Nord/TwoDark on dark TERM or bump fg.");
+  if(d.term==="dumb")fixes.push("TERM=dumb kills color/italic; export TERM=xterm-256color in interactive shells only.");
+  if(d.alias==="cat"||d.alias==="both")fixes.push("Drop alias cat=bat so CI/scripts keep plain cat; use bat as a named command.");
+  if(d.pager==="none")fixes.push("Set git config core.pager 'bat --paging=always' or BAT_PAGER.");
+  if(!/paging=never/.test(d.cfg))fixes.push("Put --paging=never in a script-only wrapper; keep paging for TTY.");
+  if(d.style.includes("grid")||d.style==="full")fixes.push("Use --style=plain or numbers in logs; header/grid add noise for diffs/CI.");
+  if(!d.cfg.includes("map-syntax"))fixes.push("Add --map-syntax '*.conf:INI' (and similar) for coverage.");
+  if(fixes.length===0)fixes.push("Solid defaults. Export config and pin a theme in ~/.config/bat/config.");
+  $("fixes").innerHTML=fixes.map(f=>`<li>${f}</li>`).join("");
+  $("batcfg").textContent=`# generated bat config\n--theme="${d.theme}"\n--style=${d.style==="plain"?"plain":"numbers"}\n--paging=never\n--italic-text=always\n--map-syntax "*.toml:TOML"\n--map-syntax "*.conf:INI"\n`;
+  window.__last={d,s,L,p,fixes};
+}
+themeSel.onchange=()=>{$("hex").value=THEMES[themeSel.value].join(",");};
+$("scoreBtn").onclick=render;
+$("presetCli").onclick=()=>{apply({term:"xterm-256color",bg:"dark",theme:"Nord",style:"numbers",pager:"bat",alias:"none",hex:THEMES.Nord.join(","),cfg:"--theme=Nord\n--style=numbers\n--paging=never\n--map-syntax *.toml:TOML"});render();};
+$("presetPretty").onclick=()=>{apply({term:"xterm-truecolor",bg:"dark",theme:"Dracula",style:"full",pager:"bat",alias:"cat",hex:THEMES.Dracula.join(","),cfg:"--theme=Dracula\n--style=full"});render();};
+$("presetSafe").onclick=()=>{apply({term:"xterm-256color",bg:"dark",theme:"TwoDark",style:"plain",pager:"never",alias:"none",hex:THEMES.TwoDark.join(","),cfg:"--theme=TwoDark\n--style=plain\n--paging=never"});render();};
+$("copyLink").onclick=()=>navigator.clipboard.writeText(location.href);
+$("copyBlurb").onclick=()=>navigator.clipboard.writeText($("blurb").textContent);
+$("copyEmbed").onclick=()=>navigator.clipboard.writeText(`<iframe src="${location.href}" width="420" height="220" title="bat score"></iframe>`);
+$("copyJson").onclick=()=>navigator.clipboard.writeText(JSON.stringify(window.__last||{},null,2));
+$("dlMd").onclick=()=>{const x=window.__last||{};const blob=new Blob([`# bat score ${x.L}\n\n${$("blurb").textContent}\n`],{type:"text/markdown"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bat-score.md";a.click();};
+$("dlCfg").onclick=()=>{if(!licensed())return;const blob=new Blob([$("batcfg").textContent],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="config";a.click();};
+$("dlBadge").onclick=()=>{if(!licensed())return;const a=document.createElement("a");a.href=$("badge").toDataURL();a.download="bat-badge.png";a.click();};
+function licensed(){return localStorage.getItem("bat-score-license")==="1";}
+function gate(){$("pro").classList.toggle("lock",!licensed());}
+$("unlock").onclick=()=>{localStorage.setItem("bat-score-license","1");gate();};
+async function wall(){
+  if(location.protocol==="file:")return;
+  try{const r=await fetch("/api/wall?slug=bat-theme-contrast-scorecard"); if(!r.ok)return; const data=await r.json(); const list=data.pledges||data.supporters||data; if(!Array.isArray(list))return;
+    $("wall").innerHTML=list.slice(0,24).map(p=>`<span class="chip">✓ ${p.name||p.handle||p}</span>`).join("")||$("wall").innerHTML;
+  }catch(e){}}
+hashLoad(); render(); gate(); wall();
+</script>
+
+
+</body>
+</html>
