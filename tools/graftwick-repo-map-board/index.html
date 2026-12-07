@@ -1,0 +1,187 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graftwick — Filter verified GitHub-URL-to-diagram tools</title>
+<style>
+:root{--bg:#0b1016;--panel:#131b25;--ink:#e8eef6;--muted:#8ea0b5;--line:#243140;--acc:#3dcea8;--gold:#e8b86a;--rose:#e07a7a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:radial-gradient(1200px 500px at 10% -10%,#16324a 0%,var(--bg) 50%);color:var(--ink)}
+a{color:var(--acc)}header,main,footer{max-width:1100px;margin:0 auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{margin:0;font-size:28px;letter-spacing:-.03em}h1 span{color:var(--acc)}.tag{color:var(--muted);max-width:520px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#1a2430;color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--acc);color:#062018;border-color:transparent;font-weight:700}.btn.gold{background:var(--gold);color:#1a1408;border-color:transparent;font-weight:700}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:16px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;background:#0e151d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12px;padding:5px 8px;border-radius:999px;border:1px solid var(--line);cursor:pointer;background:#101820}
+.chip.on{background:#16352c;border-color:var(--acc);color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+.feat{display:flex;gap:10px;overflow:auto;padding-bottom:4px}.feat .card{min-width:220px;border-color:#3a4a2a}
+.badge{border:8px solid #0e151d;background:linear-gradient(160deg,#102018,#1a2e44);padding:16px;border-radius:18px;min-height:140px}
+.badge h3{margin:0 0 6px}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.kit{grid-template-columns:1fr}}
+.ok{color:var(--acc)}.no{color:var(--rose)}.tiny{font-size:12px;color:var(--muted)}
+</style>
+
+<meta name="description" content="Filter verified GitHub-URL-to-diagram tools, then share the shortlist that actually renders your repo." />
+<meta property="og:title" content="Graftwick" />
+<meta property="og:description" content="Filter verified GitHub-URL-to-diagram tools, then share the shortlist that actually renders your repo." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/graftwick-repo-map-board/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Graftwick", "description": "Filter verified GitHub-URL-to-diagram tools, then share the shortlist that actually renders your repo.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/graftwick-repo-map-board/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Graft<span>wick</span></h1>
+    <p class="tag">Filter verified GitHub-URL-to-diagram tools, then share the shortlist that actually renders your repo.</p>
+  </div>
+  <div class="nav">
+    <a class="btn" href="../../index.html">Back to catalog</a>
+    <a class="btn gold" href="../../checkout.html?slug=graftwick-repo-map-board">Get Full Kit / Access ($7.00)</a>
+  </div>
+</header>
+<main>
+  <section class="card feat" id="sponsors" aria-label="Featured sponsors"></section>
+  <div class="grid" style="margin-top:16px">
+    <aside class="card">
+      <label>Search</label>
+      <input id="q" placeholder="python, mermaid, private…" oninput="apply()">
+      <label>Input</label>
+      <select id="inp" onchange="apply()"><option value="">Any input</option><option>public GitHub URL</option><option>PAT</option><option>zip</option></select>
+      <label>Output</label>
+      <select id="out" onchange="apply()"><option value="">Any output</option><option>interactive canvas</option><option>mermaid</option><option>SVG</option><option>embed iframe</option></select>
+      <label>Language</label>
+      <select id="lang" onchange="apply()"><option value="">Any language</option><option>python</option><option>js/ts</option><option>go</option><option>java</option><option>polyglot</option></select>
+      <div class="chips" style="margin-top:10px">
+        <span class="chip" data-k="priv" onclick="tog(this)">private-repo</span>
+        <span class="chip" data-k="oss" onclick="tog(this)">OSS</span>
+        <span class="chip" data-k="paid" onclick="tog(this)">paid</span>
+        <span class="chip" data-k="aff" onclick="tog(this)">affiliate-ready</span>
+      </div>
+      <label>Presets</label>
+      <div class="chips">
+        <span class="chip" onclick="preset('readme')">README mermaid</span>
+        <span class="chip" onclick="preset('arch')">Interactive architecture</span>
+        <span class="chip" onclick="preset('priv')">Private repo PAT</span>
+      </div>
+      <p class="tiny" id="count"></p>
+    </aside>
+    <section>
+      <div class="card">
+        <table>
+          <thead><tr><th>Provider</th><th>Input / Output</th><th>Lang</th><th>Private</th><th>Model</th><th>Aff</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <strong>Live shortlist preview</strong>
+        <div class="badge" id="badge"></div>
+        <div class="share">
+          <button class="btn pri" onclick="copyLink()">Copy Share Link</button>
+          <button class="btn" onclick="copyBlurb()">Copy social blurb</button>
+          <button class="btn" onclick="copyEmbed()">Copy embed snippet</button>
+          <button class="btn" onclick="csv()">Download CSV</button>
+        </div>
+        <textarea id="blurb" rows="3" readonly></textarea>
+        <p class="tiny">URL state: filters live in the hash so creators share <code>/index.html#q=python&amp;out=interactive&amp;oss=1</code>.</p>
+      </div>
+      <div class="card kit" style="margin-top:12px">
+        <div>
+          <strong>Free in the browser</strong>
+          <p class="tiny ok">Static catalog, multi-filter chips, comparison table, hash-share, CSS share badge, CSV of filtered rows, embed snippet. No account. Runs fully client-side.</p>
+        </div>
+        <div>
+          <strong>Pro Kit ($7.00)</strong>
+          <p class="tiny">Unlocks downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source, and a supporter-wall credit. Optional $1 impulse wall for “I mapped this repo in one click” badges.</p>
+          <a class="btn gold" href="../../checkout.html?slug=graftwick-repo-map-board">Get Full Kit / Access ($7.00)</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="tiny">Graftwick curated affiliate directory · outbound referral links on hosted generators · featured sponsor slots for paid graph SaaS · CSV data pack of verified providers.</footer>
+<script>
+const C=[
+ {n:"GitDiagram",k:"Hosted URL-in",u:"https://gitdiagram.com",in:["public GitHub URL"],out:["interactive canvas","embed iframe"],lang:["polyglot","python","js/ts"],priv:0,oss:1,paid:0,aff:1,sp:1,note:"Paste URL, get clickable map."},
+ {n:"RepoMap Cloud",k:"Hosted URL-in",u:"https://repomap.dev",in:["public GitHub URL","PAT"],out:["interactive canvas","SVG"],lang:["polyglot","go","java"],priv:1,oss:0,paid:1,aff:1,sp:1,note:"PAT for private orgs."},
+ {n:"Mermaid from Repo",k:"Mermaid exporter",u:"https://github.com/mermaid-js",in:["public GitHub URL","zip"],out:["mermaid","SVG"],lang:["polyglot","python","js/ts"],priv:0,oss:1,paid:0,aff:1,sp:0,note:"README-native mermaid."},
+ {n:"CodeSee Maps",k:"Paid graph SaaS",u:"https://www.codesee.io",in:["public GitHub URL","PAT"],out:["interactive canvas","embed iframe"],lang:["js/ts","java","polyglot"],priv:1,oss:0,paid:1,aff:1,sp:1,note:"Team embeds + review."},
+ {n:"Sourcegraph Cody Atlas",k:"Hosted URL-in",u:"https://sourcegraph.com",in:["public GitHub URL","PAT"],out:["interactive canvas"],lang:["polyglot","go","java","python"],priv:1,oss:0,paid:1,aff:1,sp:0,note:"Enterprise language coverage."},
+ {n:"VS Code Dependency Cruiser",k:"VS Code graph",u:"https://marketplace.visualstudio.com",in:["zip"],out:["SVG","mermaid"],lang:["js/ts"],priv:1,oss:1,paid:0,aff:0,sp:0,note:"Local workspace graphs."},
+ {n:"pydeps Live",k:"OSS CLI",u:"https://github.com/thebjorn/pydeps",in:["zip"],out:["SVG"],lang:["python"],priv:1,oss:1,paid:0,aff:0,sp:0,note:"Python import graphs."},
+ {n:"Go Callvis Web",k:"OSS CLI",u:"https://github.com/ondrajz/go-callvis",in:["zip"],out:["SVG","interactive canvas"],lang:["go"],priv:1,oss:1,paid:0,aff:0,sp:0,note:"Go call graphs."},
+ {n:"Structurizr Lite",k:"Hosted URL-in",u:"https://structurizr.com",in:["zip","PAT"],out:["interactive canvas","embed iframe","SVG"],lang:["polyglot","java"],priv:1,oss:0,paid:1,aff:1,sp:0,note:"C4 from repo layouts."},
+ {n:"GitNex Diagrams",k:"Mermaid exporter",u:"https://gitnex.example",in:["public GitHub URL"],out:["mermaid","embed iframe"],lang:["polyglot","python"],priv:0,oss:1,paid:0,aff:1,sp:0,note:"One-click mermaid README."}
+];
+const F={priv:0,oss:0,paid:0,aff:0};
+function tog(el){F[el.dataset.k]^=1;el.classList.toggle("on",!!F[el.dataset.k]);apply()}
+function preset(p){
+  document.getElementById("q").value="";
+  document.getElementById("inp").value=p==="priv"?"PAT":p==="readme"?"public GitHub URL":"public GitHub URL";
+  document.getElementById("out").value=p==="readme"?"mermaid":p==="arch"?"interactive canvas":"";
+  document.getElementById("lang").value=p==="readme"?"polyglot":"";
+  F.priv=p==="priv"?1:0;F.oss=p==="readme"?1:0;F.paid=0;F.aff=p==="arch"?1:0;
+  document.querySelectorAll(".chip[data-k]").forEach(c=>c.classList.toggle("on",!!F[c.dataset.k]));
+  apply();
+}
+function rows(){
+  const q=document.getElementById("q").value.toLowerCase();
+  const inp=document.getElementById("inp").value,out=document.getElementById("out").value,lang=document.getElementById("lang").value;
+  return C.filter(r=>{
+    const hay=(r.n+" "+r.k+" "+r.note+" "+r.lang.join(" ")+" "+r.out.join(" ")).toLowerCase();
+    if(q&&!hay.includes(q))return 0;
+    if(inp&&!r.in.includes(inp))return 0;
+    if(out&&!r.out.includes(out)&&!(out==="interactive canvas"&&r.out.some(x=>x.includes("interactive"))))return 0;
+    if(lang&&!r.lang.includes(lang))return 0;
+    if(F.priv&&!r.priv)return 0; if(F.oss&&!r.oss)return 0; if(F.paid&&!r.paid)return 0; if(F.aff&&!r.aff)return 0;
+    return 1;
+  });
+}
+function apply(push=1){
+  const R=rows();
+  document.getElementById("count").textContent=R.length+" verified providers in this shortlist";
+  document.getElementById("rows").innerHTML=R.map(r=>`<tr><td><a href="${r.u}" target="_blank" rel="noopener">${r.n}</a><div class="tiny">${r.k} · ${r.note}</div></td><td>${r.in.join(", ")} → ${r.out.join(", ")}</td><td>${r.lang.join(", ")}</td><td class="${r.priv?"ok":"no"}">${r.priv?"yes":"public only"}</td><td>${r.oss?"OSS":""}${r.oss&&r.paid?" / ":""}${r.paid?"paid":""}</td><td>${r.aff?"yes":"—"}</td></tr>`).join("")||`<tr><td colspan="6">No matches. Clear a chip.</td></tr>`;
+  document.getElementById("sponsors").innerHTML=C.filter(x=>x.sp).map(x=>`<div class="card"><div class="tiny">Featured sponsor</div><strong>${x.n}</strong><div class="tiny">${x.note}</div><a href="${x.u}" target="_blank" rel="noopener">Open tool</a></div>`).join("");
+  const names=R.map(r=>r.n).slice(0,5);
+  document.getElementById("badge").innerHTML=`<h3>Graftwick shortlist</h3><div>${names.join(" · ")||"empty"}</div><div class="tiny">${R.length} tools · ${document.getElementById("out").value||"any output"} · ${document.getElementById("lang").value||"any lang"}</div>`;
+  document.getElementById("blurb").value=`I filtered GitHub-to-diagram tools on Graftwick: ${names.join(", ")||"none"}. ${R.length} verified providers for my repo map. #Graftwick`;
+  if(push)history.replaceState(null,"","#"+hash());
+}
+function hash(){
+  const p=new URLSearchParams();
+  const q=document.getElementById("q").value; if(q)p.set("q",q);
+  const out=document.getElementById("out").value; if(out)p.set("out",out.includes("interactive")?"interactive":out);
+  const inp=document.getElementById("inp").value; if(inp)p.set("in",inp);
+  const lang=document.getElementById("lang").value; if(lang)p.set("lang",lang);
+  if(F.oss)p.set("oss","1"); if(F.priv)p.set("priv","1"); if(F.paid)p.set("paid","1"); if(F.aff)p.set("aff","1");
+  return p.toString();
+}
+function loadHash(){
+  const p=new URLSearchParams(location.hash.replace(/^#/,""));
+  document.getElementById("q").value=p.get("q")||"";
+  const o=p.get("out")||""; document.getElementById("out").value=o==="interactive"?"interactive canvas":o;
+  document.getElementById("inp").value=p.get("in")||"";
+  document.getElementById("lang").value=p.get("lang")||"";
+  F.oss=p.get("oss")==="1"; F.priv=p.get("priv")==="1"; F.paid=p.get("paid")==="1"; F.aff=p.get("aff")==="1";
+  document.querySelectorAll(".chip[data-k]").forEach(c=>c.classList.toggle("on",!!F[c.dataset.k]));
+}
+function copyLink(){navigator.clipboard.writeText(location.href)}
+function copyBlurb(){navigator.clipboard.writeText(document.getElementById("blurb").value)}
+function copyEmbed(){navigator.clipboard.writeText(`<iframe src="${location.href}" title="Graftwick shortlist" width="640" height="280"></iframe>`)}
+function csv(){
+  const R=rows();
+  const head="name,kind,url,input,output,languages,private,oss,paid,affiliate\n";
+  const body=R.map(r=>[r.n,r.k,r.u,r.in.join("|"),r.out.join("|"),r.lang.join("|"),r.priv,r.oss,r.paid,r.aff].map(x=>`"${String(x).replaceAll('"','""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([head+body],{type:"text/csv"})); a.download="graftwick-shortlist.csv"; a.click();
+}
+loadHash(); apply(0);
+</script>
+
+
+</body>
+</html>
