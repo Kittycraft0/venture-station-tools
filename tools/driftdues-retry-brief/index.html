@@ -1,0 +1,134 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DriftDues — Failed invoice leakage audit</title>
+<style>
+:root{--bg:#0b0f14;--card:#141b24;--line:#243041;--tx:#e8eef6;--mut:#8ea0b5;--ok:#3dcf8e;--warn:#e6b84c;--bad:#ef6b6b;--acc:#5b9dff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:var(--acc)}header,main,footer{max-width:980px;margin:0 auto;padding:20px}
+h1{font-size:1.7rem;margin:.2rem 0} .tag{color:var(--mut);margin:0 0 1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;font-size:.8rem;color:var(--mut);margin:8px 0 4px}
+input,select,button,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0e151d;color:var(--tx)}
+.row{display:flex;gap:8px;flex-wrap:wrap} .row>*{flex:1;min-width:120px}
+button{cursor:pointer;background:#1c2a3d} .pri{background:var(--acc);color:#071018;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .kpi div{background:#0e151d;border-radius:8px;padding:10px}
+.kpi b{display:block;font-size:1.15rem} .g-g{color:var(--ok)}.g-y{color:var(--warn)}.g-r{color:var(--bad)}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .share button,.share a{width:auto}
+.freepro{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.freepro{grid-template-columns:1fr}}
+#brief{background:#0e151d;padding:16px;border-radius:8px} #badge{width:100%;height:72px}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+@media print{body{background:#fff;color:#111}header,.no-print,nav,form,.share,.freepro,footer{display:none!important}#brief{color:#111;background:#fff;border:0}}
+</style>
+
+<meta name="description" content="Price the monthly cash you leave on failed invoices before finance asks why MRR slipped." />
+<meta property="og:title" content="DriftDues" />
+<meta property="og:description" content="Price the monthly cash you leave on failed invoices before finance asks why MRR slipped." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/driftdues-retry-brief/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DriftDues", "description": "Price the monthly cash you leave on failed invoices before finance asks why MRR slipped.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/driftdues-retry-brief/index.html", "offers": {"@type": "Offer", "price": "12.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header class="no-print">
+  <nav class="nav"><a href="../../index.html">← Catalog</a>
+  <a class="pri" style="width:auto;padding:8px 14px;border-radius:8px;text-decoration:none" href="../../checkout.html?slug=driftdues-retry-brief">Get Full Kit / Access ($12.00)</a></nav>
+  <h1>DriftDues</h1>
+  <p class="tag">Price the monthly cash you leave on failed invoices before finance asks why MRR slipped.</p>
+</header>
+<main>
+<section class="grid">
+<form class="card no-print" id="f">
+  <strong>Invoice leakage audit</strong>
+  <div class="row">
+    <button type="button" data-p="indie">Indie SaaS</button>
+    <button type="button" data-p="ops">Two-person ops</button>
+    <button type="button" data-p="stripe">Weekend Stripe</button>
+  </div>
+  <label>Monthly invoices</label><input id="inv" type="number" min="1" value="420">
+  <label>Average invoice (USD)</label><input id="aov" type="number" min="1" step="0.01" value="89">
+  <label>Fail rate (%)</label><input id="fail" type="range" min="0.5" max="20" step="0.1" value="5.5"><span id="failv"></span>
+  <label>Current retry waves</label><select id="waves"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+  <label>Recovery lift per extra wave (%)</label><input id="lift" type="number" min="1" max="40" value="18">
+  <label>Hours/month chasing cards</label><input id="hrs" type="number" min="0" step="0.5" value="12">
+  <p class="tag" style="margin-top:10px">Live preview updates as you type. Last audit saved in this browser.</p>
+</form>
+<div class="card">
+  <strong>Live output</strong>
+  <div class="kpi" id="kpis"></div>
+  <div id="brief"></div>
+  <svg id="badge" class="no-print" role="img" aria-label="leak badge"></svg>
+  <div class="share no-print" id="sharebar"></div>
+  <div class="row no-print" style="margin-top:8px">
+    <button type="button" id="csv">Download CSV</button>
+    <button type="button" id="md">Copy Markdown</button>
+    <button type="button" id="json">Copy JSON</button>
+    <button type="button" id="png">Finance PNG card</button>
+  </div>
+</div>
+</section>
+<section class="card freepro no-print" style="margin-top:16px">
+  <div><h3>Free in the browser</h3><p>Volume, fail %, AOV, retry, and hours inputs. Live leakage, annual exposure, hours-to-cash, traffic-light grade, share link, SVG badge, CSV/JSON/Markdown copy, and on-screen exec brief.</p></div>
+  <div><h3>Pro Kit ($12)</h3><p>Printable PDF/HTML brief, branded share card, calibrated JSON presets, operator Markdown playbook, standalone offline source, and supporter wall credit. Gated print/export of the finance-ready pack.</p>
+  <a class="pri" style="display:inline-block;width:auto;padding:8px 14px;text-decoration:none;margin-top:8px" href="../../checkout.html?slug=driftdues-retry-brief">Get Full Kit / Access ($12.00)</a></div>
+</section>
+</main>
+<footer class="no-print"><p>DriftDues · client-side ROI audit · $12 Pro Kit · <a href="../../index.html">Back to catalog</a></p></footer>
+<canvas id="cv" width="880" height="420" class="no-print" hidden></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const P={indie:{inv:180,aov:49,fail:6.2,waves:1,lift:22,hrs:8},ops:{inv:900,aov:129,fail:4.1,waves:2,lift:16,hrs:18},stripe:{inv:60,aov:39,fail:8.5,waves:1,lift:20,hrs:4}};
+const cadence=["Day 0 fail","+1d Smart Retry","+3d email + retry","+7d dunning","+14d last-chance"];
+function n(v){return Math.max(0,+v||0)}
+function money(x){return '$'+Math.round(x).toLocaleString()}
+function read(){return{inv:n($('inv').value),aov:n($('aov').value),fail:n($('fail').value),waves:n($('waves').value),lift:n($('lift').value)/100,hrs:n($('hrs').value)}}
+function calc(s){
+  const vol=s.inv*s.aov, failed=vol*(s.fail/100), extra=Math.max(0,3-s.waves);
+  const rec=failed*(1-Math.pow(1-s.lift,extra)), leak=Math.max(0,failed-rec*0.35);
+  const annual=leak*12, htc=s.hrs?leak/s.hrs:leak;
+  const grade=leak/vol>=0.05?'R':leak/vol>=0.025?'Y':'G';
+  return{vol,failed,rec,leak,annual,htc,grade,extra}
+}
+function gradeLabel(g){return g==='G'?'GREEN · contained':g==='Y'?'AMBER · finance will notice':'RED · silent write-off'}
+function blurb(s,c){return `DriftDues audit: ${s.inv} invoices/mo at ${money(s.aov)} with ${s.fail}% fail. Monthly leakage ${money(c.leak)} (${money(c.annual)}/yr). ${s.waves} retry wave(s); ${c.extra} extra wave(s) recover ~${money(c.rec)}. Hours-to-cash ${money(c.htc)}/hr.`}
+function hash(s){return '#'+btoa(unescape(encodeURIComponent(JSON.stringify(s))))}
+function apply(s){['inv','aov','fail','waves','lift','hrs'].forEach(k=>{if(k==='lift')$('lift').value=Math.round(s.lift*100);else $(k).value=s[k]});render()}
+function render(){
+  const s=read(),c=calc(s);$('failv').textContent=s.fail+'%';
+  localStorage.setItem('driftdues',JSON.stringify(s));
+  const gc=c.grade==='G'?'g-g':c.grade==='Y'?'g-y':'g-r';
+  $('kpis').innerHTML=`<div><small>Monthly leak</small><b class="${gc}">${money(c.leak)}</b></div><div><small>Annual exposure</small><b>${money(c.annual)}</b></div><div><small>Hours-to-cash</small><b>${money(c.htc)}/hr</b></div>`;
+  $('brief').innerHTML=`<h2>Executive brief</h2><p>Failed charges, expired cards, and one-and-done retries look like churn. At ${s.fail}% fail on ${s.inv} invoices, you write off ${money(c.failed)} of attempted volume before recovery. Traffic light: <b class="${gc}">${gradeLabel(c.grade)}</b>.</p>
+  <table><thead><tr><th>Metric</th><th>USD</th></tr></thead><tbody>
+  <tr><td>Invoice volume</td><td>${money(c.vol)}</td></tr><tr><td>Failed charges</td><td>${money(c.failed)}</td></tr>
+  <tr><td>Recoverable with extra waves</td><td>${money(c.rec)}</td></tr><tr><td>Net monthly leakage</td><td>${money(c.leak)}</td></tr>
+  <tr><td>Annual exposure</td><td>${money(c.annual)}</td></tr></tbody></table>
+  <p><b>Recommended retry cadence:</b> ${cadence.slice(0,Math.min(5,s.waves+c.extra+1)).join(' → ')}.</p>
+  <p>Payback of enabling dunning: if Pro Kit + retries recover 35% of remaining fail, monthly cash-back ≈ ${money(c.rec*0.35)} vs $12 kit. Ops currently spend ${s.hrs}h chasing cards.</p>`;
+  const bx=`Failed-invoice leak: ${money(c.leak)}/mo`;
+  $('badge').innerHTML=`<rect width="100%" height="100%" rx="10" fill="#1c2a3d"/><text x="16" y="44" fill="#e8eef6" font-size="22" font-family="system-ui">${bx}</text>`;
+  const url=location.href.split('#')[0]+hash(s);
+  $('sharebar').innerHTML=`<button type="button" class="pri" id="copylink">Copy Share Link</button>
+  <button type="button" id="copyblurb">Copy LinkedIn/Slack blurb</button>
+  <span class="tag">${bx}</span>`;
+  $('copylink').onclick=()=>navigator.clipboard.writeText(url);
+  $('copyblurb').onclick=()=>navigator.clipboard.writeText(blurb(s,c)+' '+url);
+  window._dd={s,c,url,bx,blurb:blurb(s,c)};
+}
+function csv(){const{s,c}=window._dd;const rows=[['invoices',s.inv],['aov',s.aov],['fail_pct',s.fail],['waves',s.waves],['lift',s.lift],['hours',s.hrs],['monthly_leak',c.leak],['annual',c.annual],['hours_to_cash',c.htc],['grade',c.grade]];
+const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='driftdues-audit.csv';a.click()}
+function png(){const{s,c,bx}=window._dd,cv=$('cv'),x=cv.getContext('2d');x.fillStyle='#0b0f14';x.fillRect(0,0,880,420);x.fillStyle='#e8eef6';x.font='bold 36px system-ui';x.fillText('DriftDues · finance card',40,70);x.font='28px system-ui';x.fillText(bx,40,140);x.font='20px system-ui';x.fillText('Annual '+money(c.annual)+'  ·  '+gradeLabel(c.grade),40,200);x.fillText(s.inv+' inv · AOV '+money(s.aov)+' · fail '+s.fail+'% · '+s.waves+' waves',40,250);x.fillStyle='#5b9dff';x.fillRect(40,300,200,48);x.fillStyle='#071018';x.font='bold 18px system-ui';x.fillText('$12 Pro Kit',70,331);const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='driftdues-finance-card.png';a.click()}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p={...P[b.dataset.p]};p.lift=p.lift/100;apply(p)});
+['inv','aov','fail','waves','lift','hrs'].forEach(id=>$(id).addEventListener('input',render));
+$('csv').onclick=csv;$('md').onclick=()=>navigator.clipboard.writeText('# DriftDues\n\n'+window._dd.blurb+'\n\n'+window._dd.url);
+$('json').onclick=()=>navigator.clipboard.writeText(JSON.stringify(window._dd,null,2));$('png').onclick=png;
+try{const h=location.hash.slice(1);if(h)apply(JSON.parse(decodeURIComponent(escape(atob(h)))));else{const z=localStorage.getItem('driftdues');if(z)apply(JSON.parse(z));else render()}}catch(e){render()}
+</script>
+
+<section id="vs-pro-footer" style="max-width:960px;margin:28px auto 32px;padding:18px;background:#131a26;border:1px solid #233044;border-radius:12px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px"><div style="max-width:600px"><div style="font-size:12px;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Offline Pro Kit &middot; driftdues-retry-brief-pro-kit.zip ($12.00)</div><h3 style="margin:4px 0 6px;font-size:18px">Take DriftDues Offline + Automate Your Team Workflow</h3><ul style="margin:0;padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.55"><li><code>driftdues-retry-brief-offline.html</code> &mdash; standalone single-file white-label bundle (runs air-gapped)</li><li><code>presets.json</code> &mdash; 3 calibrated JSON presets mapped to interactive controls</li><li><code>automate.mjs</code> &mdash; zero-dependency Node CLI script for repeatable runs</li><li><code>playbook.md</code> &mdash; operator runbook &amp; internal team reuse license</li></ul></div><div style="display:flex;flex-direction:column;gap:8px;min-width:210px"><a href="../../checkout.html?slug=driftdues-retry-brief" data-vs-track="click" style="display:inline-block;text-align:center;padding:10px 14px;border-radius:8px;background:#38bdf8;color:#04121d;font-weight:700;text-decoration:none;font-size:13px">Unlock Pro Kit .zip ($12.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" data-vs-track="click" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600">Support on Ko-fi</a></div></div><div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">More Free Browser Tools</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a href="../../projects/whelkdraft-region-brief/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">WhelkDraft</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Preview this month’s AWS customer brief in-browser, then unlock the SOP, scripts, and CSV rows.</div></a><a href="../../projects/offerrung-loop-brief/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">OfferRung</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Grade your first-engineer hiring loop in 90 seconds—then ship a scoped fixer brief.</div></a><a href="../../projects/splitshore-hosting-brief/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">SplitShore</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Score your multi-model stack for EU-vs-US AI hosting leakage and print a one-page Article 28 do</div></a></div></div></section><!-- /vs-pro-footer -->
+
+</body>
+</html>
