@@ -1,5 +1,14 @@
 [
   {
+    "slug": "gsc-disavow-txt-formatter",
+    "title": "Disavow.txt Formatter & Validator",
+    "tagline": "Paste toxic domains, get a Google-legal disavow.txt in one click—hash-share the exact list with a teammate.",
+    "product_type": "freemium_daily_utility",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/gsc-disavow-txt-formatter/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=gsc-disavow-txt-formatter"
+  },
+  {
     "slug": "streamlit-config-toml-customizer",
     "title": "Streamlit config.toml Customizer & Launch Playbook",
     "tagline": "Live-tune theme, secrets, pages, and server flags, then unlock a $12 checklist, scripts, and CSV/Notion pack that ships a Streamlit app in minutes.",

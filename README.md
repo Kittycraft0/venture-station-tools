@@ -9,13 +9,14 @@ Every tool runs 100% client-side for free; `.zip` Pro Kits include a white-label
 
 ## All-Access Offline Bundle ($19)
 
-Get **all 47 offline HTML tools, calibrated JSON presets, Node CLI scripts, and a team reuse license** in a single download ($342+ combined value):  
+Get **all 48 offline HTML tools, calibrated JSON presets, Node CLI scripts, and a team reuse license** in a single download ($349+ combined value):  
 **[Unlock All-Access Bundle ($19.00)](https://venture-station.pages.dev/checkout.html?slug=all-access-bundle)**
 
 ## Live Tool Directory
 
 | Tool | Category | Pro Kit | Free Live Tool | Source & README | Summary |
 | --- | --- | ---: | --- | --- | --- |
+| **Disavow.txt Formatter & Validator** | `freemium_daily_utility` | [Get .zip ($7.00)](https://venture-station.pages.dev/checkout.html?slug=gsc-disavow-txt-formatter) | [Open Tool](https://venture-station.pages.dev/projects/gsc-disavow-txt-formatter/index.html) | [tools/gsc-disavow-txt-formatter](tools/gsc-disavow-txt-formatter/README.md) | Paste toxic domains, get a Google-legal disavow.txt in one click—hash-share the exact list with a teammate. |
 | **Streamlit config.toml Customizer & Launch Playbook** | `template_playbook_bundle` | [Get .zip ($12.00)](https://venture-station.pages.dev/checkout.html?slug=streamlit-config-toml-customizer) | [Open Tool](https://venture-station.pages.dev/projects/streamlit-config-toml-customizer/index.html) | [tools/streamlit-config-toml-customizer](tools/streamlit-config-toml-customizer/README.md) | Live-tune theme, secrets, pages, and server flags, then unlock a $12 checklist, scripts, and CSV/Notion pack that ships  |
 | **Git Fundamentals Grade Card** | `viral_scorecard_tool` | [Get .zip ($7.00)](https://venture-station.pages.dev/checkout.html?slug=git-fundamentals-grade-card) | [Open Tool](https://venture-station.pages.dev/projects/git-fundamentals-grade-card/index.html) | [tools/git-fundamentals-grade-card](tools/git-fundamentals-grade-card/README.md) | 60-second A–F Git mental-model scorecard with a copyable share badge—unlock the fix-order cheat sheet. |
 | **AI Agent Overnight Burn Estimator & Circuit Breaker Playbook** | `template_playbook_bundle` | [Get .zip ($12.00)](https://venture-station.pages.dev/checkout.html?slug=ai-agent-overnight-burn-estimator) | [Open Tool](https://venture-station.pages.dev/projects/ai-agent-overnight-burn-estimator/index.html) | [tools/ai-agent-overnight-burn-estimator](tools/ai-agent-overnight-burn-estimator/README.md) | Live A–F safety scorecard plus hours-to-runway preview; unlock the SOP/CSV pack that stops a $4,700 overnight tool-call  |
