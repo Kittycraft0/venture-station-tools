@@ -1,0 +1,191 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OakumGrade — A–F observability leak audit</title>
+<style>
+:root{--bg:#0d1210;--card:#151c18;--ink:#e8f0ea;--muted:#8aa090;--line:#243028;--ok:#3dcc7a;--warn:#e6b84d;--bad:#e85d5d;--acc:#6ee7b7}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}header,main,footer{max-width:920px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+h1{margin:0;font-size:1.7rem} .tag{color:var(--muted);margin:.2rem 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+label.tog{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+label.tog input{margin-top:3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.btn{background:#1e2a22;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button.pri,.btn.pri{background:#14532d;border-color:#166534}
+.grade{font-size:4rem;font-weight:800;line-height:1}
+.leaks li{margin:4px 0}
+pre{white-space:pre-wrap;background:#0a0f0c;padding:12px;border-radius:8px;max-height:280px;overflow:auto;font-size:12px}
+.share-card{width:100%;min-height:140px;border-radius:12px;padding:16px;background:linear-gradient(135deg,#123 0%,#14532d 100%);display:flex;justify-content:space-between;align-items:center}
+.badge{font:12px/1.3 monospace;background:#0a0f0c;padding:8px;border-radius:8px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=number],select{background:#0a0f0c;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px}
+</style>
+
+<meta name="description" content="A–F self-hosted observability leak audit that prints a copy-ready Netdata + Uptime Kuma fix brief." />
+<meta property="og:title" content="OakumGrade" />
+<meta property="og:description" content="A–F self-hosted observability leak audit that prints a copy-ready Netdata + Uptime Kuma fix brief." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/oakumgrade-observe-brief/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OakumGrade", "description": "A–F self-hosted observability leak audit that prints a copy-ready Netdata + Uptime Kuma fix brief.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/oakumgrade-observe-brief/index.html", "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <h1>OakumGrade</h1>
+      <p class="tag">A–F self-hosted observability leak audit that prints a copy-ready Netdata + Uptime Kuma fix brief.</p>
+    </div>
+    <a href="../../index.html">← Back</a>
+  </div>
+</header>
+<main>
+<section class="card">
+  <div class="row">
+    <strong>Presets</strong>
+    <button type="button" id="pHomelab">Homelab</button>
+    <button type="button" id="pSaaS">Indie SaaS</button>
+    <button type="button" id="pMsp">Weekend MSP</button>
+    <button type="button" id="pWorst">Silent paging</button>
+  </div>
+</section>
+<section class="card">
+  <h2>12-toggle diagnostic</h2>
+  <div class="grid" id="toggles"></div>
+  <div class="row" style="margin-top:12px">
+    <label>Hourly downtime $ <input type="number" id="hourly" value="180" min="1"></label>
+    <label>Hours to detect <input type="number" id="htd" value="6" min="0.5" step="0.5"></label>
+    <label>Incidents / year <input type="number" id="inc" value="4" min="1"></label>
+    <label>Second-monitor hrs <input type="number" id="fixhrs" value="8" min="1"></label>
+  </div>
+</section>
+<section class="card">
+  <div class="row">
+    <div class="grade" id="grade">C</div>
+    <div>
+      <div id="scoreline">Score 0</div>
+      <div class="muted" id="roi"></div>
+    </div>
+  </div>
+  <h3>Leaks</h3>
+  <ul class="leaks" id="leaks"></ul>
+</section>
+<section class="card">
+  <h2>Share Bar</h2>
+  <div class="share-card" id="shareCard">
+    <div>
+      <div style="opacity:.8">OakumGrade</div>
+      <div style="font-size:2.4rem;font-weight:800" id="scGrade">C</div>
+      <div id="scLeaks"></div>
+    </div>
+    <div class="badge" id="embedBadge">&lt;iframe src="" width="280" height="80"&gt;&lt;/iframe&gt;</div>
+  </div>
+  <p id="social"></p>
+  <div class="row">
+    <button type="button" class="pri" id="copyLink">Copy Share Link</button>
+    <button type="button" id="copyBlurb">Copy social text</button>
+    <button type="button" id="copyMd">Copy brief</button>
+    <button type="button" id="dlMd">Download .md</button>
+    <button type="button" id="dlJson">Download JSON</button>
+  </div>
+</section>
+<section class="card">
+  <h2>Live brief preview</h2>
+  <pre id="preview"></pre>
+</section>
+<section class="card vs">
+  <div>
+    <h3>Free in the browser</h3>
+    <p>A–F scoring, leak list, ROI math, hash-encoded share URL, CSS share card, copy/download Markdown brief, and iframe badge snippet. All heuristics run locally.</p>
+  </div>
+  <div>
+    <h3>Pro Kit ($9–$12)</h3>
+    <p>Downloadable calibrated JSON presets, operator Markdown playbook with YAML/JSON starter snippets, standalone offline source, freelance intake form, and supporter wall credit.</p>
+    <a class="btn pri" href="../../checkout.html?slug=oakumgrade-observe-brief">Get Full Kit / Access ($9.00)</a>
+    <button type="button" id="unlock">I paid — unlock Pro locally</button>
+    <p id="proState" class="tag"></p>
+  </div>
+</section>
+</main>
+<footer class="card">OakumGrade · client-side only · $9 diagnostic unlocks the printable brief · optional $12 Pro Kit on Ko-fi/crypto</footer>
+<script>
+const Q=[
+{id:"parent",l:"Netdata parent (not only a lonely child node)",w:10,fix:"Stand up a Netdata parent/streaming hub so children survive local agent death."},
+{id:"disk",l:"Disk + inode alerts on every host",w:10,fix:"Enable disk space and inode collectors with 80/90% warn/crit."},
+{id:"systemd",l:"systemd unit health (failed services page)",w:8,fix:"Collect systemd.service failed units and page on non-zero failed count."},
+{id:"nvidia",l:"NVIDIA / container collectors where relevant",w:6,fix:"Turn on nvidia_smi or cgroup/container collectors for GPU/docker hosts."},
+{id:"http",l:"Uptime Kuma HTTP checks for every public URL",w:12,fix:"Add HTTP(s) monitors with keyword + status code, 60s interval."},
+{id:"tcp",l:"TCP/port checks for SSH, DB, MQTT, mail",w:8,fix:"Add TCP monitors for each listening service, not only HTTP."},
+{id:"docker",l:"Docker container existence monitors",w:6,fix:"Kuma docker host + container-running checks for critical stacks."},
+{id:"ssl",l:"SSL expiry days tracked (<14d pages)",w:10,fix:"Enable SSL expiry in Kuma; alert at 21/14/7 days."},
+{id:"status",l:"Public or client status page",w:6,fix:"Publish a Kuma status page (auth if LAN-only clients)."},
+{id:"notify",l:"Discord / Telegram / SMTP alert route proven",w:12,fix:"Configure at least two notification channels and send a test page."},
+{id:"oncall",l:"On-call rotation (even a 2-person swap)",w:6,fix:"Document primary/backup; rotate weekly; put both on the same bot."},
+{id:"retain",l:"Retention ≥14 days and LAN vs public split",w:6,fix:"Set Netdata retention ≥14d; bind public dashboards behind auth, keep agents on LAN."}
+];
+const $=id=>document.getElementById(id);
+const box=$("toggles");
+Q.forEach(q=>{
+  const lab=document.createElement("label");
+  lab.className="tog";
+  lab.innerHTML=`<input type="checkbox" id="${q.id}"> <span>${q.l}</span>`;
+  box.appendChild(lab);
+});
+function state(){const o={};Q.forEach(q=>o[q.id]=$(q.id).checked);o.hourly=+$("hourly").value;o.htd=+$("htd").value;o.inc=+$("inc").value;o.fixhrs=+$("fixhrs").value;return o}
+function apply(o){Q.forEach(q=>{if(q.id in o)$(q.id).checked=!!o[q.id]});["hourly","htd","inc","fixhrs"].forEach(k=>{if(o[k]!=null)$(k).value=o[k]})}
+function score(){const s=state();let pts=0,max=0,leaks=[];Q.forEach(q=>{max+=q.w;if(s[q.id])pts+=q.w;else leaks.push(q)});const pct=pts/max;const g=pct>=.9?"A":pct>=.8?"B":pct>=.65?"C":pct>=.5?"D":"F";const risk=s.hourly*s.htd*s.inc;const save=Math.max(0,risk-s.fixhrs*45);return {s,pts,max,pct,g,leaks,risk,save}}
+function brief(r){
+  const tasks=r.leaks.map((q,i)=>`${i+1}. ${q.fix} (effort: ${q.w>=10?"M":"S"}; accept: toggle '${q.l}' true in OakumGrade).`).join("\n");
+  const hosts=r.s.parent?"Parent hub present":"Add Netdata parent + stream children";
+  return `# OakumGrade remediation brief\nGrade: **${r.g}** (${r.pts}/${r.max})\nBuyer: homelab / indie SaaS / weekend MSP\n\n## Scope\n- Hosts: ${hosts}\n- Collectors: disk/inode, systemd, NVIDIA/containers as flagged\n- Kuma: HTTP, TCP, docker, SSL days, status page\n- Notify: Discord/Telegram/SMTP + on-call rotation\n- Retention/LAN: 14d+ metrics; public vs LAN split\n\n## 30-day rollout\nWeek 1: inventory hosts & URLs, stand parent, prove one notify path.\nWeek 2: disk/inode/systemd/SSL; HTTP+TCP monitors.\nWeek 3: containers/GPU, status page, second channel, on-call names.\nWeek 4: retention, access split, fire-drill page, accept all checks.\n\n## Tasks\n${tasks||"No leaks — run a fire-drill and archive this brief."}\n\n## ROI\nSilent-outage exposure ≈ $${r.risk.toFixed(0)}/yr ($${r.s.hourly}/hr × ${r.s.htd}h detect × ${r.s.inc} incidents).\nSecond-monitor time ${r.s.fixhrs}h vs that exposure; net ${r.save.toFixed(0)}.\n\n## Acceptance\nEvery toggle green, test page hits Discord/Telegram/SMTP, SSL <14d would page, status page reachable by the client/cofounder.\n`;
+}
+function encode(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,"")}
+function decode(h){try{return JSON.parse(decodeURIComponent(escape(atob(h))))}catch(e){return null}}
+function render(){
+  const r=score();$("grade").textContent=$("scGrade").textContent=r.g;
+  $("scoreline").textContent=`Score ${r.pts}/${r.max} (${Math.round(r.pct*100)}%)`;
+  $("roi").textContent=`Silent-outage $${r.risk.toFixed(0)}/yr · second-monitor ${r.s.fixhrs}h · net $${r.save.toFixed(0)}`;
+  $("leaks").innerHTML=r.leaks.length?r.leaks.map(q=>`<li>${q.l}</li>`).join(""):"<li>No coverage leaks flagged.</li>";
+  const top=r.leaks.slice(0,3).map(q=>q.l.replace(/ \(.*/,"")).join(" · ")||"Clean board";
+  $("scLeaks").textContent=top;
+  const hash="#"+encode(state());
+  history.replaceState(null,"",hash);
+  const url=location.href;
+  $("social").textContent=`OakumGrade ${r.g}: ${top}. Self-hosted Netdata+Kuma leak audit. ${url}`;
+  $("embedBadge").textContent=`<iframe src="${url}" width="280" height="80" style="border:0;border-radius:8px" title="OakumGrade ${r.g}"></iframe>`;
+  $("preview").textContent=brief(r);
+  $("proState").textContent=localStorage.getItem("oakum_pro")?"Pro Kit unlocked in this browser.":"Pro Kit locked — payment stub then unlock.";
+}
+function dl(name,text,mime){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;a.click()}
+function copy(t){navigator.clipboard.writeText(t)}
+$("copyLink").onclick=()=>copy(location.href);
+$("copyBlurb").onclick=()=>copy($("social").textContent);
+$("copyMd").onclick=()=>copy($("preview").textContent);
+$("dlMd").onclick=()=>dl("oakumgrade-brief.md",$("preview").textContent,"text/markdown");
+$("dlJson").onclick=()=>{const r=score();const extra=localStorage.getItem("oakum_pro")?{presets:{homelab:P.homelab,saas:P.saas,msp:P.msp},playbook:"See brief + YAML starters in Pro Kit notes"}:{note:"Unlock Pro for calibrated presets"};dl("oakumgrade.json",JSON.stringify({answers:r.s,grade:r.g,leaks:r.leaks.map(q=>q.id),...extra},null,2),"application/json")};
+$("unlock").onclick=()=>{localStorage.setItem("oakum_pro","1");render()};
+const P={
+  homelab:{parent:1,disk:1,systemd:1,nvidia:0,http:1,tcp:0,docker:1,ssl:1,status:0,notify:1,oncall:0,retain:0,hourly:40,htd:8,inc:3,fixhrs:6},
+  saas:{parent:1,disk:1,systemd:1,nvidia:0,http:1,tcp:1,docker:1,ssl:1,status:1,notify:1,oncall:0,retain:1,hourly:250,htd:4,inc:5,fixhrs:10},
+  msp:{parent:1,disk:1,systemd:1,nvidia:0,http:1,tcp:1,docker:1,ssl:1,status:1,notify:1,oncall:1,retain:1,hourly:120,htd:3,inc:8,fixhrs:12},
+  worst:{parent:0,disk:0,systemd:0,nvidia:0,http:0,tcp:0,docker:0,ssl:0,status:0,notify:0,oncall:0,retain:0,hourly:180,htd:12,inc:6,fixhrs:8}
+};
+$("pHomelab").onclick=()=>{apply(P.homelab);render()};
+$("pSaaS").onclick=()=>{apply(P.saas);render()};
+$("pMsp").onclick=()=>{apply(P.msp);render()};
+$("pWorst").onclick=()=>{apply(P.worst);render()};
+Q.forEach(q=>$(q.id).onchange=render);
+["hourly","htd","inc","fixhrs"].forEach(id=>$(id).oninput=render);
+const boot=location.hash.slice(1);const restored=boot&&decode(boot);if(restored)apply(restored);else apply(P.homelab);
+render();
+</script>
+
+
+</body>
+</html>

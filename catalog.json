@@ -1,5 +1,14 @@
 [
   {
+    "slug": "oakumgrade-observe-brief",
+    "title": "OakumGrade",
+    "tagline": "A–F self-hosted observability leak audit that prints a copy-ready Netdata + Uptime Kuma fix brief.",
+    "product_type": "leadgen_audit_funnel",
+    "price_usd": 9.0,
+    "tool_url": "https://venture-station.pages.dev/projects/oakumgrade-observe-brief/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=oakumgrade-observe-brief"
+  },
+  {
     "slug": "graftwick-repo-map-board",
     "title": "Graftwick",
     "tagline": "Filter verified GitHub-URL-to-diagram tools, then share the shortlist that actually renders your repo.",
