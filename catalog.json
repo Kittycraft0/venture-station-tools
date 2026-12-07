@@ -1,5 +1,14 @@
 [
   {
+    "slug": "cve-pr-gate-pledge-wall",
+    "title": "CVE PR Gate Pledge Wall",
+    "tagline": "$2 public pledge: I will not merge a CVSS 7+ PR until CISA KEV and EPSS are checked.",
+    "product_type": "viral_dollar_ask",
+    "price_usd": 2.0,
+    "tool_url": "https://venture-station.pages.dev/projects/cve-pr-gate-pledge-wall/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=cve-pr-gate-pledge-wall"
+  },
+  {
     "slug": "oakumgrade-observe-brief",
     "title": "OakumGrade",
     "tagline": "A–F self-hosted observability leak audit that prints a copy-ready Netdata + Uptime Kuma fix brief.",
