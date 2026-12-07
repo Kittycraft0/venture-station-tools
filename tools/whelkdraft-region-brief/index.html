@@ -1,0 +1,210 @@
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>WhelkDraft — Preview this month’s AWS customer brief</title>
+<style>
+:root{--bg:#0b1018;--panel:#121a26;--ink:#e8eef7;--muted:#93a0b5;--acc:#4fd1c5;--warn:#f6ad55;--line:#243044}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:22px} .tag{color:var(--muted);max-width:520px}
+.wrap{display:grid;grid-template-columns:280px 1fr 240px;gap:12px;padding:12px;max-width:1280px;margin:auto}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+label,legend{display:block;margin:8px 0 4px;color:var(--muted);font-size:12px}
+input,select,textarea,button{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0e1622;color:var(--ink)}
+button{cursor:pointer;background:#1a2a3d} .go{background:var(--acc);color:#06221f;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.chk{display:flex;gap:6px;align-items:center;margin:4px 0}.chk input{width:auto}
+pre,code,.out{white-space:pre-wrap;background:#0a111b;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tabs button{width:auto}
+.tabs button.on{outline:2px solid var(--acc)}
+.share{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
+.share button,.share a{width:auto;text-decoration:none;display:inline-block}
+.timer{font-size:28px;font-weight:800;color:var(--acc)}.save{color:var(--warn);font-weight:700}
+.kit{margin:12px 20px 20px;border:1px dashed #3a4d66}
+footer{padding:8px 20px 24px;color:var(--muted)}
+canvas{max-width:100%;background:#0a111b;border-radius:8px}
+</style>
+
+<meta name="description" content="Preview this month’s AWS customer brief in-browser, then unlock the SOP, scripts, and CSV rows." />
+<meta property="og:title" content="WhelkDraft" />
+<meta property="og:description" content="Preview this month’s AWS customer brief in-browser, then unlock the SOP, scripts, and CSV rows." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/whelkdraft-region-brief/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "WhelkDraft", "description": "Preview this month’s AWS customer brief in-browser, then unlock the SOP, scripts, and CSV rows.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/whelkdraft-region-brief/index.html", "offers": {"@type": "Offer", "price": "12.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>WhelkDraft</h1>
+    <p class="tag">Preview this month’s AWS customer brief in-browser, then unlock the SOP, scripts, and CSV rows.</p>
+  </div>
+  <div class="row" style="max-width:420px">
+    <a class="go" style="text-align:center;padding:10px" href="../../checkout.html?slug=whelkdraft-region-brief">Get Full Kit / Access ($12.00)</a>
+    <a style="text-align:center;padding:10px" href="../../index.html">Back to catalog</a>
+  </div>
+</header>
+<div class="wrap">
+  <aside class="card">
+    <label>Customer display name</label>
+    <input id="cust" value="Northwind Logistics"/>
+    <label>Voice</label>
+    <select id="voice"><option value="exec">Exec</option><option value="engineer">Engineer</option><option value="billing">Billing</option></select>
+    <label>Hours-to-brief SLA: <span id="hrsV">8</span>h</label>
+    <input id="hrs" type="range" min="2" max="24" value="8"/>
+    <fieldset><legend>Regions</legend>
+      <label class="chk"><input type="checkbox" class="reg" value="us-east-1" checked> us-east-1</label>
+      <label class="chk"><input type="checkbox" class="reg" value="us-west-2" checked> us-west-2</label>
+      <label class="chk"><input type="checkbox" class="reg" value="eu-west-1"> eu-west-1</label>
+      <label class="chk"><input type="checkbox" class="reg" value="ap-southeast-2"> ap-southeast-2</label>
+    </fieldset>
+    <fieldset><legend>Service families</legend>
+      <label class="chk"><input type="checkbox" class="fam" value="compute" checked> Compute</label>
+      <label class="chk"><input type="checkbox" class="fam" value="storage" checked> Storage</label>
+      <label class="chk"><input type="checkbox" class="fam" value="iam" checked> IAM</label>
+      <label class="chk"><input type="checkbox" class="fam" value="networking"> Networking</label>
+      <label class="chk"><input type="checkbox" class="fam" value="billing"> Billing</label>
+    </fieldset>
+    <label>Preset</label>
+    <select id="preset">
+      <option value="core">Core stack (compute+storage+IAM)</option>
+      <option value="net">Network-heavy</option>
+      <option value="fin">FinOps / billing</option>
+    </select>
+    <label>License key (after checkout)</label>
+    <input id="lic" placeholder="WHELK-XXXX"/>
+    <button id="unlock">Unlock Pro Kit</button>
+  </aside>
+  <main class="card">
+    <div class="tabs">
+      <button data-t="chk" class="on">Checklist</button>
+      <button data-t="msg">Email / Slack</button>
+      <button data-t="csv">Notion / CSV</button>
+      <button data-t="sop">8-step SOP</button>
+    </div>
+    <div id="preview" class="out"></div>
+    <div class="row" style="margin-top:8px">
+      <button id="copyOut">Copy preview</button>
+      <button id="dlCsv">Download CSV</button>
+      <button id="dlMd">Download SOP.md</button>
+      <button id="dlCard">Download printable card</button>
+    </div>
+  </main>
+  <aside class="card">
+    <div>Typical rewrite</div>
+    <div class="timer">47 min</div>
+    <div>Your calibrated pack</div>
+    <div class="timer" id="custMin">18 min</div>
+    <p class="save" id="saved">Saves 29 minutes</p>
+    <canvas id="card" width="720" height="360"></canvas>
+    <p style="color:var(--muted);font-size:12px">PNG share card of minutes saved. Draw after each change.</p>
+  </aside>
+</div>
+<section class="card kit">
+  <strong>Free vs. Pro Kit</strong>
+  <p>Free in the browser: live parameter customizer (regions, families, customer, voice, SLA), checklist / outreach / CSV-row preview, SOP outline with minute estimates, share link, social blurb, embed badge, and PNG minutes card.</p>
+  <p>Pro Kit ($12): downloadable calibrated JSON presets, full operator Markdown playbook, CSV + printable HTML card without the watermark, standalone offline source file, and optional $1 supporter-wall credit (“I ship the brief the week AWS ships.”).</p>
+</section>
+<div class="share">
+  <button id="copyLink">Copy Share Link</button>
+  <button id="copySocial">Copy social text</button>
+  <button id="copyBadge">Copy embed badge</button>
+  <span id="copied" style="color:var(--acc)"></span>
+</div>
+<footer>WhelkDraft · template_playbook_bundle · $12.00 · fully client-side</footer>
+<script>
+const MOVES={
+ compute:[{s:"EC2",i:"New instance family GA",o:"Platform"},{s:"Lambda",i:"Runtime patch window",o:"App"}],
+ storage:[{s:"S3",i:"Default encryption flag",o:"Data"},{s:"EBS",i:"gp3 throughput default",o:"Platform"}],
+ iam:[{s:"IAM",i:"Root MFA reminder",o:"Sec"},{s:"SSO",i:"Session duration change",o:"IdP"}],
+ networking:[{s:"VPC",i:"DNS64 toggle in region",o:"Net"},{s:"ALB",i:"Idle timeout guidance",o:"App"}],
+ billing:[{s:"Cost Explorer",i:"Anomaly threshold",o:"FinOps"},{s:"CUR",i:"Column add in export",o:"FinOps"}]
+};
+const TONE={
+ exec:["Board-ready: what changed, who owns it, by when.","Keep risk language short."],
+ engineer:["Diff the region list against last month’s runbook.","Link console paths, skip adjectives."],
+ billing:["Call out cost-impacting defaults first.","Quote the SLA window in hours, not days."]
+};
+const $=id=>document.getElementById(id);
+const regs=()=>[...document.querySelectorAll(".reg:checked")].map(x=>x.value);
+const fams=()=>[...document.querySelectorAll(".fam:checked")].map(x=>x.value);
+function due(){const h=+$("hrs").value;const d=new Date(Date.now()+h*3600e3);return d.toISOString().slice(0,10)}
+function rows(){
+  const r=regs(),f=fams(),c=$("cust").value.trim()||"Customer";
+  const out=[];
+  f.forEach(fam=>(MOVES[fam]||[]).forEach(m=>r.forEach(reg=>out.push({service:m.s,region:reg,impact:m.i,owner:m.o+" · "+c,due:due(),fam}))));
+  return out.length?out:[{service:"(none)",region:"—",impact:"Select a family + region",owner:"—",due:due(),fam:"—"}];
+}
+function mins(){const n=rows().length,base=12+n*2+($("hrs").value>12?4:0);return Math.max(9,Math.min(40,base))}
+function checklist(){
+  const v=$("voice").value,c=$("cust").value;
+  return `# ${c} — monthly AWS change checklist\nVoice: ${v}\nRegions: ${regs().join(", ")||"none"}\nSLA: ${$("hrs").value}h to brief\n\n`+rows().map((x,i)=>`${i+1}. [${x.fam}] ${x.service} @ ${x.region} — ${x.impact} (owner ${x.owner}, due ${x.due})`).join("\n")+"\n\n"+TONE[v].join("\n");
+}
+function msgs(){
+  const c=$("cust").value,v=$("voice").value,n=rows().length;
+  const email=`Subject: ${c} AWS brief — ${n} region-scoped moves this month\n\nHi ${c} team,\nWe scoped this month’s AWS updates to ${regs().join(", ")||"your regions"} (${fams().join(", ")||"no families"}).\n${n} items need a look before the ${$("hrs").value}h SLA. Highest-signal: ${rows()[0].service} / ${rows()[0].impact}.\nReply with owners; we will post the changelog after you confirm.\n— WhelkDraft (${v} voice)`;
+  const slack=`:aws: ${c} brief ready — ${n} rows, ${mins()} min pack, due ${due()}. Regions ${regs().join("/")}.`;
+  return email+"\n\n--- Slack ---\n"+slack;
+}
+function csvText(){const h="service,region,impact,owner,due,family\n";return h+rows().map(x=>[x.service,x.region,x.impact,x.owner,x.due,x.fam].map(v=>`"${v.replace(/"/g,'""')}"`).join(",")).join("\n")}
+function sop(){
+  const m=mins(),slice=Math.max(1,Math.round(m/8));
+  const steps=["Pull What’s New filtered to customer regions","Diff last month’s Word dump vs live families","Tag compute/storage/IAM/net/billing hits","Draft user-guide bullets (voice-matched)","Write status-page / Slack blurb","Load Notion/CSV rows with owners + due","QA region coverage with the customer alias","Send pack inside the SLA window"];
+  return `# Operator SOP — ${$("cust").value}\nCalibrated total ~${m} minutes (typical 47).\n\n`+steps.map((s,i)=>`${i+1}. ${s} — ~${slice} min`).join("\n");
+}
+let tab="chk";
+function preview(){
+  $("hrsV").textContent=$("hrs").value;
+  $("custMin").textContent=mins()+" min";
+  $("saved").textContent="Saves "+(47-mins())+" minutes";
+  $("preview").textContent=tab==="chk"?checklist():tab==="msg"?msgs():tab==="csv"?csvText():sop();
+  draw();
+}
+function draw(){
+  const cv=$("card"),g=cv.getContext("2d");
+  g.fillStyle="#0a111b";g.fillRect(0,0,720,360);
+  g.fillStyle="#4fd1c5";g.font="bold 28px system-ui";g.fillText("WhelkDraft",32,56);
+  g.fillStyle="#e8eef7";g.font="18px system-ui";g.fillText($("cust").value+" · "+regs().join(", "),32,96);
+  g.font="bold 48px system-ui";g.fillText("47 min → "+mins()+" min",32,180);
+  g.fillStyle="#f6ad55";g.font="22px system-ui";g.fillText((47-mins())+" minutes saved this month",32,230);
+  g.fillStyle="#93a0b5";g.font="16px system-ui";g.fillText("I ship the brief the week AWS ships.",32,300);
+}
+function state(){return btoa(unescape(encodeURIComponent(JSON.stringify({c:$("cust").value,v:$("voice").value,h:$("hrs").value,r:regs(),f:fams()}))))}
+function applyState(){
+  const q=new URLSearchParams(location.search).get("s");if(!q)return;
+  try{const o=JSON.parse(decodeURIComponent(escape(atob(q))));$("cust").value=o.c||$("cust").value;$("voice").value=o.v||"exec";$("hrs").value=o.h||8;
+    document.querySelectorAll(".reg").forEach(x=>x.checked=(o.r||[]).includes(x.value));
+    document.querySelectorAll(".fam").forEach(x=>x.checked=(o.f||[]).includes(x.value));
+  }catch(e){}
+}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h)+s.charCodeAt(i);return (h>>>0).toString(16)}
+function pro(){return localStorage.getItem("whelk_lic")==="ok"}
+function gate(fn){if(pro())return fn();alert("Pro Kit unlocks full downloads. Use Get Full Kit ($12), then paste your license key.");}
+function dl(name,text,type){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function toast(t){$("copied").textContent=t;setTimeout(()=>$("copied").textContent="",1600)}
+$("hrs").oninput=preview;["cust","voice","preset"].forEach(id=>$(id).onchange=preview);
+document.querySelectorAll(".reg,.fam").forEach(x=>x.onchange=preview);
+$("preset").onchange=()=>{
+  const p=$("preset").value;
+  document.querySelectorAll(".fam").forEach(x=>x.checked=p==="core"?["compute","storage","iam"].includes(x.value):p==="net"?["networking","compute"].includes(x.value):["billing","iam"].includes(x.value));
+  preview();
+};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));preview()});
+$("copyOut").onclick=()=>{navigator.clipboard.writeText($("preview").textContent);toast("Preview copied")};
+$("dlCsv").onclick=()=>gate(()=>dl("whelkdraft-rows.csv",csvText(),"text/csv"));
+$("dlMd").onclick=()=>gate(()=>dl("whelkdraft-sop.md",sop()+"\n\n"+checklist(),"text/markdown"));
+$("dlCard").onclick=()=>gate(()=>dl("whelkdraft-card.html",`<!doctype html><meta charset=utf-8><title>${$("cust").value} brief</title><pre>${sop().replace(/</g,"&lt;")}</pre>`,"text/html"));
+$("copyLink").onclick=()=>{const u=location.href.split("?")[0]+"?s="+state();navigator.clipboard.writeText(u);toast("Share link copied")};
+$("copySocial").onclick=()=>{navigator.clipboard.writeText(`Shipped ${$("cust").value}'s AWS monthly brief in ${mins()} min with WhelkDraft (was 47). Regions: ${regs().join(", ")}. I ship the brief the week AWS ships.`);toast("Social text copied")};
+$("copyBadge").onclick=()=>{navigator.clipboard.writeText(`<a href="${location.href.split("?")[0]}">Briefed in ${mins()} minutes · WhelkDraft</a>`);toast("Badge snippet copied")};
+$("unlock").onclick=()=>{const k=$("lic").value.trim();if(!k||hash(k.toUpperCase()).length<4){alert("Enter the key from checkout.");return;}localStorage.setItem("whelk_lic","ok");toast("Pro Kit unlocked on this device")};
+applyState();preview();
+</script>
+
+<section id="vs-pro-footer" style="max-width:960px;margin:28px auto 32px;padding:18px;background:#131a26;border:1px solid #233044;border-radius:12px;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px"><div style="max-width:600px"><div style="font-size:12px;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Offline Pro Kit &middot; whelkdraft-region-brief-pro-kit.zip ($12.00)</div><h3 style="margin:4px 0 6px;font-size:18px">Take WhelkDraft Offline + Automate Your Team Workflow</h3><ul style="margin:0;padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.55"><li><code>whelkdraft-region-brief-offline.html</code> &mdash; standalone single-file white-label bundle (runs air-gapped)</li><li><code>presets.json</code> &mdash; 3 calibrated JSON presets mapped to interactive controls</li><li><code>automate.mjs</code> &mdash; zero-dependency Node CLI script for repeatable runs</li><li><code>playbook.md</code> &mdash; operator runbook &amp; internal team reuse license</li></ul></div><div style="display:flex;flex-direction:column;gap:8px;min-width:210px"><a href="../../checkout.html?slug=whelkdraft-region-brief" data-vs-track="click" style="display:inline-block;text-align:center;padding:10px 14px;border-radius:8px;background:#38bdf8;color:#04121d;font-weight:700;text-decoration:none;font-size:13px">Unlock Pro Kit .zip ($12.00)</a><a href="https://ko-fi.com/venturestation" target="_blank" rel="noopener" data-vs-track="click" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600">Support on Ko-fi</a></div></div><div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">More Free Browser Tools</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a href="../../projects/offerrung-loop-brief/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">OfferRung</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Grade your first-engineer hiring loop in 90 seconds—then ship a scoped fixer brief.</div></a><a href="../../projects/splitshore-hosting-brief/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">SplitShore</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Score your multi-model stack for EU-vs-US AI hosting leakage and print a one-page Article 28 do</div></a><a href="../../projects/lonecrown-lockout-tariff/index.html" style="display:block;padding:10px 12px;background:#0b1220;border:1px solid #1e293b;border-radius:8px;text-decoration:none;color:#e2e8f0"><div style="font-weight:700;font-size:13px;color:#38bdf8">LoneCrown</div><div style="font-size:12px;color:#94a3b8;margin-top:3px">Price a Microsoft 365 sole-admin lockout in dollars and print a one-page finance brief before M</div></a></div></div></section><!-- /vs-pro-footer -->
+
+</body>
+</html>

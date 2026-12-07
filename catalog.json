@@ -1,5 +1,14 @@
 [
   {
+    "slug": "whelkdraft-region-brief",
+    "title": "WhelkDraft",
+    "tagline": "Preview this month’s AWS customer brief in-browser, then unlock the SOP, scripts, and CSV rows.",
+    "product_type": "template_playbook_bundle",
+    "price_usd": 12.0,
+    "tool_url": "https://venture-station.pages.dev/projects/whelkdraft-region-brief/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=whelkdraft-region-brief"
+  },
+  {
     "slug": "pintleask-perm-grade",
     "title": "PintleAsk",
     "tagline": "60-second A–F grade for when your PWA or SaaS actually asks for notifications, camera, and location.",
