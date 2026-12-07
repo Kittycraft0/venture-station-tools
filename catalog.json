@@ -1,5 +1,14 @@
 [
   {
+    "slug": "ai-coding-agent-router-scorecard",
+    "title": "AI Coding Agent Router Scorecard",
+    "tagline": "Grade your Magpie-style Claude/Codex/Kimi router in 60 seconds—A–F badge, percentile, and a paid fix list.",
+    "product_type": "viral_scorecard_tool",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/ai-coding-agent-router-scorecard/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=ai-coding-agent-router-scorecard"
+  },
+  {
     "slug": "claude-agent-setup-playbook",
     "title": "Claude Agent Setup Checklist & Playbook",
     "tagline": "Live-customize a Claude / Claude Code agent stack, preview the SOP and env CSV in-browser, then download the full $12 pack.",

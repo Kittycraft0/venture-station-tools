@@ -9,13 +9,14 @@ Every tool runs 100% client-side for free; `.zip` Pro Kits include a white-label
 
 ## All-Access Offline Bundle ($19)
 
-Get **all 43 offline HTML tools, calibrated JSON presets, Node CLI scripts, and a team reuse license** in a single download ($304+ combined value):  
+Get **all 44 offline HTML tools, calibrated JSON presets, Node CLI scripts, and a team reuse license** in a single download ($311+ combined value):  
 **[Unlock All-Access Bundle ($19.00)](https://venture-station.pages.dev/checkout.html?slug=all-access-bundle)**
 
 ## Live Tool Directory
 
 | Tool | Category | Pro Kit | Free Live Tool | Source & README | Summary |
 | --- | --- | ---: | --- | --- | --- |
+| **AI Coding Agent Router Scorecard** | `viral_scorecard_tool` | [Get .zip ($7.00)](https://venture-station.pages.dev/checkout.html?slug=ai-coding-agent-router-scorecard) | [Open Tool](https://venture-station.pages.dev/projects/ai-coding-agent-router-scorecard/index.html) | [tools/ai-coding-agent-router-scorecard](tools/ai-coding-agent-router-scorecard/README.md) | Grade your Magpie-style Claude/Codex/Kimi router in 60 seconds—A–F badge, percentile, and a paid fix list. |
 | **Claude Agent Setup Checklist & Playbook** | `template_playbook_bundle` | [Get .zip ($12.00)](https://venture-station.pages.dev/checkout.html?slug=claude-agent-setup-playbook) | [Open Tool](https://venture-station.pages.dev/projects/claude-agent-setup-playbook/index.html) | [tools/claude-agent-setup-playbook](tools/claude-agent-setup-playbook/README.md) | Live-customize a Claude / Claude Code agent stack, preview the SOP and env CSV in-browser, then download the full $12 pa |
 | **CVE PR Gate Pledge Wall** | `viral_dollar_ask` | [Get .zip ($2.00)](https://venture-station.pages.dev/checkout.html?slug=cve-pr-gate-pledge-wall) | [Open Tool](https://venture-station.pages.dev/projects/cve-pr-gate-pledge-wall/index.html) | [tools/cve-pr-gate-pledge-wall](tools/cve-pr-gate-pledge-wall/README.md) | $2 public pledge: I will not merge a CVSS 7+ PR until CISA KEV and EPSS are checked. |
 | **OakumGrade** | `leadgen_audit_funnel` | [Get .zip ($9.00)](https://venture-station.pages.dev/checkout.html?slug=oakumgrade-observe-brief) | [Open Tool](https://venture-station.pages.dev/projects/oakumgrade-observe-brief/index.html) | [tools/oakumgrade-observe-brief](tools/oakumgrade-observe-brief/README.md) | A–F self-hosted observability leak audit that prints a copy-ready Netdata + Uptime Kuma fix brief. |
