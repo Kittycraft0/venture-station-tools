@@ -1,5 +1,14 @@
 [
   {
+    "slug": "ai-agent-overnight-burn-estimator",
+    "title": "AI Agent Overnight Burn Estimator & Circuit Breaker Playbook",
+    "tagline": "Live A–F safety scorecard plus hours-to-runway preview; unlock the SOP/CSV pack that stops a $4,700 overnight tool-call loop.",
+    "product_type": "template_playbook_bundle",
+    "price_usd": 12.0,
+    "tool_url": "https://venture-station.pages.dev/projects/ai-agent-overnight-burn-estimator/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=ai-agent-overnight-burn-estimator"
+  },
+  {
     "slug": "ai-coding-agent-router-scorecard",
     "title": "AI Coding Agent Router Scorecard",
     "tagline": "Grade your Magpie-style Claude/Codex/Kimi router in 60 seconds—A–F badge, percentile, and a paid fix list.",
