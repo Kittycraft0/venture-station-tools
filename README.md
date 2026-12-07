@@ -9,13 +9,14 @@ Every tool runs 100% client-side for free; `.zip` Pro Kits include a white-label
 
 ## All-Access Offline Bundle ($19)
 
-Get **all 51 offline HTML tools, calibrated JSON presets, Node CLI scripts, and a team reuse license** in a single download ($375+ combined value):  
+Get **all 52 offline HTML tools, calibrated JSON presets, Node CLI scripts, and a team reuse license** in a single download ($387+ combined value):  
 **[Unlock All-Access Bundle ($19.00)](https://venture-station.pages.dev/checkout.html?slug=all-access-bundle)**
 
 ## Live Tool Directory
 
 | Tool | Category | Pro Kit | Free Live Tool | Source & README | Summary |
 | --- | --- | ---: | --- | --- | --- |
+| **Active vs Nasdaq-100 Drag Audit** | `b2b_roi_audit_kit` | [Get .zip ($12.00)](https://venture-station.pages.dev/checkout.html?slug=active-vs-nasdaq-100-drag-audit) | [Open Tool](https://venture-station.pages.dev/projects/active-vs-nasdaq-100-drag-audit/index.html) | [tools/active-vs-nasdaq-100-drag-audit](tools/active-vs-nasdaq-100-drag-audit/README.md) | Turn a claimed +62% vs NDX into a one-page monthly dollar-drag brief finance will actually forward. |
 | **llms.txt Generator & Validator** | `freemium_daily_utility` | [Get .zip ($7.00)](https://venture-station.pages.dev/checkout.html?slug=llms-txt-generator-validator) | [Open Tool](https://venture-station.pages.dev/projects/llms-txt-generator-validator/index.html) | [tools/llms-txt-generator-validator](tools/llms-txt-generator-validator/README.md) | Paste your site map, get a shareable, hash-encoded llms.txt/agents.md in one click—then Slack the URL so a teammate open |
 | **Bat Theme Contrast & Config Scorecard** | `viral_scorecard_tool` | [Get .zip ($7.00)](https://venture-station.pages.dev/checkout.html?slug=bat-theme-contrast-scorecard) | [Open Tool](https://venture-station.pages.dev/projects/bat-theme-contrast-scorecard/index.html) | [tools/bat-theme-contrast-scorecard](tools/bat-theme-contrast-scorecard/README.md) | Grade your bat(1) theme, paging, and Git mapping in 60 seconds — share the A–F badge, unlock the fix list. |
 | **Same-Chart Regression Lesson Pack** | `template_playbook_bundle` | [Get .zip ($12.00)](https://venture-station.pages.dev/checkout.html?slug=same-chart-regression-lesson-pack) | [Open Tool](https://venture-station.pages.dev/projects/same-chart-regression-lesson-pack/index.html) | [tools/same-chart-regression-lesson-pack](tools/same-chart-regression-lesson-pack/README.md) | Live overlay of 9 regression methods on one chart plus a downloadable teaching SOP, CSV rows, and outreach scripts. |

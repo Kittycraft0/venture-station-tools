@@ -1,0 +1,167 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Active vs Nasdaq-100 Drag Audit: Turn a claimed +62% vs NDX into a one-page monthly dollar-drag brief fin — Free Browser Tool</title>
+<style>
+:root{--bg:#0b1016;--card:#141c26;--line:#243042;--txt:#e8eef6;--mut:#8ea0b5;--acc:#3dd68c;--warn:#f5c542;--bad:#ff6b6b;--dot:#5b8def}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+a{color:var(--acc)}header,footer{padding:16px 20px;border-bottom:1px solid var(--line)}footer{border:0;border-top:1px solid var(--line);color:var(--mut)}
+h1{margin:0 0 4px;font-size:22px}.tag{color:var(--mut);margin:0 0 12px}
+.wrap{display:grid;grid-template-columns:280px 1fr 320px;gap:14px;padding:14px 16px;align-items:start}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:block;margin:8px 0 3px;color:var(--mut);font-size:12px}
+input,select,button,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0e151e;color:var(--txt)}
+button{cursor:pointer;background:#1c2a3a}button.pri{background:#1a4a34;border-color:#2d7a56;color:var(--acc);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap} .row>*{flex:1;min-width:120px}
+.kpi{font-size:28px;font-weight:800;color:var(--acc)} .mut{color:var(--mut);font-size:12px}
+.grade{font-size:42px;font-weight:800} .A{color:#3dd68c}.B{color:#7ad36a}.C{color:#f5c542}.D{color:#f08a3a}.F{color:#ff6b6b}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.share button,.share a{width:auto;padding:8px 12px;text-decoration:none;display:inline-block}
+.badge{border:1px dashed var(--dot);padding:12px;border-radius:10px;background:#0e1620;margin-top:8px}
+.pro{border-color:#3a4a22;background:#151c12}.brief{white-space:pre-wrap;font-size:12px;background:#0c121a;padding:10px;border-radius:8px;min-height:220px}
+svg{width:100%;height:140px;background:#0c121a;border-radius:8px}
+@media print{body{background:#fff;color:#111}header,footer,.no-print{display:none}.wrap{display:block}.card{border:1px solid #ccc;color:#111}svg{background:#fff}}
+</style>
+
+<meta name="description" content="Turn a claimed +62% vs NDX into a one-page monthly dollar-drag brief finance will actually forward." />
+<meta property="og:title" content="Active vs Nasdaq-100 Drag Audit: Turn a claimed +62% vs NDX into a one-page monthly dollar-drag brief fin — Free Browser Tool" />
+<meta property="og:description" content="Turn a claimed +62% vs NDX into a one-page monthly dollar-drag brief finance will actually forward." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/active-vs-nasdaq-100-drag-audit/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Active vs Nasdaq-100 Drag Audit", "description": "Turn a claimed +62% vs NDX into a one-page monthly dollar-drag brief finance will actually forward.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/active-vs-nasdaq-100-drag-audit/index.html", "offers": {"@type": "Offer", "price": "12.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+<h1>Active vs Nasdaq-100 Drag Audit</h1>
+<p class="tag">Turn a claimed +62% vs NDX into a one-page monthly dollar-drag brief finance will actually forward.</p>
+<div class="row no-print">
+<a class="pri" style="text-align:center" href="../../checkout.html?slug=active-vs-nasdaq-100-drag-audit">Get Full Kit / Access ($12.00)</a>
+<a style="text-align:center" href="../../index.html">Back to catalog</a>
+</div>
+</header>
+<div class="wrap">
+<section class="card">
+<label>Preset</label>
+<select id="preset">
+<option value="news">Newsletter $2M book</option>
+<option value="ria">RIA $8M sleeve</option>
+<option value="custom">Custom</option>
+</select>
+<label>AUM ($)</label><input id="aum" type="number" value="2000000">
+<label>Billed fee (bps)</label><input id="fee" type="number" value="85">
+<label>Claimed excess vs NDX (%)</label><input id="xs" type="number" value="62" step="0.1">
+<label>Cash / idle (%)</label><input id="cash" type="number" value="6" step="0.1">
+<label>Turnover tax drag (annual %)</label><input id="to" type="number" value="0.35" step="0.01">
+<label>Worst 12m underperf vs NDX (%)</label><input id="ud" type="number" value="18" step="0.1">
+<label>Assumed NDX monthly return (%)</label><input id="ndx" type="number" value="1.1" step="0.05">
+<div class="row" style="margin-top:10px">
+<button class="pri" id="recalc">Recalc live</button>
+<button id="csv">Download CSV</button>
+</div>
+</section>
+<section class="card">
+<div class="mut">Monthly dollar leak vs NDX sleeve</div>
+<div class="kpi" id="leak">$0</div>
+<div class="mut" id="ann"></div>
+<svg id="spark" viewBox="0 0 320 140" aria-label="active vs NDX sparkline"></svg>
+<div>Grade <span class="grade C" id="grade">C</span> <span class="mut" id="gnote"></span></div>
+<div class="badge" id="badge">$0/mo NDX drag</div>
+<div class="share no-print">
+<button class="pri" id="copyLink">Copy Share Link</button>
+<button id="copyBlurb">Copy social blurb</button>
+<button id="copyMd">Copy Markdown brief</button>
+<button id="copyEmbed">Copy embed snippet</button>
+<button id="svgBadge">Download SVG badge</button>
+</div>
+<div class="card pro no-print" style="margin-top:12px">
+<strong>Free vs. Pro Kit ($12)</strong>
+<p class="mut">Free in this browser: live leak math, A–F grade, sparkline, share hash, CSV/Markdown/embed, printable brief. Pro Kit unlocks downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source, and supporter wall credit.</p>
+<a class="pri" href="../../checkout.html?slug=active-vs-nasdaq-100-drag-audit" style="display:block;text-align:center">Get Full Kit / Access ($12.00)</a>
+</div>
+</section>
+<aside class="card" id="printarea">
+<strong>Printable executive brief</strong>
+<pre class="brief" id="brief"></pre>
+</aside>
+</div>
+<footer class="no-print">Client-side only. Assumptions are illustrative; not investment advice. One-time $12 kit for indie RIAs, newsletter ops, and two-person shops.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>+$(id).value||0;
+const usd=v=>'$'+Math.round(v).toLocaleString();
+const presets={news:{aum:2000000,fee:85,xs:62,cash:6,to:0.35,ud:18,ndx:1.1},ria:{aum:8000000,fee:95,xs:41,cash:4.5,to:0.28,ud:14,ndx:1.1}};
+function state(){return{aum:n('aum'),fee:n('fee'),xs:n('xs'),cash:n('cash'),to:n('to'),ud:n('ud'),ndx:n('ndx')}}
+function math(s){
+ const mFee=s.aum*(s.fee/10000)/12;
+ const mCash=s.aum*(s.cash/100)*(s.ndx/100);
+ const mTo=s.aum*(s.to/100)/12;
+ const mUd=s.aum*(s.ud/100)/12;
+ const m=mFee+mCash+mTo+mUd;
+ const ratio=m*12/s.aum;
+ let g='A'; if(ratio>.008)g='B'; if(ratio>.015)g='C'; if(ratio>.025)g='D'; if(ratio>.04)g='F';
+ const act=s.xs>0?'keep overlay if excess survives after leak':'cut overlay until leak is funded';
+ let rec='keep overlay';
+ if(mFee>=mCash&&mFee>=mTo) rec='cut fee';
+ else if(mCash>=mTo) rec='lower cash';
+ return {mFee,mCash,mTo,mUd,m,ann:m*12,ratio,g,rec,act};
+}
+function spark(s,k){
+ const pts=[]; let a=100,p=100;
+ for(let i=0;i<24;i++){p*=1+s.ndx/100; a*=1+(s.ndx+s.xs/12-k.m*12/s.aum*100)/100; pts.push([a,p]);}
+ const max=Math.max(...pts.flat()),min=Math.min(...pts.flat());
+ const y=v=>124-((v-min)/(max-min||1))*100;
+ const path=(ix,dash)=>{
+  let d=''; pts.forEach((pt,i)=>{const x=12+i*12; d+=(i?'L':'M')+x+' '+y(pt[ix]);});
+  return `<path d="${d}" fill="none" stroke="${dash?'#5b8def':'#3dd68c'}" stroke-width="2" ${dash?'stroke-dasharray="4 3"':''}/>`;
+ };
+ $('spark').innerHTML=path(0,false)+path(1,true)+`<text x="12" y="16" fill="#3dd68c" font-size="10">active</text><text x="250" y="16" fill="#5b8def" font-size="10">NDX</text>`;
+}
+function render(){
+ const s=state(),k=math(s);
+ $('leak').textContent=usd(k.m)+'/mo';
+ $('ann').textContent=usd(k.ann)+'/yr · fee '+usd(k.mFee)+' · cash '+usd(k.cash?k.mCash:k.mCash)+' · turnover '+usd(k.mTo)+' · underperf risk '+usd(k.mUd);
+ $('grade').textContent=k.g; $('grade').className='grade '+k.g;
+ $('gnote').textContent='leak/AUM '+(k.ratio*100).toFixed(2)+'%/yr';
+ $('badge').textContent=usd(k.m)+'/mo NDX drag · grade '+k.g+' · '+usd(s.aum)+' AUM';
+ const brief=`ACTIVE vs NASDAQ-100 DRAG BRIEF
+AUM ${usd(s.aum)} | claimed excess ${s.xs}% | fee ${s.fee} bps
+Cash idle ${s.cash}% | turnover tax ${s.to}% | worst 12m UD ${s.ud}%
+Assumed NDX monthly ${s.ndx}%
+
+MONTHLY LEAK ${usd(k.m)}
+ Annualized ${usd(k.ann)}
+ Fee drag ${usd(k.mFee)}
+ Cash drag ${usd(k.mCash)}
+ Turnover ${usd(k.mTo)}
+ Underperf risk ${usd(k.mUd)}
+ Grade ${k.g} (${(k.ratio*100).toFixed(2)}% of AUM / yr)
+
+RECOMMENDED ACTION: ${k.rec.toUpperCase()}
+Headline +${s.xs}% vs NDX does not fund ${usd(k.m)}/mo leakage until cash, fees, and tracking error are on this page. ${k.act}.
+Not advice. Client-side audit kit.`;
+ $('brief').textContent=brief;
+ history.replaceState(null,'','#'+btoa(JSON.stringify(s)));
+}
+function apply(p){Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k]});render()}
+function csv(){const s=state(),k=math(s);const rows=[['field','value'],['aum',s.aum],['fee_bps',s.fee],['claimed_xs_pct',s.xs],['cash_pct',s.cash],['turnover_pct',s.to],['underperf_pct',s.ud],['ndx_m_pct',s.ndx],['monthly_leak',k.m],['annual_leak',k.ann],['grade',k.g],['action',k.rec]];
+ const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ndx-drag-audit.csv'; a.click()}
+function blurb(){const s=state(),k=math(s);return `Our overlay leaks ${usd(k.m)}/mo vs Nasdaq-100 at ${usd(s.aum)} AUM — grade ${k.g}`;}
+function md(){return $('brief').textContent}
+$('preset').onchange=()=>{const v=$('preset').value; if(presets[v])apply(presets[v]); else render()};
+['aum','fee','xs','cash','to','ud','ndx'].forEach(id=>$(id).oninput=()=>{$('preset').value='custom';render()});
+$('recalc').onclick=render; $('csv').onclick=csv;
+$('copyLink').onclick=()=>navigator.clipboard.writeText(location.href);
+$('copyBlurb').onclick=()=>navigator.clipboard.writeText(blurb());
+$('copyMd').onclick=()=>navigator.clipboard.writeText(md());
+$('copyEmbed').onclick=()=>navigator.clipboard.writeText(`<blockquote>${blurb()}</blockquote><p><a href="${location.href}">Open Active vs Nasdaq-100 Drag Audit</a></p>`);
+$('svgBadge').onclick=()=>{const t=$('badge').textContent; const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="120"><rect width="480" height="120" fill="#0b1016"/><text x="24" y="70" fill="#3dd68c" font-size="22" font-family="Segoe UI">${t}</text></svg>`;
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})); a.download='ndx-drag-badge.svg'; a.click()};
+try{if(location.hash.length>2)apply(JSON.parse(atob(location.hash.slice(1)))); else apply(presets.news);}catch(e){apply(presets.news)}
+</script>
+
+
+</body>
+</html>
