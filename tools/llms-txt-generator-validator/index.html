@@ -1,0 +1,165 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>llms.txt Generator &amp; Validator: Paste your site map, get a shareable, hash-encoded llms.txt/agents.md in — Free Browser Tool</title>
+<style>
+:root{--bg:#0b0f14;--card:#141b24;--ink:#e8eef6;--muted:#8aa0b8;--line:#243041;--ok:#3dd68c;--bad:#ff6b7a;--acc:#6ea8ff;--pro:#ffc857}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}header,footer{padding:20px 24px;border-bottom:1px solid var(--line)}footer{border:0;border-top:1px solid var(--line);color:var(--muted)}
+h1{margin:0 0 4px;font-size:1.45rem}p.tag{margin:0;color:var(--muted)}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 24px;max-width:1180px;margin:0 auto}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+input,textarea,select{width:100%;background:#0d131b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{min-height:72px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+pre{white-space:pre-wrap;background:#0d131b;border-radius:8px;padding:10px;font:12px/1.4 ui-monospace,Consolas,monospace;max-height:220px;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,a.btn{background:#1d2a3c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button.pri{background:#1e3a6e;border-color:#2c5aa0}button.gold{background:#3a2e12;border-color:var(--pro);color:var(--pro)}
+.issues li{margin:4px 0}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.grade{font-size:2rem;font-weight:700}.share{background:#101820}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px} .vs div{background:#101820;border-radius:8px;padding:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#0d131b;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px}
+</style>
+
+<meta name="description" content="Paste your site map, get a shareable, hash-encoded llms.txt/agents.md in one click—then Slack the URL so a teammate opens the exact file." />
+<meta property="og:title" content="llms.txt Generator &amp; Validator: Paste your site map, get a shareable, hash-encoded llms.txt/agents.md in — Free Browser Tool" />
+<meta property="og:description" content="Paste your site map, get a shareable, hash-encoded llms.txt/agents.md in one click—then Slack the URL so a teammate opens the exact file." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/llms-txt-generator-validator/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "llms.txt Generator & Validator", "description": "Paste your site map, get a shareable, hash-encoded llms.txt/agents.md in one click—then Slack the URL so a teammate opens the exact file.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/llms-txt-generator-validator/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html">← Back</a>
+  <h1>llms.txt Generator & Validator</h1>
+  <p class="tag">Paste your site map, get a shareable, hash-encoded llms.txt/agents.md in one click—then Slack the URL so a teammate opens the exact file.</p>
+</header>
+<div class="wrap">
+  <section class="card">
+    <label>Origin</label>
+    <input id="origin" placeholder="https://example.com" value="https://docs.example.com">
+    <label>Sitemap URL</label>
+    <input id="sitemap" placeholder="https://example.com/sitemap.xml" value="https://docs.example.com/sitemap.xml">
+    <label>Allow paths (one per line)</label>
+    <textarea id="allow">/docs
+/blog
+/llms.txt</textarea>
+    <label>Disallow paths</label>
+    <textarea id="disallow">/admin
+/checkout
+/api/internal</textarea>
+    <label>agents.md tools / MCP lines</label>
+    <textarea id="agents">Tool: search-docs — GET /api/search?q=
+MCP: docs-mcp — wss://docs.example.com/mcp</textarea>
+    <label>Preset</label>
+    <select id="preset">
+      <option value="">Custom</option>
+      <option value="next">Next.js App Router (Pro)</option>
+      <option value="docusaurus">Docusaurus (Pro)</option>
+      <option value="shopify">Shopify (Pro)</option>
+      <option value="ghost">Ghost (Pro)</option>
+    </select>
+    <label>Batch paths / locales (CSV, Pro)</label>
+    <textarea id="batch" placeholder="path,locale&#10;/docs,en&#10;/docs,de"></textarea>
+    <div class="row">
+      <button class="pri" id="gen">Generate &amp; validate</button>
+      <button id="copyFile">Copy file</button>
+      <button id="dl">Download .txt</button>
+      <button id="print">Print one-pager (Pro)</button>
+    </div>
+  </section>
+  <section class="card">
+    <div class="badge">Crawlability <span class="grade" id="grade">—</span></div>
+    <h3>llms.txt</h3><pre id="llms"></pre>
+    <h3>agents.md</h3><pre id="agentsOut"></pre>
+    <h3>Checks</h3><ul class="issues" id="issues"></ul>
+    <div class="card share">
+      <strong>Share Bar</strong>
+      <p id="blurb">Our llms.txt scores — try the hash link.</p>
+      <div class="row">
+        <button class="pri" id="copyShare">Copy Share Link</button>
+        <button id="copyBlurb">Copy social blurb</button>
+        <button id="copyBadge">Copy embed badge</button>
+      </div>
+      <pre id="badgeSnip"></pre>
+    </div>
+  </section>
+</div>
+<section class="card" style="margin:0 24px 16px;max-width:1132px">
+  <h3>Free vs. Pro Kit</h3>
+  <div class="vs">
+    <div>
+      <strong>Free in the browser</strong>
+      <p>One origin, live formatter/validator, Allow/Disallow + sitemap checks, UTF-8 and line-length lint, bookmarkable URL-hash workspace, copy file / share URL.</p>
+    </div>
+    <div>
+      <strong>Pro Kit ($7)</strong>
+      <p>Framework presets (Next.js App Router, Docusaurus, Shopify, Ghost), batch CSV/locales, A–F grade card, printable one-pager, custom-slug badge, downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source, supporter wall credit.</p>
+    </div>
+  </div>
+  <div class="row">
+    <a class="btn gold" href="../../checkout.html?slug=llms-txt-generator-validator">Get Full Kit / Access ($7.00)</a>
+    <a class="btn" href="../../index.html">Back to catalog</a>
+  </div>
+  <p id="proStatus" class="ok"></p>
+</section>
+<footer>Client-side only. State lives in the URL hash. License flag in localStorage after checkout.</footer>
+<script>
+const PRESETS={next:{allow:"/\n/docs\n/blog\n/llms.txt",disallow:"/api\n/_next/static\n/admin"},docusaurus:{allow:"/docs\n/blog\n/llms.txt",disallow:"/unlisted\n/search"},shopify:{allow:"/products\n/collections\n/pages\n/blogs",disallow:"/cart\n/checkout\n/account\n/admin"},ghost:{allow:"/\n/tag\n/author\n/llms.txt",disallow:"/ghost\n/members"}};
+const $=id=>document.getElementById(id);
+const isPro=()=>localStorage.getItem("llms_pro")==="1";
+function b64url(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)))}
+function lines(el){return $(el).value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)}
+function abs(u){try{const x=new URL(u);return x.protocol==="http:"||x.protocol==="https:"}catch{return false}}
+function state(){return{origin:$("origin").value.trim(),sitemap:$("sitemap").value.trim(),allow:$("allow").value,disallow:$("disallow").value,agents:$("agents").value,batch:$("batch").value,preset:$("preset").value}}
+function apply(s){["origin","sitemap","allow","disallow","agents","batch","preset"].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}
+function saveHash(){location.hash=b64url(JSON.stringify(state()))}
+function loadHash(){if(!location.hash.slice(1))return;try{apply(JSON.parse(unb64(location.hash.slice(1))))}catch{}}
+function gradeFrom(iss){const n=iss.filter(i=>i.bad).length;return n===0?"A":n===1?"B":n===2?"C":n===3?"D":"F"}
+function build(){
+  const st=state(), allow=lines("allow"), dis=lines("disallow"), issues=[];
+  if(!abs(st.origin))issues.push({bad:true,t:"Origin must be an absolute http(s) URL"});
+  if(!st.sitemap)issues.push({bad:true,t:"Missing sitemap URL"});
+  else if(!abs(st.sitemap))issues.push({bad:true,t:"Sitemap must be an absolute URL"});
+  if(!allow.length)issues.push({bad:true,t:"Empty Allow list"});
+  const seen=new Set();
+  allow.concat(dis).forEach(p=>{if(seen.has(p))issues.push({bad:true,t:"Duplicate path: "+p});seen.add(p)});
+  allow.forEach(a=>{if(dis.includes(a))issues.push({bad:true,t:"Conflicting Disallow for "+a})});
+  const llms=["# llms.txt","# Generated for "+st.origin,"User-agent: *",...allow.map(p=>"Allow: "+p),...dis.map(p=>"Disallow: "+p),"Sitemap: "+st.sitemap].join("\n");
+  const agents=["# agents.md","Origin: "+st.origin,...st.agents.split(/\r?\n/).filter(Boolean)].join("\n");
+  [llms,agents].forEach(txt=>{if([...txt].some(c=>c.charCodeAt(0)>127))issues.push({bad:false,t:"Non-ASCII; file is still UTF-8"});txt.split("\n").forEach((ln,i)=>{if(ln.length>120)issues.push({bad:true,t:"Line "+(i+1)+" exceeds 120 chars"})})});
+  const g=gradeFrom(issues);
+  $("llms").textContent=llms;$("agentsOut").textContent=agents;$("grade").textContent=g;
+  $("issues").innerHTML=issues.length?issues.map(i=>`<li class="${i.bad?"bad":"ok"}">${i.t}</li>`).join(""):"<li class=ok>All checks passed</li>";
+  const share=location.href.split("#")[0]+"#"+b64url(JSON.stringify(st));
+  $("blurb").textContent=`Our llms.txt scores ${g} — try the hash link ${share}`;
+  $("badgeSnip").textContent=`<a href="${share}"><svg xmlns="http://www.w3.org/2000/svg" width="160" height="28"><rect width="160" height="28" rx="6" fill="#141b24"/><text x="10" y="19" fill="#3dd68c" font-size="12" font-family="sans-serif">llms.txt valid · ${g}</text></svg></a>`;
+  saveHash();return {llms,agents,share,g};
+}
+function needPro(msg){if(isPro())return false;alert(msg+" Unlock with Get Full Kit ($7).");return true}
+$("gen").onclick=build;
+$("copyFile").onclick=()=>{build();navigator.clipboard.writeText($("llms").textContent+"\n\n"+$("agentsOut").textContent)};
+$("copyShare").onclick=()=>{const r=build();navigator.clipboard.writeText(r.share)};
+$("copyBlurb").onclick=()=>{build();navigator.clipboard.writeText($("blurb").textContent)};
+$("copyBadge").onclick=()=>{build();navigator.clipboard.writeText($("badgeSnip").textContent)};
+$("dl").onclick=()=>{const r=build();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r.llms],{type:"text/plain"}));a.download="llms.txt";a.click()};
+$("print").onclick=()=>{if(needPro("Printable one-pager is Pro."))return;build();window.print()};
+$("preset").onchange=()=>{const k=$("preset").value;if(!k)return;if(needPro("Framework presets are Pro.")){$("preset").value="";return}$("allow").value=PRESETS[k].allow;$("disallow").value=PRESETS[k].disallow;build()};
+$("batch").onblur=()=>{if($("batch").value.trim()&&needPro("Batch CSV/locales is Pro.")){$("batch").value="";return}
+  if(!isPro()||!$("batch").value.trim())return;
+  const extra=$("batch").value.split(/\r?\n/).slice(1).map(r=>r.split(",")[0]).filter(Boolean);
+  $("allow").value=[...new Set(lines("allow").concat(extra))].join("\n");build()};
+if(new URLSearchParams(location.search).get("license")==="pro"){localStorage.setItem("llms_pro","1")}
+if(isPro())$("proStatus").textContent="Pro license active on this browser.";
+loadHash();build();
+</script>
+
+
+</body>
+</html>

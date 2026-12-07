@@ -1,5 +1,14 @@
 [
   {
+    "slug": "llms-txt-generator-validator",
+    "title": "llms.txt Generator & Validator",
+    "tagline": "Paste your site map, get a shareable, hash-encoded llms.txt/agents.md in one click—then Slack the URL so a teammate opens the exact file.",
+    "product_type": "freemium_daily_utility",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/llms-txt-generator-validator/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=llms-txt-generator-validator"
+  },
+  {
     "slug": "bat-theme-contrast-scorecard",
     "title": "Bat Theme Contrast & Config Scorecard",
     "tagline": "Grade your bat(1) theme, paging, and Git mapping in 60 seconds — share the A–F badge, unlock the fix list.",
