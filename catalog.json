@@ -1,5 +1,14 @@
 [
   {
+    "slug": "rimeglyph-form-ctf",
+    "title": "RimeGlyph",
+    "tagline": "Drop-in contact-form CTF widget that spam-bots fail and humans share.",
+    "product_type": "embeddable_growth_widget",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/rimeglyph-form-ctf/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=rimeglyph-form-ctf"
+  },
+  {
     "slug": "driftdues-retry-brief",
     "title": "DriftDues",
     "tagline": "Price the monthly cash you leave on failed invoices before finance asks why MRR slipped.",
