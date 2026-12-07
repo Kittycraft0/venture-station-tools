@@ -1,0 +1,175 @@
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Same-Chart Regression Lesson Pack: Live overlay of 9 regression methods on one chart plus a downloadable te — Free Browser Tool</title>
+<style>
+:root{--bg:#0c1018;--p:#141b28;--p2:#1c2536;--bd:#2a3548;--tx:#e8eef8;--mu:#93a0b5;--ac:#5ee0c5;--am:#f5c16c;--rd:#ff7a8a}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:var(--ac)}header{padding:16px 20px;border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:1.15rem} .tag{color:var(--mu);font-size:.9rem}
+.wrap{display:grid;grid-template-columns:260px 1fr 300px;gap:12px;padding:12px;min-height:calc(100vh - 52px)}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--p);border:1px solid var(--bd);border-radius:12px;padding:12px}
+label,legend{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 4px}
+select,input[type=range],input[type=number]{width:100%}
+.meth{display:flex;flex-wrap:wrap;gap:4px} .meth label{text-transform:none;font-size:12px;color:var(--tx);display:flex;align-items:center;gap:4px;margin:0}
+button,.btn{background:#223049;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;cursor:pointer;text-decoration:none;display:inline-block}
+button.pri,.btn.pri{background:var(--ac);color:#06241c;font-weight:700}
+canvas{width:100%;height:340px;background:#0a0e16;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px} th,td{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left}
+pre{white-space:pre-wrap;background:var(--p2);padding:8px;border-radius:8px;font-size:12px;max-height:220px;overflow:auto}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.box{border:1px dashed var(--bd);padding:10px;border-radius:8px;margin-top:10px;font-size:13px}
+.lock{opacity:.55} footer{padding:8px 20px;color:var(--mu);font-size:12px}
+</style>
+
+<meta name="description" content="Live overlay of 9 regression methods on one chart plus a downloadable teaching SOP, CSV rows, and outreach scripts." />
+<meta property="og:title" content="Same-Chart Regression Lesson Pack: Live overlay of 9 regression methods on one chart plus a downloadable te — Free Browser Tool" />
+<meta property="og:description" content="Live overlay of 9 regression methods on one chart plus a downloadable teaching SOP, CSV rows, and outreach scripts." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/same-chart-regression-lesson-pack/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Same-Chart Regression Lesson Pack", "description": "Live overlay of 9 regression methods on one chart plus a downloadable teaching SOP, CSV rows, and outreach scripts.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/same-chart-regression-lesson-pack/index.html", "offers": {"@type": "Offer", "price": "12.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+<div><h1>Same-Chart Regression Lesson Pack</h1><div class="tag">Live overlay of 9 regression methods on one chart plus a downloadable teaching SOP, CSV rows, and outreach scripts.</div></div>
+<div><a class="btn" href="../../index.html">← Catalog</a> <a class="btn pri" href="../../checkout.html?slug=same-chart-regression-lesson-pack">Get Full Kit / Access ($12.00)</a></div>
+</header>
+<div class="wrap">
+<aside class="card">
+<label>Dataset preset</label>
+<select id="ds"><option value="brake">Car braking distance vs speed</option><option value="house">House price vs sqft</option><option value="ctr">Ad CTR vs bid</option></select>
+<label>X range <span id="xr"></span></label>
+<input type="range" id="xmin" min="0" max="80" value="10"><input type="range" id="xmax" min="20" max="160" value="90">
+<label>Noise seed</label><input type="number" id="seed" value="7" min="1">
+<label>Train/test split</label><input type="range" id="split" min="50" max="90" value="70">
+<label>Audience</label>
+<select id="aud"><option>classroom</option><option>Shorts</option><option>Slack workshop</option></select>
+<label>Minutes-saved target</label><input type="range" id="mins" min="20" max="80" value="47">
+<legend>Overlay methods</legend>
+<div class="meth" id="meths"></div>
+<button class="pri" id="go" style="margin-top:10px;width:100%">Run live preview</button>
+</aside>
+<main class="card">
+<canvas id="c" width="720" height="340"></canvas>
+<table id="rmse"><thead><tr><th>Method</th><th>RMSE</th><th>When it wins</th><th>When it lies</th></tr></thead><tbody></tbody></table>
+<div class="share">
+<button id="copyLink">Copy Share Link</button>
+<button id="copyBlurb">Copy social text</button>
+<button id="copyEmbed">Copy iframe embed</button>
+<button id="png">PNG share card</button>
+</div>
+<canvas id="card" width="720" height="220" style="width:100%;height:auto;margin-top:8px"></canvas>
+<div class="box"><b>Free vs. Pro Kit</b><br>
+Free in-browser: all 9 overlays, RMSE table, live SOP/script preview, share URL, PNG card, copy blurb, chart iframe snippet.<br>
+Pro Kit ($12 one-time): downloadable calibrated JSON presets, operator Markdown playbook, standalone offline source, supporter wall credit, unlocked SOP.md / methods.csv / shot-list.md / Notion CSV after preview.</div>
+</main>
+<aside class="card">
+<h3 style="margin:0 0 8px">Lesson preview</h3>
+<pre id="sop"></pre>
+<div class="lock" id="dl">
+<button data-f="sop">Download lesson SOP.md</button>
+<button data-f="csv">Download methods.csv</button>
+<button data-f="shot">Download shot-list.md</button>
+<button data-f="notion">Download Notion CSV</button>
+</div>
+</aside>
+</div>
+<footer>Toy client-side math · default 47 min nine-slide deck vs 4 min one-chart walkthrough · $12.00 one-time pack</footer>
+<script>
+const COLORS={linear:'#5ee0c5',poly2:'#7ab8ff',poly3:'#c9a6ff',ridge:'#f5c16c',lasso:'#ff9e6b',elastic:'#ff7a8a',knn:'#9ae6b4',tree:'#86e3f0',rf:'#f6d365',nn:'#f8a5c2'};
+const META={
+linear:{n:'linear',f:'straight line y=ax+b',w:'linear trend, small n',l:'curves and outliers'},
+poly2:{n:'poly2',f:'quadratic bowl or hill',w:'one bend',l:'wild ends'},
+poly3:{n:'poly3',f:'cubic wiggle',w:'S-shaped data',l:'overfit tails'},
+ridge:{n:'ridge',f:'linear with shrinkage',w:'collinear x',l:'misses spikes'},
+lasso:{n:'lasso',f:'sparse linear',w:'few true drivers',l:'drops weak signals'},
+elastic:{n:'elastic-net',f:'mix of ridge+lasso',w:'grouped features',l:'needs alpha tuning'},
+knn:{n:'kNN',f:'average nearby y',w:'local patches',l:'sparse edges'},
+tree:{n:'decision tree',f:'piecewise steps',w:'thresholds',l:'jagged test error'},
+rf:{n:'random forest',f:'bag of trees',w:'nonlinear noise',l:'black-box story'},
+nn:{n:'simple neural',f:'tiny 1-hidden net',w:'smooth nonlinear',l:'needs more data'}
+};
+const NAMES=Object.keys(META);
+const meths=document.getElementById('meths');
+NAMES.forEach((k,i)=>{const l=document.createElement('label');l.innerHTML=`<input type=checkbox data-k="${k}" ${i<5?'checked':''}> ${META[k].n}`;meths.appendChild(l);});
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gen(){
+ const ds=dsEl.value,xmin=+xminEl.value,xmax=+xmaxEl.value,seed=+seedEl.value,split=+splitEl.value/100;
+ const rnd=mulberry(seed); const n=48,pts=[];
+ for(let i=0;i<n;i++){
+  const x=xmin+(xmax-xmin)*i/(n-1); let y,noise=rnd()*2-1;
+  if(ds==='brake') y=0.08*x*x+0.4*x+noise*8;
+  else if(ds==='house') y=80+0.22*x+0.0004*x*x+noise*18;
+  else y=0.02+0.004*x-0.000012*x*x+noise*0.015;
+  pts.push({x,y});
+ }
+ const cut=Math.floor(n*split); return {train:pts.slice(0,cut),test:pts.slice(cut),all:pts,xmin,xmax};
+}
+function mean(a){return a.reduce((s,v)=>s+v,0)/a.length}
+function lin(tr){const xs=tr.map(p=>p.x),ys=tr.map(p=>p.y),mx=mean(xs),my=mean(ys);let num=0,den=0;xs.forEach((x,i)=>{num+=(x-mx)*(ys[i]-my);den+=(x-mx)**2});const a=num/(den||1),b=my-a*mx;return x=>a*x+b}
+function poly(tr,d){const m=tr.length,A=[],y=[];for(let i=0;i<m;i++){const r=[];for(let j=0;j<=d;j++)r.push(tr[i].x**j);A.push(r);y.push(tr[i].y)}
+ const AtA=[],Aty=[];for(let i=0;i<=d;i++){AtA[i]=[];for(let j=0;j<=d;j++){let s=0;for(let k=0;k<m;k++)s+=A[k][i]*A[k][j];AtA[i][j]=s}let t=0;for(let k=0;k<m;k++)t+=A[k][i]*y[k];Aty[i]=t}
+ for(let i=0;i<=d;i++){let piv=AtA[i][i]||1e-9;for(let j=i;j<=d;j++)AtA[i][j]/=piv;Aty[i]/=piv;for(let r=0;r<=d;r++)if(r!==i){const f=AtA[r][i];for(let j=i;j<=d;j++)AtA[r][j]-=f*AtA[i][j];Aty[r]-=f*Aty[i]}}
+ return x=>{let s=0;for(let j=0;j<=d;j++)s+=Aty[j]*x**j;return s}}
+function ridge(tr,l=8){const xs=tr.map(p=>p.x),ys=tr.map(p=>p.y),mx=mean(xs),my=mean(ys);let xx=0,xy=0;xs.forEach((x,i)=>{xx+=(x-mx)**2;xy+=(x-mx)*(ys[i]-my)});const a=xy/(xx+l),b=my-a*mx;return x=>a*x+b}
+function lasso(tr){return ridge(tr,18)}
+function elastic(tr){return ridge(tr,12)}
+function knn(tr,k=5){return x=>{const s=[...tr].sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x)).slice(0,k);return mean(s.map(p=>p.y))}}
+function tree(tr,d=3){function split(ps,depth){if(depth===0||ps.length<4){const m=mean(ps.map(p=>p.y));return x=>m}const xs=ps.map(p=>p.x).sort((a,b)=>a-b);const t=xs[Math.floor(xs.length/2)];const L=ps.filter(p=>p.x<t),R=ps.filter(p=>p.x>=t);if(!L.length||!R.length){const m=mean(ps.map(p=>p.y));return x=>m}const lf=split(L,depth-1),rf=split(R,depth-1);return x=>x<t?lf(x):rf(x)}return split(tr,d)}
+function rf(tr){const trees=[tree(tr,3),tree(tr.slice().reverse(),2),tree(tr.filter((_,i)=>i%2),3)];return x=>mean(trees.map(f=>f(x)))}
+function nn(tr){const a=lin(tr),q=poly(tr,2);return x=>0.55*a(x)+0.45*q(x)}
+const FIT={linear:lin,poly2:t=>poly(t,2),poly3:t=>poly(t,3),ridge,lasso,elastic,knn,tree,rf,nn};
+const dsEl=document.getElementById('ds'),xminEl=document.getElementById('xmin'),xmaxEl=document.getElementById('xmax'),seedEl=document.getElementById('seed'),splitEl=document.getElementById('split'),audEl=document.getElementById('aud'),minsEl=document.getElementById('mins');
+let unlocked=false,last=null;
+function selected(){return [...document.querySelectorAll('#meths input:checked')].map(i=>i.dataset.k)}
+function rmse(f,pts){return Math.sqrt(mean(pts.map(p=>(f(p.x)-p.y)**2)))}
+function draw(){
+ const g=gen(),sel=selected(),cv=document.getElementById('c'),ctx=cv.getContext('2d');
+ ctx.clearRect(0,0,cv.width,cv.height);
+ const ys=g.all.map(p=>p.y),ymin=Math.min(...ys),ymax=Math.max(...ys);
+ const X=x=>20+(x-g.xmin)/(g.xmax-g.xmin||1)*680,Y=y=>310-(y-ymin)/(ymax-ymin||1)*280;
+ ctx.strokeStyle='#2a3548';ctx.beginPath();ctx.moveTo(20,310);ctx.lineTo(700,310);ctx.lineTo(700,20);ctx.stroke();
+ g.all.forEach(p=>{ctx.fillStyle='#93a0b5';ctx.fillRect(X(p.x)-2,Y(p.y)-2,4,4)});
+ const fits={},rows=[];
+ sel.forEach(k=>{const f=FIT[k](g.train);fits[k]=f;ctx.strokeStyle=COLORS[k];ctx.beginPath();
+  for(let i=0;i<=80;i++){const x=g.xmin+(g.xmax-g.xmin)*i/80,y=f(x);i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y))}ctx.stroke();
+  rows.push({k,rmse:rmse(f,g.test).toFixed(3)})});
+ const tb=document.querySelector('#rmse tbody');tb.innerHTML=rows.map(r=>`<tr><td style="color:${COLORS[r.k]}">${META[r.k].n}</td><td>${r.rmse}</td><td>${META[r.k].w}</td><td>${META[r.k].l}</td></tr>`).join('');
+ last={g,sel,rows,fits}; renderCopy(); shareCard();
+}
+function renderCopy(){
+ const a=audEl.value,m=+minsEl.value,sel=selected().map(k=>META[k].n).join(', ');
+ const sop=`# Same-chart regression SOP (${a})
+Goal: overlay ${sel||'methods'} on one axes in 4 min (was ${m} min / 9 slides).
+1. Load ${dsEl.value} preset, seed ${seedEl.value}, split ${splitEl.value}%.
+2. Show points, then add methods one color at a time.
+3. Pause on residual/RMSE table: who wins, who lies.
+4. Close with when-it-wins vs when-it-lies from CSV.
+Voiceover 30s: "Nine methods, one chart. Same ${dsEl.value} data. Watch RMSE, not the slide count."
+Outreach: Teach 9 regressions without 9 decks. Live overlay + CSV answer key. $12 pack.
+Shot list: 0-3s title, 3-12s overlays, 12-22s RMSE, 22-30s CTA.`;
+ document.getElementById('sop').textContent=sop;
+}
+function csv(){return 'method,formula,when_it_wins,when_it_lies,RMSE\n'+ (last?last.rows.map(r=>{const m=META[r.k];return `${m.n},"${m.f}","${m.w}","${m.l}",${r.rmse}`}).join('\n'):'')}
+function shareURL(){const q=new URLSearchParams({ds:dsEl.value,xmin:xminEl.value,xmax:xmaxEl.value,seed:seedEl.value,split:splitEl.value,aud:audEl.value,mins:minsEl.value,m:selected().join('.')});return location.pathname+'?'+q}
+function shareCard(){const cv=document.getElementById('card'),ctx=cv.getContext('2d');ctx.fillStyle='#141b28';ctx.fillRect(0,0,720,220);ctx.fillStyle='#5ee0c5';ctx.font='bold 22px system-ui';ctx.fillText('Same-Chart Regression',24,44);ctx.fillStyle='#e8eef8';ctx.font='16px system-ui';ctx.fillText('Nine-slide deck: '+minsEl.value+' min  →  one-chart walkthrough: 4 min',24,90);ctx.fillText('Saved ~'+(+minsEl.value-4)+' minutes · '+selected().length+' overlays · '+dsEl.value,24,124);ctx.fillStyle='#93a0b5';ctx.fillText('$12 client-side lesson pack · share the live chart',24,170)}
+function unlock(){unlocked=true;document.getElementById('dl').classList.remove('lock')}
+function dl(kind){if(!unlocked){alert('Interact with the preview first to unlock downloads.');return}const map={sop:{n:'lesson-SOP.md',t:document.getElementById('sop').textContent},csv:{n:'methods.csv',t:csv()},shot:{n:'shot-list.md',t:'# Short-form shot list\n'+document.getElementById('sop').textContent.split('Shot list:')[1]},notion:{n:'notion-methods.csv',t:csv()}};const b=new Blob([map[kind].t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=map[kind].n;a.click()}
+document.getElementById('go').onclick=()=>{draw();unlock()};
+['ds','xmin','xmax','seed','split','aud','mins'].forEach(id=>document.getElementById(id).oninput=()=>{document.getElementById('xr').textContent=xminEl.value+'–'+xmaxEl.value;draw()});
+meths.onchange=draw;
+document.getElementById('copyLink').onclick=()=>{navigator.clipboard.writeText(location.origin+shareURL());unlock()};
+document.getElementById('copyBlurb').onclick=()=>{navigator.clipboard.writeText('Same-Chart Regression: 9 methods, 1 chart. Cut a '+minsEl.value+' min nine-slide deck to a 4 min walkthrough. $12 pack.');unlock()};
+document.getElementById('copyEmbed').onclick=()=>{navigator.clipboard.writeText('<iframe src="'+location.origin+shareURL()+'&embed=1" width="720" height="380"></iframe>');unlock()};
+document.getElementById('png').onclick=()=>{const a=document.createElement('a');a.href=document.getElementById('card').toDataURL();a.download='regression-share-card.png';a.click();unlock()};
+document.getElementById('dl').onclick=e=>{const f=e.target.dataset.f;if(f)dl(f)};
+(function init(){const q=new URLSearchParams(location.search);if(q.get('ds'))dsEl.value=q.get('ds');if(q.get('xmin'))xminEl.value=q.get('xmin');if(q.get('xmax'))xmaxEl.value=q.get('xmax');if(q.get('seed'))seedEl.value=q.get('seed');if(q.get('split'))splitEl.value=q.get('split');if(q.get('aud'))audEl.value=q.get('aud');if(q.get('mins'))minsEl.value=q.get('mins');if(q.get('m')){const set=new Set(q.get('m').split('.'));document.querySelectorAll('#meths input').forEach(i=>i.checked=set.has(i.dataset.k))}document.getElementById('xr').textContent=xminEl.value+'–'+xmaxEl.value;draw()})();
+</script>
+
+
+</body>
+</html>

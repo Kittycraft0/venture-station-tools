@@ -1,5 +1,14 @@
 [
   {
+    "slug": "same-chart-regression-lesson-pack",
+    "title": "Same-Chart Regression Lesson Pack",
+    "tagline": "Live overlay of 9 regression methods on one chart plus a downloadable teaching SOP, CSV rows, and outreach scripts.",
+    "product_type": "template_playbook_bundle",
+    "price_usd": 12.0,
+    "tool_url": "https://venture-station.pages.dev/projects/same-chart-regression-lesson-pack/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=same-chart-regression-lesson-pack"
+  },
+  {
     "slug": "gsc-disavow-txt-formatter",
     "title": "Disavow.txt Formatter & Validator",
     "tagline": "Paste toxic domains, get a Google-legal disavow.txt in one click—hash-share the exact list with a teammate.",
