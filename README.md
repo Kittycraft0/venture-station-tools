@@ -9,13 +9,14 @@ Every tool runs 100% client-side for free; `.zip` Pro Kits include a white-label
 
 ## All-Access Offline Bundle ($19)
 
-Get **all 45 offline HTML tools, calibrated JSON presets, Node CLI scripts, and a team reuse license** in a single download ($323+ combined value):  
+Get **all 46 offline HTML tools, calibrated JSON presets, Node CLI scripts, and a team reuse license** in a single download ($330+ combined value):  
 **[Unlock All-Access Bundle ($19.00)](https://venture-station.pages.dev/checkout.html?slug=all-access-bundle)**
 
 ## Live Tool Directory
 
 | Tool | Category | Pro Kit | Free Live Tool | Source & README | Summary |
 | --- | --- | ---: | --- | --- | --- |
+| **Git Fundamentals Grade Card** | `viral_scorecard_tool` | [Get .zip ($7.00)](https://venture-station.pages.dev/checkout.html?slug=git-fundamentals-grade-card) | [Open Tool](https://venture-station.pages.dev/projects/git-fundamentals-grade-card/index.html) | [tools/git-fundamentals-grade-card](tools/git-fundamentals-grade-card/README.md) | 60-second A–F Git mental-model scorecard with a copyable share badge—unlock the fix-order cheat sheet. |
 | **AI Agent Overnight Burn Estimator & Circuit Breaker Playbook** | `template_playbook_bundle` | [Get .zip ($12.00)](https://venture-station.pages.dev/checkout.html?slug=ai-agent-overnight-burn-estimator) | [Open Tool](https://venture-station.pages.dev/projects/ai-agent-overnight-burn-estimator/index.html) | [tools/ai-agent-overnight-burn-estimator](tools/ai-agent-overnight-burn-estimator/README.md) | Live A–F safety scorecard plus hours-to-runway preview; unlock the SOP/CSV pack that stops a $4,700 overnight tool-call  |
 | **AI Coding Agent Router Scorecard** | `viral_scorecard_tool` | [Get .zip ($7.00)](https://venture-station.pages.dev/checkout.html?slug=ai-coding-agent-router-scorecard) | [Open Tool](https://venture-station.pages.dev/projects/ai-coding-agent-router-scorecard/index.html) | [tools/ai-coding-agent-router-scorecard](tools/ai-coding-agent-router-scorecard/README.md) | Grade your Magpie-style Claude/Codex/Kimi router in 60 seconds—A–F badge, percentile, and a paid fix list. |
 | **Claude Agent Setup Checklist & Playbook** | `template_playbook_bundle` | [Get .zip ($12.00)](https://venture-station.pages.dev/checkout.html?slug=claude-agent-setup-playbook) | [Open Tool](https://venture-station.pages.dev/projects/claude-agent-setup-playbook/index.html) | [tools/claude-agent-setup-playbook](tools/claude-agent-setup-playbook/README.md) | Live-customize a Claude / Claude Code agent stack, preview the SOP and env CSV in-browser, then download the full $12 pa |

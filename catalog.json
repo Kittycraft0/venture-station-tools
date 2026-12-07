@@ -1,5 +1,14 @@
 [
   {
+    "slug": "git-fundamentals-grade-card",
+    "title": "Git Fundamentals Grade Card",
+    "tagline": "60-second A–F Git mental-model scorecard with a copyable share badge—unlock the fix-order cheat sheet.",
+    "product_type": "viral_scorecard_tool",
+    "price_usd": 7.0,
+    "tool_url": "https://venture-station.pages.dev/projects/git-fundamentals-grade-card/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=git-fundamentals-grade-card"
+  },
+  {
     "slug": "ai-agent-overnight-burn-estimator",
     "title": "AI Agent Overnight Burn Estimator & Circuit Breaker Playbook",
     "tagline": "Live A–F safety scorecard plus hours-to-runway preview; unlock the SOP/CSV pack that stops a $4,700 overnight tool-call loop.",

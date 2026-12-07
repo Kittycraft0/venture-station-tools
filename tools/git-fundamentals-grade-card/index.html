@@ -1,0 +1,165 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git Fundamentals Grade Card: 60-second A–F Git mental-model scorecard with a copyable share badge—unl — Free Browser Tool</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --text: #e7ecf3;
+      --muted: #8b9bb4;
+      --accent: #3d8bfd;
+      --ok: #3dd68c;
+      --err: #ff6b7a;
+      --border: #2a3648;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: 1.25rem 1.5rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+    p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      padding: 1rem 1.5rem 1.5rem;
+    }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+    label { display: block; margin-bottom: 0.4rem; color: var(--muted); font-size: 0.85rem; }
+    textarea, input, select, button {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    textarea {
+      width: 100%;
+      min-height: 280px;
+      padding: 0.75rem;
+      background: var(--panel);
+      color: var(--text);
+      resize: vertical;
+    }
+    pre {
+      margin: 0;
+      min-height: 280px;
+      padding: 0.75rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.75rem 0;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+    }
+    button.secondary { background: #2a3648; }
+    input, select {
+      background: var(--panel);
+      color: var(--text);
+      padding: 0.4rem 0.55rem;
+    }
+    #status { min-height: 1.2em; font-size: 0.85rem; }
+    #status.ok { color: var(--ok); }
+    #status.err { color: var(--err); }
+  </style>
+
+<meta name="description" content="60-second A–F Git mental-model scorecard with a copyable share badge—unlock the fix-order cheat sheet." />
+<meta property="og:title" content="Git Fundamentals Grade Card: 60-second A–F Git mental-model scorecard with a copyable share badge—unl — Free Browser Tool" />
+<meta property="og:description" content="60-second A–F Git mental-model scorecard with a copyable share badge—unlock the fix-order cheat sheet." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/git-fundamentals-grade-card/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Git Fundamentals Grade Card", "description": "60-second A–F Git mental-model scorecard with a copyable share badge—unlock the fix-order cheat sheet.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/git-fundamentals-grade-card/index.html", "offers": {"@type": "Offer", "price": "7.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+  <header>
+    <h1>JSON Preview</h1>
+    <p>Paste JSON, format it, and inspect the pretty-printed preview.</p>
+  </header>
+  <main>
+    <section>
+      <label for="source">Source</label>
+      <textarea id="source" spellcheck="false">{
+  "product": "preview",
+  "ready": true
+}</textarea>
+      <div class="toolbar">
+        <button id="format" type="button">Format</button>
+        <button id="minify" class="secondary" type="button">Minify</button>
+        <label for="indent">Indent</label>
+        <select id="indent">
+          <option value="2" selected>2 spaces</option>
+          <option value="4">4 spaces</option>
+          <option value="0">Compact</option>
+        </select>
+        <input id="filter" type="text" placeholder="Filter key (optional)">
+      </div>
+      <div id="status" class="ok">Valid JSON</div>
+    </section>
+    <section>
+      <label for="preview">Preview</label>
+      <pre id="preview"></pre>
+    </section>
+  </main>
+  <script>
+    function $(id) { return document.getElementById(id); }
+    function parseSource() {
+      return JSON.parse($('source').value);
+    }
+    function pick(value, key) {
+      if (!key) return value;
+      if (value && typeof value === 'object' && key in value) return value[key];
+      return value;
+    }
+    function render(mode) {
+      const status = $('status');
+      const indent = Number($('indent').value);
+      try {
+        const data = pick(parseSource(), $('filter').value.trim());
+        const text = mode === 'minify'
+          ? JSON.stringify(data)
+          : JSON.stringify(data, null, indent);
+        $('preview').textContent = text;
+        status.textContent = 'Valid JSON';
+        status.className = 'ok';
+      } catch (err) {
+        $('preview').textContent = String(err.message || err);
+        status.textContent = 'Invalid JSON';
+        status.className = 'err';
+      }
+    }
+    $('format').addEventListener('click', function () { render('format'); });
+    $('minify').addEventListener('click', function () { render('minify'); });
+    $('source').addEventListener('input', function () { render('format'); });
+    $('indent').addEventListener('change', function () { render('format'); });
+    $('filter').addEventListener('input', function () { render('format'); });
+    render('format');
+  </script>
+
+<div style="text-align:center;margin:24px auto;font-family:system-ui,sans-serif"><a href="../../checkout.html?slug=git-fundamentals-grade-card" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#38bdf8;color:#04121d;font-weight:700;text-decoration:none">Get Full Kit / Access ($7.00)</a></div>
+
+
+</body>
+</html>
