@@ -1,5 +1,14 @@
 [
   {
+    "slug": "claude-agent-setup-playbook",
+    "title": "Claude Agent Setup Checklist & Playbook",
+    "tagline": "Live-customize a Claude / Claude Code agent stack, preview the SOP and env CSV in-browser, then download the full $12 pack.",
+    "product_type": "template_playbook_bundle",
+    "price_usd": 12.0,
+    "tool_url": "https://venture-station.pages.dev/projects/claude-agent-setup-playbook/index.html",
+    "checkout_url": "https://venture-station.pages.dev/checkout.html?slug=claude-agent-setup-playbook"
+  },
+  {
     "slug": "cve-pr-gate-pledge-wall",
     "title": "CVE PR Gate Pledge Wall",
     "tagline": "$2 public pledge: I will not merge a CVSS 7+ PR until CISA KEV and EPSS are checked.",

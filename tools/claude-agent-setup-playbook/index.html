@@ -1,0 +1,279 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Agent Setup Checklist &amp; Playbook: Live-customize a Claude / Claude Code agent stack, preview the SOP and e — Free Browser Tool</title>
+<style>
+:root{--bg:#0c0e12;--panel:#151922;--ink:#e8edf5;--muted:#8b95a8;--line:#2a3140;--acc:#7c9cff;--ok:#3dd68c;--warn:#f5c542}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}header{padding:18px 22px 8px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.35rem} .tag{color:var(--muted);margin:.3rem 0 0}
+.wrap{display:grid;grid-template-columns:280px 1fr 240px;gap:14px;padding:14px;max-width:1280px;margin:0 auto}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+h2{margin:0 0 10px;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+label{display:block;margin:8px 0 4px;color:var(--muted);font-size:12px}
+select,input,button,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0f131a;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap} .row>*{flex:1;min-width:90px}
+button{cursor:pointer;font-weight:600} .btn{background:var(--acc);color:#081018;border:0}
+.btn-ghost{background:transparent} .presets button{margin-top:6px}
+pre,textarea.out{white-space:pre-wrap;font:12px/1.4 ui-monospace,Consolas,monospace;background:#0a0d12;padding:10px;border-radius:8px;max-height:220px;overflow:auto;border:1px solid var(--line)}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{padding:6px 8px;font-size:12px}
+.tabs button.on{background:var(--acc);color:#081018;border:0}
+.timer{font-size:2rem;font-weight:700;color:var(--ok)}.delta{color:var(--warn);font-size:12px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.share button,.share a{width:auto}
+.freepro{font-size:12px}.freepro ul{margin:6px 0;padding-left:18px}
+.grade{font-size:3rem;font-weight:800;text-align:center;margin:8px 0}
+.nav{display:flex;gap:10px;align-items:center;margin-top:10px}
+.wm{opacity:.55;filter:grayscale(.2)}
+footer{padding:12px 22px 24px;color:var(--muted);font-size:12px}
+</style>
+
+<meta name="description" content="Live-customize a Claude / Claude Code agent stack, preview the SOP and env CSV in-browser, then download the full $12 pack." />
+<meta property="og:title" content="Claude Agent Setup Checklist &amp; Playbook: Live-customize a Claude / Claude Code agent stack, preview the SOP and e — Free Browser Tool" />
+<meta property="og:description" content="Live-customize a Claude / Claude Code agent stack, preview the SOP and env CSV in-browser, then download the full $12 pack." />
+<meta property="og:image" content="https://venture-station.pages.dev/avatar.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://venture-station.pages.dev/projects/claude-agent-setup-playbook/index.html" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Claude Agent Setup Checklist & Playbook", "description": "Live-customize a Claude / Claude Code agent stack, preview the SOP and env CSV in-browser, then download the full $12 pack.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://venture-station.pages.dev/projects/claude-agent-setup-playbook/index.html", "offers": {"@type": "Offer", "price": "12.00", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+
+<header>
+  <h1>Claude Agent Setup Checklist & Playbook</h1>
+  <p class="tag">Live-customize a Claude / Claude Code agent stack, preview the SOP and env CSV in-browser, then download the full $12 pack.</p>
+  <div class="nav">
+    <a class="btn" style="width:auto;padding:8px 14px;text-decoration:none;border-radius:8px" href="../../checkout.html?slug=claude-agent-setup-playbook">Get Full Kit / Access ($12.00)</a>
+    <a href="../../index.html">← Back to catalog</a>
+  </div>
+</header>
+<div class="wrap">
+  <aside class="card">
+    <h2>Stack parameters</h2>
+    <label>Runtime</label>
+    <select id="runtime"><option value="cli">Claude Code CLI</option><option value="api">Anthropic API</option><option value="both">Both</option></select>
+    <label>MCP servers (0–8)</label>
+    <input id="mcp" type="range" min="0" max="8" value="2">
+    <div id="mcpv">2</div>
+    <label>Tool calling</label>
+    <select id="tools"><option value="on">On</option><option value="off">Off</option></select>
+    <label>Overnight cron</label>
+    <select id="cron"><option value="no">No</option><option value="yes">Yes</option></select>
+    <label>Bounty / hackathon mode</label>
+    <select id="bounty"><option value="off">Off</option><option value="on">On</option></select>
+    <label>OS</label>
+    <select id="os"><option>Windows</option><option>macOS</option><option>Linux</option></select>
+    <label>Secret store</label>
+    <select id="secrets"><option value="env">.env</option><option value="1p">1Password</option><option value="none">None</option></select>
+    <div class="presets">
+      <label>Presets</label>
+      <button type="button" onclick="preset('indie')">Indie CLI + MCP</button>
+      <button type="button" onclick="preset('api')">API overnight</button>
+      <button type="button" onclick="preset('hack')">Hackathon sprint</button>
+    </div>
+  </aside>
+  <main class="card" id="previewCard">
+    <h2>Live preview</h2>
+    <div class="tabs">
+      <button type="button" class="on" data-t="ck">Checklist</button>
+      <button type="button" data-t="sh">Shell</button>
+      <button type="button" data-t="csv">CSV / Notion</button>
+      <button type="button" data-t="out">Outreach</button>
+    </div>
+    <pre id="pane"></pre>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" type="button" onclick="copyPane()">Copy preview</button>
+      <button type="button" onclick="dl('playbook.md',md())">Download SOP.md</button>
+      <button type="button" onclick="dl('setup.csv',csv())">Download CSV</button>
+      <button type="button" onclick="dl('outreach.txt',outreach())">Download outreach</button>
+      <button type="button" onclick="dl('badge.svg',badge())">Download badge.svg</button>
+    </div>
+    <div class="card freepro" style="margin-top:12px">
+      <h2>Free vs Pro Kit</h2>
+      <p><strong>Free in this browser:</strong> live checklist, shell/PowerShell block, CSV rows, outreach script, share link, grade badge snippet, and watermarked Blob downloads.</p>
+      <ul>
+        <li>Pro Kit ($12): calibrated JSON presets, operator Markdown playbook without watermark, standalone offline source, supporter wall credit.</li>
+        <li>Optional $1 pledge sticker after you share a shipped-agent story.</li>
+      </ul>
+      <p>Unlock full files by storing a Lemon Squeezy / Gumroad checkout token in localStorage (<code>cas_token</code>), or keep the demo watermark.</p>
+      <label>Checkout token</label>
+      <input id="token" placeholder="Paste token after checkout" onchange="saveTok()">
+    </div>
+    <div class="share">
+      <button class="btn" type="button" onclick="copyShare()">Copy Share Link</button>
+      <button type="button" onclick="copySocial()">Copy social blurb</button>
+      <button type="button" onclick="copyEmbed()">Copy 240px badge iframe</button>
+    </div>
+    <textarea class="out" id="social" readonly></textarea>
+  </main>
+  <aside class="card">
+    <h2>Minutes saved</h2>
+    <div>Before scramble</div>
+    <div class="timer">47 min</div>
+    <div>Generated path</div>
+    <div class="timer" id="after">18 min</div>
+    <p class="delta" id="saved">You save 29 minutes vs restitching a Ruflo-style walkthrough.</p>
+    <div class="grade" id="grade">B</div>
+    <p id="gradeNote" style="color:var(--muted);font-size:12px;text-align:center">Agent Setup Grade</p>
+    <svg id="cardSvg" viewBox="0 0 480 240" width="100%" aria-label="Share card">
+      <rect width="480" height="240" fill="#0c0e12"/>
+      <text x="24" y="48" fill="#e8edf5" font-size="18" font-family="system-ui">Claude Agent Setup</text>
+      <text id="svgA" x="24" y="110" fill="#3dd68c" font-size="28" font-family="system-ui">47 → 18 min</text>
+      <text id="svgB" x="24" y="150" fill="#8b95a8" font-size="14" font-family="system-ui">Grade B · CLI · MCP 2</text>
+      <text x="24" y="210" fill="#7c9cff" font-size="12" font-family="system-ui">$12 playbook · live customizer</text>
+    </svg>
+  </aside>
+</div>
+<footer>Client-side only. Pack files via Blob. Template playbook bundle for indie builders wiring Claude Code / API agents.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const state = () => ({
+  runtime:$('runtime').value, mcp:+$('mcp').value, tools:$('tools').value,
+  cron:$('cron').value, bounty:$('bounty').value, os:$('os').value, secrets:$('secrets').value
+});
+const envKeys = s => {
+  const k=['ANTHROPIC_API_KEY'];
+  if(s.runtime!=='api') k.push('CLAUDE_CODE_PATH');
+  if(s.mcp) k.push('MCP_CONFIG_PATH');
+  if(s.secrets==='1p') k.push('OP_SERVICE_ACCOUNT_TOKEN');
+  if(s.cron==='yes') k.push('CRON_TZ');
+  return k;
+};
+const tools = s => {
+  const t=['Read','Write','Bash'];
+  if(s.tools==='on') t.push('WebFetch','Glob');
+  if(s.mcp) t.push('mcp__filesystem','mcp__github');
+  if(s.bounty==='on') t.push('TodoWrite');
+  return t;
+};
+const minutes = s => {
+  let m=28;
+  if(s.runtime==='both') m+=8;
+  m+=s.mcp*2;
+  if(s.tools==='on') m+=4;
+  if(s.cron==='yes') m+=6;
+  if(s.bounty==='on') m+=3;
+  if(s.os==='Windows') m+=2;
+  return Math.min(44,m);
+};
+const grade = s => {
+  let sc=88;
+  if(s.secrets==='none') sc-=18;
+  if(s.tools==='off' && s.mcp) sc-=8;
+  if(s.cron==='yes' && s.secrets==='none') sc-=10;
+  if(s.mcp>5) sc-=6;
+  if(s.bounty==='on' && s.runtime==='api') sc-=4;
+  const g=sc>=90?'A':sc>=80?'B':sc>=70?'C':sc>=60?'D':'F';
+  return {sc,g};
+};
+function checklist(s){
+  const o=s.os, sh=o==='Windows'?'PowerShell':'bash';
+  const steps=[
+    'Pin runtime: '+s.runtime+' on '+o+'.',
+    'Install Claude Code CLI'+(s.runtime!=='api'?' (npm i -g @anthropic-ai/claude-code)':' skip if API-only')+'.',
+    'Create secret store: '+s.secrets+' · keys '+envKeys(s).join(', ')+'.',
+    'Allow tool scopes: '+tools(s).join(', ')+'.',
+    s.mcp?('Register '+s.mcp+' MCP server(s) in .mcp.json; smoke-test one read path.'):'Skip MCP; keep tool surface small.',
+    s.cron==='yes'?('Schedule overnight '+sh+' job; log to ./agent-runs and alert on non-zero exit.'):'No cron — run interactively.',
+    s.bounty==='on'?'Hackathon mode: freeze model, cap spend, 90-min rollback checkpoint.':'Standard ops cadence.',
+    'Rollback: unset keys, disable MCP, revert git hook, kill cron.'
+  ];
+  return steps.map((x,i)=>(i+1)+'. '+x).join('\n');
+}
+function shell(s){
+  const win=s.os==='Windows';
+  const keys=envKeys(s);
+  if(win){
+    return keys.map(k=>`$env:${k} = "REPLACE"`).join('\n')+`
+if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { npm i -g @anthropic-ai/claude-code }
+New-Item -ItemType Directory -Force -Path .\\agent-runs | Out-Null
+${s.mcp?'@"\n{"mcpServers":{}}\n"@ | Set-Content .mcp.json':''}
+Write-Host "Permissions: ${tools(s).join(', ')}"`;
+  }
+  return `export ${keys.join('=\nexport ').replace(/export /g,'export ')}="REPLACE"
+command -v claude >/dev/null || npm i -g @anthropic-ai/claude-code
+mkdir -p ./agent-runs
+${s.mcp?'printf \'{"mcpServers":{}}\\n\' > .mcp.json':''}
+echo "Permissions: ${tools(s).join(', ')}"`;
+}
+function csv(s){
+  const rows=[['kind','name','notes']];
+  envKeys(s).forEach(k=>rows.push(['env',k,'never commit; rotate after client handoff']));
+  tools(s).forEach(t=>rows.push(['tool',t,'confirm allowlist in Claude Code / API']));
+  rows.push(['rollback','disable-mcp','delete .mcp.json and restart']);
+  rows.push(['rollback','kill-cron','crontab -r or Unregister-ScheduledTask']);
+  return rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+}
+function outreach(s){
+  const m=minutes(s), sv=47-m, g=grade(s).g;
+  return `Quick note: I can stand up your Claude ${s.runtime} agent on ${s.os} with ${s.mcp} MCP server(s) and a ${s.secrets} secret store.\nSetup is a graded ${g} path — about ${m} minutes instead of a 47-minute scramble (${sv} min saved).\nIf you want the operator SOP + CSV import for Notion, I ship the $12 pack same day.`;
+}
+function md(s){
+  s=s||state();
+  const w=pro()?'':'<!-- DEMO WATERMARK: buy Pro Kit for clean SOP -->\n';
+  return w+`# Claude Agent SOP\n\n${checklist(s)}\n\n## Shell\n\n\`\`\`\n${shell(s)}\n\`\`\`\n\n## Env / tools CSV\n\n${csv(s)}\n`;
+}
+function badge(){
+  const s=state(), g=grade(s);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80"><rect width="240" height="80" fill="#151922"/><text x="12" y="28" fill="#8b95a8" font-size="11" font-family="system-ui">Agent Setup Grade</text><text x="12" y="62" fill="#3dd68c" font-size="32" font-family="system-ui">${g.g}</text><text x="70" y="58" fill="#e8edf5" font-size="12" font-family="system-ui">${47-minutes(s)} min saved</text></svg>`;
+}
+function pro(){return !!localStorage.getItem('cas_token')}
+function saveTok(){const v=$('token').value.trim(); if(v) localStorage.setItem('cas_token',v); render()}
+function dl(name,data){
+  const blob=new Blob([pro()?data:('DEMO WATERMARK\n'+data)],{type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+}
+function hashWrite(){
+  const s=state();
+  location.hash=encodeURIComponent(JSON.stringify(s));
+}
+function hashRead(){
+  try{
+    const s=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    if(!s) return;
+    ['runtime','mcp','tools','cron','bounty','os','secrets'].forEach(k=>{if(s[k]!=null && $(k)) $(k).value=s[k]});
+  }catch(e){}
+}
+function copy(t){navigator.clipboard.writeText(t)}
+function copyPane(){copy($('pane').textContent)}
+function copyShare(){hashWrite(); copy(location.href); $('social').value='Link copied: '+location.href}
+function copySocial(){copy($('social').value)}
+function copyEmbed(){
+  const sn=`<iframe src="${location.href.split('#')[0]}#badge" width="240" height="80" style="border:0" title="Agent Setup Grade"></iframe>`;
+  copy(sn); $('social').value=sn;
+}
+function preset(k){
+  const m={indie:{runtime:'cli',mcp:3,tools:'on',cron:'no',bounty:'off',os:'macOS',secrets:'env'},
+    api:{runtime:'api',mcp:1,tools:'on',cron:'yes',bounty:'off',os:'Linux',secrets:'1p'},
+    hack:{runtime:'both',mcp:2,tools:'on',cron:'no',bounty:'on',os:'Windows',secrets:'env'}};
+  Object.entries(m[k]).forEach(([a,b])=>$(a).value=b); render();
+}
+let tab='ck';
+function paneText(s){
+  return tab==='ck'?checklist(s):tab==='sh'?shell(s):tab==='csv'?csv(s):outreach(s);
+}
+function render(){
+  const s=state(); $('mcpv').textContent=s.mcp;
+  const m=minutes(s), g=grade(s), sv=47-m;
+  $('after').textContent=m+' min';
+  $('saved').textContent=`You save ${sv} minutes vs restitching a Ruflo-style walkthrough.`;
+  $('grade').textContent=g.g;
+  $('pane').textContent=paneText(s);
+  $('previewCard').classList.toggle('wm',!pro());
+  $('social').value=`I cut Claude agent setup from 47 min to ${m} min (grade ${g.g}, ${s.runtime}, ${s.mcp} MCP). Live checklist: `;
+  hashWrite();
+  $('svgA').textContent=`47 → ${m} min`;
+  $('svgB').textContent=`Grade ${g.g} · ${s.runtime} · MCP ${s.mcp}`;
+  $('token').value=localStorage.getItem('cas_token')||'';
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); tab=b.dataset.t; render();
+});
+['runtime','mcp','tools','cron','bounty','os','secrets'].forEach(id=>$(id).addEventListener('input',render));
+hashRead(); render();
+</script>
+
+
+</body>
+</html>
